@@ -1,6 +1,10 @@
-package com.commission.cl.commission.model;
+package com.commission.cl.commission.model.comision;
 
+import com.commission.cl.commission.model.tipo.Clasificacion;
+
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 public abstract class Comision {
     protected int idComision;
@@ -13,9 +17,11 @@ public abstract class Comision {
     protected double precioHistorico;
     protected double montoAbonado;
 
+    protected List<Clasificacion> clasificaciones = new ArrayList<>();
+    protected Clasificacion tarifaPersonajeExtra;
 
-    public Comision(int idComision, String descPedido, String tamanoLienzo, int cantPersonajes, Date fechaInicio, Date fechaEntregaEstimada, String urlReferencias, double precioHistorico, double montoAbonado) {
-        this.idComision = idComision;
+
+    public Comision(String descPedido, String tamanoLienzo, int cantPersonajes, Date fechaInicio, Date fechaEntregaEstimada, String urlReferencias, double precioHistorico, double montoAbonado) {
         this.descPedido = descPedido;
         this.tamanoLienzo = tamanoLienzo;
         this.cantPersonajes = cantPersonajes;
@@ -32,6 +38,22 @@ public abstract class Comision {
 
     public void setIdComision(int idComision) {
         this.idComision = idComision;
+    }
+
+    public List<Clasificacion> getClasificaciones() {
+        return clasificaciones;
+    }
+
+    public void setClasificaciones(List<Clasificacion> clasificaciones) {
+        this.clasificaciones = clasificaciones;
+    }
+
+    public Clasificacion getTarifaPersonajeExtra() {
+        return tarifaPersonajeExtra;
+    }
+
+    public void setTarifaPersonajeExtra(Clasificacion tarifaPersonajeExtra) {
+        this.tarifaPersonajeExtra = tarifaPersonajeExtra;
     }
 
     public String getDescPedido() {
@@ -98,6 +120,13 @@ public abstract class Comision {
         this.montoAbonado = montoAbonado;
     }
 
+    public void agregarClasificacion(Clasificacion clasificacion){
+        if (clasificacion != null){
+            clasificaciones.add(clasificacion);
+        }
+
+    }
+
     public abstract String getTipoComision();
-    public abstract double costoComision();
+    public abstract double costoComision(int cantPersonajes);
 }

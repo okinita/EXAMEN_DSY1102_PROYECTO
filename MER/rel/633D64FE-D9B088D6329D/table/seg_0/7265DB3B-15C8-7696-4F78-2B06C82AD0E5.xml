@@ -1,0 +1,252 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="7265DB3B-15C8-7696-4F78-2B06C82AD0E5" name="COMISION">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>D6CEF5EC-B6A5-5C95-3FE4-B794C0AED8BB</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_comision" id="252CB3F8-63C0-2D8A-3E0F-64787A282967">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>A8F4DB04-8B2F-8D2B-948A-232A6074183F</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="desc_pedido" id="B14B3222-9F09-B309-74C6-A676483DE0C9">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>DA5C2038-5B05-1CCD-EB03-56E9657FF5E8</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="tamano_lienzo" id="ABF2E1A8-25DF-2EF6-356A-41E6CD0DFDAB">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>C996E963-C644-86AF-E379-A4E2731965CB</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="cant_personaje" id="07672B7E-ECF2-A46D-943C-AF6FBA639849">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>4F00824E-3C61-816C-D080-92B2852BE700</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="fec_inic_comision" id="066EA07D-BA3F-12FC-0189-35F3CD6B8D6F">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>3FF72081-722F-08B4-FC56-90A5A0F7FF4A</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="fec_entrega_estimada" id="D1B99DB7-E948-FE38-089A-91842DCD29A4">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>D3B391E0-F720-AFE1-6C96-4F7C2720DBD0</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="url_referencia" id="027829EE-E5B1-C64E-8F20-D14640A6DD46">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>60D7F5B0-A75C-1E9B-4177-B69EDF71FA10</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="TIPO_PLANO_id_tipo_plano" id="2FAC1981-C197-9C82-AE0E-492584FE4EB4">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>CB94E810-410E-EEFF-79D5-783ECE1D68DF</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="C1DE01A9-E213-21AF-DEE8-F571265F02F6" referredColumn="E124E001-5D08-3AF6-FD67-7F59DE156E70"/>
+</associations>
+</Column>
+<Column name="ESTADO_COMISION_id_estado" id="C3A96884-1EEF-A0BA-DE46-A710B608FF1C">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>DDE98DF3-8A7A-1139-DB92-EE639C7A6A3B</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="3E024B9C-0A16-CF22-2E0F-DA3C1837BBA5" referredColumn="499D1CC1-5C60-0E7B-810A-998EAF5ED2F5"/>
+</associations>
+</Column>
+<Column name="TIPO_FONDO_id_tipo_fondo" id="0B71D0E4-A3E3-E250-0A93-BCE0BDC06AA8">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>CBCF1AD0-581E-946C-60E2-C5B487897A16</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="F569C1CC-3607-A4DA-12A2-77B42305AC89" referredColumn="10A80414-AFBD-082F-8BE2-202C314F9B77"/>
+</associations>
+</Column>
+<Column name="TIPO_ACABADO_id_tipo_acabado" id="E6A02A7B-4655-66F7-D335-A35E8C8B78ED">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>3099B428-EC91-B510-BA08-9A20AA50F8F4</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="FCC08E82-D239-4A6A-6CC8-8B471F672E4B" referredColumn="AA1E03A4-CAE0-7CE0-0239-3278F8F3785D"/>
+</associations>
+</Column>
+<Column name="CLIENTE_id_cliente" id="89E4D2AF-8F65-8F58-5070-8322D5CC61D6">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>1744FC21-C461-2F25-F555-AAF7B041F93A</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="5E668D11-A7A6-E2A0-DB22-1892AA02FC88" referredColumn="F514F129-4BC7-FE32-E916-928C66A872C3"/>
+</associations>
+</Column>
+<Column name="METODO_PAGO_id_metodo_pago" id="33EE5D10-4BA6-48F8-0CB8-87D513479239">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>C2E30037-20DD-640A-0F63-A75EF8B078C7</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="E7419D31-F09C-93B9-73D3-AF944B635C5B" referredColumn="A302E8A8-1E26-2AAA-1503-193323EC0646"/>
+</associations>
+</Column>
+<Column name="precio_com_historico" id="FC082035-BCE6-2A35-BB1A-74CAC483292E">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>737BB293-A0F1-B190-27B7-770D9A8AF200</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="monto_abonado" id="9E5FD36D-3A14-A3BB-B219-C6C03163F1C4">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>DCC67D3D-4680-30D9-9EE3-6E9FB24634F4</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="171FD41F-E0DE-455B-3DD0-6C1D62A9B1FE" name="COMISION_PK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>2E4CB8DE-FF03-EBF5-1241-107B9EF1D124</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="252CB3F8-63C0-2D8A-3E0F-64787A282967"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="55AEA175-B56C-53A9-BF02-4B4A3CDEDC84" name="COMISION_METODO_PAGO_FK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>23DB17ED-2C2A-2EAD-3E97-F189BCFA56CF</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="33EE5D10-4BA6-48F8-0CB8-87D513479239"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="3637F3D2-11F5-517F-5E3B-30D49FD25B8E" name="COMISION_TIPO_PLANO_FK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>A51BE96F-4261-C993-438E-91BE41CCEC4A</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="2FAC1981-C197-9C82-AE0E-492584FE4EB4"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="B8408C3D-A6FF-032A-3B4C-1F53EB1EF894" name="COMISION_ESTADO_COMISION_FK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>C17C005B-B1B4-9AB2-9461-33237F794414</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C3A96884-1EEF-A0BA-DE46-A710B608FF1C"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="E412D904-C463-44B5-6132-F06C5AA92FA0" name="COMISION_TIPO_FONDO_FK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>C962F669-56B1-93C9-2DF6-41D1DCE9C2CC</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="0B71D0E4-A3E3-E250-0A93-BCE0BDC06AA8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="D75D4D4C-7243-CB6C-74F7-D7345DF43A60" name="COMISION_TIPO_ACABADO_FK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>B59E0484-2F17-A703-8178-72E8ECD1A5C9</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="E6A02A7B-4655-66F7-D335-A35E8C8B78ED"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="229FE534-B330-7C6D-B6E5-9FCA30CD9E0A" name="COMISION_CLIENTE_FK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>1CC7F835-A61D-E62F-F1EE-C62B4768EA1B</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="89E4D2AF-8F65-8F58-5070-8322D5CC61D6"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

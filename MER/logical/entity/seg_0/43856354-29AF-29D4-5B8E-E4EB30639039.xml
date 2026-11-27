@@ -1,0 +1,53 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="43856354-29AF-29D4-5B8E-E4EB30639039" name="ESTADO_COMISION">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 03:36:06 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_estado" id="CB2F9E07-32F4-8D29-E180-2813E9E83C47">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 03:36:16 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="desc_estado" id="CCE7EA5E-7707-DC15-FBD8-D6F9D8A738F5">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 03:36:26 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="5E976102-86D6-1A65-E374-4433B5AA8BF4" name="ESTADO_COMISION PK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 03:36:25 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>CB2F9E07-32F4-8D29-E180-2813E9E83C47</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

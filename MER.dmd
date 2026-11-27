@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="MER" id="C72E5E09-56FD-69F6-B47C-3B7026B604ED" version="3.5">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 03:12:49 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>C72E5E09-56FD-69F6-B47C-3B7026B604ED</designId>
+</OSDM_Design>

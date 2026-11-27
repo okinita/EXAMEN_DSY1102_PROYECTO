@@ -1,0 +1,67 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="401B0EA6-B44A-50C8-6E4B-CD294C79B057" name="ILUSTRACION">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>F4A75D53-F0DE-592B-9F49-EC1F138AF99C</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_comision" id="A93AAB77-B145-8CA2-08BC-0DA34681BB60">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>A8F4DB04-8B2F-8D2B-948A-232A6074183F</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="4F0F118A-8EE5-9230-AE64-7E3C661C2E3B" referredColumn="252CB3F8-63C0-2D8A-3E0F-64787A282967"/>
+</associations>
+</Column>
+<Column name="resolucion_dpi" id="E9A663DE-3226-A77B-50D8-F5E2FBBF1FE4">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>99562E90-0717-6AFB-D4F9-25723D14B05A</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="formato_archivo" id="3BD707A6-3970-2E1A-A688-B4444E9943EC">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>8E385556-CD5A-C768-5B1A-1945D9B51FE5</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="777C868C-05C1-F7A3-F6EE-395DFEFC48D2" name="ILUSTRACION_PK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>2E4CB8DE-FF03-EBF5-1241-107B9EF1D124</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A93AAB77-B145-8CA2-08BC-0DA34681BB60"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="D64CC41F-2716-F29A-5D40-EA436942343B" name="ILUSTRACION_COMISION_FK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>3B486FD2-31A0-4A51-5911-B21E1D91AF1D</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A93AAB77-B145-8CA2-08BC-0DA34681BB60"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

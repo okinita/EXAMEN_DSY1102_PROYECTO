@@ -1,0 +1,47 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="F50A51F7-C274-B9B6-6AF9-51C96BFFED41" name="TIPO_ACABADO">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>4BA5AD05-C67C-3B69-8654-1EA92B30FD95</generatorID>
+<notes><![CDATA[1 - Lineart
+2 - Color
+3 - Full Render]]></notes>
+<ownerDesignName>MER</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_tipo_acabado" id="AA1E03A4-CAE0-7CE0-0239-3278F8F3785D">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>945D3111-EE1B-8DCD-25C3-ABB516F940FE</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="desc_tipo_acabado" id="7CB31B96-50EA-3145-5E57-0767B7B03B44">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>EA94DA51-D86D-4B0A-23B5-62BF8A23F07D</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="B3AADDDC-4CE7-A634-30E4-6DC680E1BE85" name="TIPO_ACABADO_PK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>846FDB19-0CE3-A6C2-6827-B37A98423922</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="AA1E03A4-CAE0-7CE0-0239-3278F8F3785D"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

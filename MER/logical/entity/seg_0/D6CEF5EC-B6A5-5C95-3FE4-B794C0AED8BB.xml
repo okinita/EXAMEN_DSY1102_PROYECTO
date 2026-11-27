@@ -1,0 +1,196 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="D6CEF5EC-B6A5-5C95-3FE4-B794C0AED8BB" name="COMISION">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 03:12:58 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_comision" id="A8F4DB04-8B2F-8D2B-948A-232A6074183F">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 03:13:41 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="desc_pedido" id="DA5C2038-5B05-1CCD-EB03-56E9657FF5E8">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 03:14:41 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="tamano_lienzo" id="C996E963-C644-86AF-E379-A4E2731965CB">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 03:13:50 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="cant_personaje" id="4F00824E-3C61-816C-D080-92B2852BE700">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:23:40 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="fec_inic_comision" id="3FF72081-722F-08B4-FC56-90A5A0F7FF4A">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 03:33:36 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="fec_entrega_estimada" id="D3B391E0-F720-AFE1-6C96-4F7C2720DBD0">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 04:33:42 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="url_referencia" id="60D7F5B0-A75C-1E9B-4177-B69EDF71FA10">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 03:59:03 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_tipo_plano" id="CB94E810-410E-EEFF-79D5-783ECE1D68DF">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 04:05:28 UTC</createdTime>
+<generatorID>A51BE96F-4261-C993-438E-91BE41CCEC4A</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<referedAttribute>3B76E444-FEDA-EF8A-3ED9-EEEA045D791E</referedAttribute>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_estado" id="DDE98DF3-8A7A-1139-DB92-EE639C7A6A3B">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 04:05:34 UTC</createdTime>
+<generatorID>C17C005B-B1B4-9AB2-9461-33237F794414</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<referedAttribute>CB2F9E07-32F4-8D29-E180-2813E9E83C47</referedAttribute>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_tipo_fondo" id="CBCF1AD0-581E-946C-60E2-C5B487897A16">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 04:06:42 UTC</createdTime>
+<generatorID>C962F669-56B1-93C9-2DF6-41D1DCE9C2CC</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<referedAttribute>DF4CD06A-BBF5-7ACB-9373-1F02B97C90D4</referedAttribute>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_tipo_acabado" id="3099B428-EC91-B510-BA08-9A20AA50F8F4">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 04:07:26 UTC</createdTime>
+<generatorID>B59E0484-2F17-A703-8178-72E8ECD1A5C9</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<referedAttribute>945D3111-EE1B-8DCD-25C3-ABB516F940FE</referedAttribute>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_cliente" id="1744FC21-C461-2F25-F555-AAF7B041F93A">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 04:23:35 UTC</createdTime>
+<generatorID>1CC7F835-A61D-E62F-F1EE-C62B4768EA1B</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<referedAttribute>32678C49-72B7-E6E9-F53E-C64660E9A858</referedAttribute>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_metodo_pago" id="C2E30037-20DD-640A-0F63-A75EF8B078C7">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 04:37:50 UTC</createdTime>
+<generatorID>23DB17ED-2C2A-2EAD-3E97-F189BCFA56CF</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<referedAttribute>707C7677-777E-0A45-3EF8-262055D74050</referedAttribute>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="precio_com_historico" id="737BB293-A0F1-B190-27B7-770D9A8AF200">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:16:42 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="monto_abonado" id="DCC67D3D-4680-30D9-9EE3-6E9FB24634F4">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:24:28 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="2E4CB8DE-FF03-EBF5-1241-107B9EF1D124" name="ENCARGO PK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 03:13:48 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>A8F4DB04-8B2F-8D2B-948A-232A6074183F</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

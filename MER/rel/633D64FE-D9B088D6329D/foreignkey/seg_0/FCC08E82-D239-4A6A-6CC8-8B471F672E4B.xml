@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="FCC08E82-D239-4A6A-6CC8-8B471F672E4B" containerWithKeyObject="7265DB3B-15C8-7696-4F78-2B06C82AD0E5" localFKIndex="D75D4D4C-7243-CB6C-74F7-D7345DF43A60" name="COMISION_TIPO_ACABADO_FK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-26 12:26:26 UTC</createdTime>
+<generatorID>B59E0484-2F17-A703-8178-72E8ECD1A5C9</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<referredTableLongName>TIPO_ACABADO</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>F50A51F7-C274-B9B6-6AF9-51C96BFFED41</referredTableID>
+<keyObject>B3AADDDC-4CE7-A634-30E4-6DC680E1BE85</keyObject>
+<referredKeyID>B3AADDDC-4CE7-A634-30E4-6DC680E1BE85</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_tipo_acabado</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

@@ -1,0 +1,63 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="1E2586B3-947D-1ECA-6588-A0A0245C4171" name="USUARIO">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:26:38 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_usuario" id="1BB3D2F1-C1C7-9098-8CC8-3B12BF0C83DB">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:27:13 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="username" id="0296B48A-3057-D29B-9A09-B4F5E25CC847">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:27:19 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="hash_pass" id="BE5BB7C8-43ED-B413-1E59-E1928313C075">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:27:26 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="943C0383-42A6-694B-FEEF-B0CA1E0595CE" name="USUARIO PK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:27:18 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>1BB3D2F1-C1C7-9098-8CC8-3B12BF0C83DB</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

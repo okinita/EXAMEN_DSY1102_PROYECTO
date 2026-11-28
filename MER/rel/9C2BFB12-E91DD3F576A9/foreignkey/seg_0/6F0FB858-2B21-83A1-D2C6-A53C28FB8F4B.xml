@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="6F0FB858-2B21-83A1-D2C6-A53C28FB8F4B" containerWithKeyObject="A4D1E6B8-8DFC-BCB7-D54C-D0BBB075F1F1" localFKIndex="D3CCDB72-9DA4-3335-F9F3-DC28A4CEE93E" name="COMISION_METODO_PAGO_FK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:42:23 UTC</createdTime>
+<generatorID>23DB17ED-2C2A-2EAD-3E97-F189BCFA56CF</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<referredTableLongName>METODO_PAGO</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>9FBC281B-F1EE-7AAF-5961-BC75A9888B74</referredTableID>
+<keyObject>847DBB70-3D0C-E853-BBBD-37D03BCA9622</keyObject>
+<referredKeyID>847DBB70-3D0C-E853-BBBD-37D03BCA9622</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_metodo_pago</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

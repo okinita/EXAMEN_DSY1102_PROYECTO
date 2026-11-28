@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="97ACCD21-6558-C886-FB8F-3FDC9BB36A0B" containerWithKeyObject="D120894D-BF77-AE1F-27C7-B4614A6873C1" localFKIndex="EE2F98FA-73C8-891F-8424-1A8083687B69" name="COMISIONv1_CLASIFICACION_FONDOv1_FK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:40:41 UTC</createdTime>
+<generatorID>8BC8ACC1-7753-6B8F-4161-6B0D342FC055</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<referredTableLongName>CLASIFICACION_FONDOv1</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>90482C8E-461E-F069-4B8D-15B831761D85</referredTableID>
+<keyObject>9CF1623F-4D60-D63B-941E-0EC7C13BE7B4</keyObject>
+<referredKeyID>9CF1623F-4D60-D63B-941E-0EC7C13BE7B4</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_clas_fondo</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

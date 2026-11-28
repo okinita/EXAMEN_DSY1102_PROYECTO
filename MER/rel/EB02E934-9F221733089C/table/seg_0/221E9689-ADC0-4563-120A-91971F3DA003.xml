@@ -1,0 +1,94 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="221E9689-ADC0-4563-120A-91971F3DA003" name="ANIMACIONv1">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:40:41 UTC</createdTime>
+<generatorID>54C33270-7D8C-3398-AAFA-003D395748C1</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_comision" id="C019C26F-6E9E-CE94-9E1D-E7AD30C0177A">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:40:41 UTC</createdTime>
+<generatorID>E263B26F-B5CE-CE38-331A-B055E06B0413</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="BC8B2637-32A3-81E5-21E8-B7563BB3931C" referredColumn="339854CF-D571-DF85-2244-AA3897DEA765"/>
+</associations>
+</Column>
+<Column name="duracion_animacion" id="B36CC0DA-9914-B712-ADD4-20D08DEA7095">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:40:41 UTC</createdTime>
+<generatorID>7462F9BC-369C-3591-16DC-2F8856A20833</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="fps" id="AE026696-D708-7DF0-9ECE-6751269C3EEA">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:40:41 UTC</createdTime>
+<generatorID>A02EFBCC-B8EC-CFC4-A457-C6BD78F7FEFE</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="formato_video" id="145E8724-484E-A6A5-BE9F-C599886B5A44">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:40:41 UTC</createdTime>
+<generatorID>75248DAB-792E-0FFE-B7E8-7352765B8ABE</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="es_loop" id="BCD2163E-4CA7-F2FB-0A18-7A7CB20B1CCE">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:40:41 UTC</createdTime>
+<generatorID>7E535B55-B0E1-0137-AB40-5506EAF3CBD3</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="es_clean_up" id="AE3376C3-D676-C722-4817-703935B2A5F9">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:40:41 UTC</createdTime>
+<generatorID>EE534C39-4AB7-AA94-234B-B6EA479F5E5C</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="AA669779-B723-AAE7-D31B-4BAD2B489646" name="ANIMACIONv1_PK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:40:41 UTC</createdTime>
+<generatorID>D6AD8AA5-F8BE-151B-B578-C6334A31B42F</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C019C26F-6E9E-CE94-9E1D-E7AD30C0177A"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="C82E8129-9B94-C7E3-6ABD-20493AE89254" name="ANIMACIONv1_COMISIONv1_FK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:40:41 UTC</createdTime>
+<generatorID>C6ECB5A7-05C5-5D80-C783-A93AE0A39250</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C019C26F-6E9E-CE94-9E1D-E7AD30C0177A"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

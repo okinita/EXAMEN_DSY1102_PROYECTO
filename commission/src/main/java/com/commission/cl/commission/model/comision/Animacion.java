@@ -12,9 +12,9 @@ public class Animacion extends Comision implements InterfaceAnimacion {
 
     public Animacion(String descPedido, String tamanoLienzo, int cantPersonajes, Date fechaInicio, Date fechaEntregaEstimada, String urlReferencias, double precioHistorico, double montoAbonado, int duracionAnimacion, double fps, String formatoVideo) {
         super(descPedido, tamanoLienzo, cantPersonajes, fechaInicio, fechaEntregaEstimada, urlReferencias, precioHistorico, montoAbonado);
-        this.duracionAnimacion = duracionAnimacion;
-        this.fps = fps;
-        this.formatoVideo = formatoVideo;
+        setDuracionAnimacion(duracionAnimacion);
+        setFps(fps);
+        setFormatoVideo(formatoVideo);
     }
 
     public int getDuracionAnimacion() {
@@ -22,6 +22,9 @@ public class Animacion extends Comision implements InterfaceAnimacion {
     }
 
     public void setDuracionAnimacion(int duracionAnimacion) {
+        if(duracionAnimacion < 0){
+            throw new IllegalArgumentException("La duración de la animación no puede ser inferior a 0 segundos");
+        }
         this.duracionAnimacion = duracionAnimacion;
     }
 

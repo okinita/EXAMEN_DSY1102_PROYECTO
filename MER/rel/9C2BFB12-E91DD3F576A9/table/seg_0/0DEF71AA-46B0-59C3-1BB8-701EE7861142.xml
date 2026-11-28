@@ -1,0 +1,47 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="0DEF71AA-46B0-59C3-1BB8-701EE7861142" name="CLASIFICACION_ACABADO">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:42:23 UTC</createdTime>
+<generatorID>4BA5AD05-C67C-3B69-8654-1EA92B30FD95</generatorID>
+<notes><![CDATA[1 - Lineart
+2 - Color
+3 - Full Render]]></notes>
+<ownerDesignName>MER</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_clas_acabado" id="511FA267-B54F-911C-0D12-F05525830634">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:42:23 UTC</createdTime>
+<generatorID>945D3111-EE1B-8DCD-25C3-ABB516F940FE</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="desc_tipo_acabado" id="BF342862-7C40-6652-FB5F-24D6A4AE7585">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:42:23 UTC</createdTime>
+<generatorID>EA94DA51-D86D-4B0A-23B5-62BF8A23F07D</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="A41760CE-2E88-32BE-752E-58DA9B87D8F4" name="CLASIFICACION_ACABADO_PK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:42:23 UTC</createdTime>
+<generatorID>846FDB19-0CE3-A6C2-6827-B37A98423922</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="511FA267-B54F-911C-0D12-F05525830634"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

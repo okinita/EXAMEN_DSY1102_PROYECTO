@@ -1,0 +1,44 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="4CA10356-BEB6-4724-81F9-AA5CF8FCCB88" name="CLASIFICACION_FONDO">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:42:23 UTC</createdTime>
+<generatorID>2F627168-7AF3-CD04-9C3A-0D1CB6DAB69C</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id_clas_fondo" id="4F3A2AAA-8C2E-2F3C-7F83-A0EE81AAB902">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:42:23 UTC</createdTime>
+<generatorID>DF4CD06A-BBF5-7ACB-9373-1F02B97C90D4</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="desc_fondo" id="E866DDAA-181F-A88F-9721-322EA6B441B1">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:42:23 UTC</createdTime>
+<generatorID>900F5675-48C0-D02F-B5F6-9A5CAD1B966F</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="AEED8839-7B17-3C85-4AAC-7336663A2C9A" name="CLASIFICACION_FONDO_PK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:42:23 UTC</createdTime>
+<generatorID>B7776404-287D-9F04-5215-2A1E5FEDAC23</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="4F3A2AAA-8C2E-2F3C-7F83-A0EE81AAB902"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

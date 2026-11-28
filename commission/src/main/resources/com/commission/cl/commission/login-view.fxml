@@ -46,7 +46,8 @@
       </HBox>
       <HBox alignment="CENTER" prefHeight="83.0" prefWidth="649.0" spacing="10.0">
          <children>
-            <Button fx:id="btnIngresar" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#ingresoLogin" prefHeight="72.0" prefWidth="112.0" text="Ingresar" />
+            <Button fx:id="btnIngresar" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#ingresoLogin" prefHeight="72.0" prefWidth="112.0" text="Iniciar Sesión" />
+            <Button fx:id="btnRegistrar" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#registrarse" prefHeight="72.0" prefWidth="112.0" text="Registrarse" />
             <Button fx:id="btnSalir" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#salir" prefHeight="72.0" prefWidth="113.0" text="Salir" />
          </children>
          <VBox.margin>

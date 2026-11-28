@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="9DF94C8B-8644-34C6-D48B-158CCBE8B971" containerWithKeyObject="60370800-CD2E-5A9D-F7DC-F86E952D5326" localFKIndex="AA170B6F-185B-08C8-4474-5D762068C312" name="CLIENTE_RED_SOCIAL_RED_SOCIAL_FK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:42:23 UTC</createdTime>
+<generatorID>AD8FE948-6ED7-EBE2-966F-D81B2C97447C</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<referredTableLongName>RED_SOCIAL</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>0F24EC37-FDF4-2D9A-5699-14CDD5289F9D</referredTableID>
+<keyObject>FC85E986-C805-844F-6D5D-9C32BB346AFD</keyObject>
+<referredKeyID>FC85E986-C805-844F-6D5D-9C32BB346AFD</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_red_social</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

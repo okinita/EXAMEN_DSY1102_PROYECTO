@@ -1,0 +1,57 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="D840F2FA-8406-2833-564E-51459E22CF51" name="FORMATO_LIENZO">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 05:30:27 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="EB02E934-2F5C-413F-B646-9F221733089C" value="true"/>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_formato_lienzo" id="E9AB599D-A5CE-EB1F-0DF9-C05D49D774EE">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 05:30:44 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="EB02E934-2F5C-413F-B646-9F221733089C" value="true"/>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="desc_formato_lienzo" id="0FF357D7-F947-D54F-86A7-B695EFE5FF13">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 05:30:55 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="EB02E934-2F5C-413F-B646-9F221733089C" value="true"/>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="E21B801D-A35F-2C60-964C-1D9237458381" name="FORMATO_LIENZO PK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 05:30:54 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="EB02E934-2F5C-413F-B646-9F221733089C" value="true"/>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>E9AB599D-A5CE-EB1F-0DF9-C05D49D774EE</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

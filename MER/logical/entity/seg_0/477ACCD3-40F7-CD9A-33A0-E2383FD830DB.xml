@@ -1,0 +1,62 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="477ACCD3-40F7-CD9A-33A0-E2383FD830DB" name="COMISION_FORMATO">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 06:04:27 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="EB02E934-2F5C-413F-B646-9F221733089C" value="true"/>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_formato_archivo" id="7B618B90-5D6F-2FEB-AB1B-138788F1F850">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 06:04:41 UTC</createdTime>
+<generatorID>C0C5F34D-9AC0-EFB6-8177-53C374A41AA9</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="EB02E934-2F5C-413F-B646-9F221733089C" value="true"/>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<referedAttribute>D064BD3E-D18B-3550-0751-ADDAD0CC7CE9</referedAttribute>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_comision" id="30A16287-DB6F-B19C-5374-CFA4B4A9BE69">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 06:04:46 UTC</createdTime>
+<generatorID>6854459A-4438-F5A3-AF11-3CAA9A08F61E</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="EB02E934-2F5C-413F-B646-9F221733089C" value="true"/>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<referedAttribute>A8F4DB04-8B2F-8D2B-948A-232A6074183F</referedAttribute>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="82AA33AA-4285-79D4-7196-5686FDFB9412" name="COMISION_FORMATO PK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 06:04:41 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="EB02E934-2F5C-413F-B646-9F221733089C" value="true"/>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>7B618B90-5D6F-2FEB-AB1B-138788F1F850</attributeRef>
+<attributeRef>30A16287-DB6F-B19C-5374-CFA4B4A9BE69</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

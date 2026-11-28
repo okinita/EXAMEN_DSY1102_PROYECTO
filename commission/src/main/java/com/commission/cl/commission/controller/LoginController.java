@@ -1,9 +1,8 @@
 package com.commission.cl.commission.controller;
 
 import com.commission.cl.commission.SceneManager;
-import javafx.event.ActionEvent;
+import com.commission.cl.commission.connection.SistemaLogin;
 import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
@@ -12,13 +11,15 @@ import javafx.scene.control.TextField;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class LoginController implements Initializable {
+public class LoginController{
 
     @FXML
     private Button btnIngresar;
 
     @FXML
     private Button btnSalir;
+    @FXML
+    private Button btnRegistrar;
 
 
     @FXML
@@ -30,21 +31,44 @@ public class LoginController implements Initializable {
     @FXML
     private Label lblLoginMensaje;
 
+    private final SistemaLogin login = new SistemaLogin();;
+
 
     @FXML
-    void ingresoLogin(ActionEvent event) {
-
-        String username = txtUsuario.getText().trim();
-        String password = psswdContrasena.getText().trim();
-
-        if (username.isEmpty() && password.isEmpty()){
-
-            lblLoginMensaje.setText("Debes ingresar Usuario y Contraseña!");
+    void registrarse(){
+        String username = validarTexto(txtUsuario);
+        String pass = validarTexto(psswdContrasena);
+        if (login.registrarUsuario(username,pass)){
+            lblLoginMensaje.setText("¡Usuario registrado! Ahora inicia sesión");
+            psswdContrasena.clear();
 
         }
         else{
+            lblLoginMensaje.setText("El usuario ya existe");
+        }
+
+    }
+
+    private String validarTexto(TextField campo){
+        String texto = campo.getText().trim();
+        if (texto.isEmpty()){
+            throw new IllegalArgumentException("Debes ingresar usuario y contraseña");
+        }
+        return texto;
+    }
+    @FXML
+    void ingresoLogin() {
+        String username = validarTexto(txtUsuario);
+        String pass = validarTexto(psswdContrasena);
+        if (login.autenticar(username, pass)){
             SceneManager.cambiarEscena("vistaCliente");
         }
+        else {
+            lblLoginMensaje.setText("¡Usuario o contraseña incorrecto!");
+        }
+
+
+
 
 
 
@@ -52,13 +76,9 @@ public class LoginController implements Initializable {
     }
 
     @FXML
-    void salir(ActionEvent event) {
+    void salir() {
 
     }
 
-    @Override
-    public void initialize(URL location, ResourceBundle resources) {
-
-    }
 }
 

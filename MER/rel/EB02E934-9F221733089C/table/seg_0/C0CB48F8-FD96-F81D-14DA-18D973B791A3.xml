@@ -1,0 +1,84 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="C0CB48F8-FD96-F81D-14DA-18D973B791A3" name="CLIENTE_RED_SOCIALv1">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:40:41 UTC</createdTime>
+<generatorID>C327A490-E940-4AFD-88B2-3A48542DA4B4</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="usuario_red_social" id="9E635048-9204-C33A-747B-B5C9345C685A">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:40:41 UTC</createdTime>
+<generatorID>1CC0C4BC-03F5-47BD-219F-77F1E64151BE</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="RED_SOCIALv1_id_red_social" id="D3CA6F7A-743C-6ADE-2678-2614CDBFBDE9">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:40:41 UTC</createdTime>
+<generatorID>5F601D3C-A5AC-895A-6B0F-92B96C700BBC</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="9A2EE772-CE86-5856-8F47-FF4B7D59A437" referredColumn="32C1B0D6-8FA1-FC91-AAB8-847A92DF6C14"/>
+</associations>
+</Column>
+<Column name="CLIENTEv1_id_cliente" id="1EEBF6BE-DBA5-D593-BF9C-23669DD948F6">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:40:41 UTC</createdTime>
+<generatorID>1A2DB76B-4606-A9F3-8774-9DA18D3F0998</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="80067969-52ED-EAC8-9171-645ED7D28DE0" referredColumn="1EF03384-AD4F-154B-649F-E0E3537E8E9E"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="24D2502D-024B-90FC-9A48-90663DCD0983" name="CLIENTE_RED_SOCIALv1_PK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:40:41 UTC</createdTime>
+<generatorID>B6225530-4ACA-E29D-41C5-61986AE9287B</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D3CA6F7A-743C-6ADE-2678-2614CDBFBDE9"/>
+<colUsage columnID="1EEBF6BE-DBA5-D593-BF9C-23669DD948F6"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="90EAFE8F-F111-01B9-869A-F64E8F59CAC9" name="CLIENTE_RED_SOCIALv1_RED_SOCIALv1_FK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:40:41 UTC</createdTime>
+<generatorID>814977C9-9D8E-9C1C-9EA2-B11CAB2C7A80</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="D3CA6F7A-743C-6ADE-2678-2614CDBFBDE9"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="8C15674B-BFD2-2EBE-3B1C-E8948C6A0FAE" name="CLIENTE_RED_SOCIALv1_CLIENTEv1_FK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:40:41 UTC</createdTime>
+<generatorID>AE275838-0B62-0E17-8985-2904F900BCEF</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="1EEBF6BE-DBA5-D593-BF9C-23669DD948F6"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

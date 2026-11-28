@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="BC8B2637-32A3-81E5-21E8-B7563BB3931C" containerWithKeyObject="221E9689-ADC0-4563-120A-91971F3DA003" localFKIndex="C82E8129-9B94-C7E3-6ABD-20493AE89254" name="ANIMACIONv1_COMISIONv1_FK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:40:41 UTC</createdTime>
+<generatorID>C6ECB5A7-05C5-5D80-C783-A93AE0A39250</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<referredTableLongName>COMISIONv1</referredTableLongName>
+<arc>5351BBA3-EF10-3349-F33A-0BCCC7F927B8</arc>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>D120894D-BF77-AE1F-27C7-B4614A6873C1</referredTableID>
+<keyObject>9E4C5B2F-5B59-CE24-C611-1E802A8BAA9A</keyObject>
+<referredKeyID>9E4C5B2F-5B59-CE24-C611-1E802A8BAA9A</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_comision</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

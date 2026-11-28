@@ -1,0 +1,25 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Diagram class="oracle.dbtools.crest.swingui.logical.DPVLogicalSubView" name="Logical - SubView_1" id="EACC5198-E0DE-0174-1966-20F9C28CAA6A">
+<createdBy>Gotielimcita</createdBy>
+<modifiedBy>Gotielimcita</modifiedBy>
+<createdTime>2026-11-27 20:39:35 UTC</createdTime>
+<autoRoute>false</autoRoute>
+<boxInbox>true</boxInbox>
+<showLegend>false</showLegend>
+<showLabels>false</showLabels>
+<showRelAttributes>false</showRelAttributes>
+<gridEnabled>false</gridEnabled>
+<showGrid>false</showGrid>
+<diagramColor>-1</diagramColor>
+<display>false</display>
+<notation>1</notation>
+<showComments>true</showComments>
+<objectViews>
+<OView class="oracle.dbtools.crest.swingui.TVNote" oid="455AE3B0-56A1-23CA-0D8C-9D5942EDEA12" otype="Note" vid="696A8A96-987C-8900-9C8A-79DEC72861D1">
+<hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
+<bounds x="455" y="174" width="1" height="1"/>
+<comment>Haga clic dos veces para 
+editar el texto.</comment>
+</OView>
+</objectViews>
+</Diagram>

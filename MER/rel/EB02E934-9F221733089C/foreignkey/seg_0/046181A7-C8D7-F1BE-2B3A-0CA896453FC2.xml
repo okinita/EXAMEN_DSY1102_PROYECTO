@@ -1,0 +1,17 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="046181A7-C8D7-F1BE-2B3A-0CA896453FC2" containerWithKeyObject="D120894D-BF77-AE1F-27C7-B4614A6873C1" localFKIndex="081C026F-AE2A-3763-288B-1A9462CC9FB1" name="COMISIONv1_CLASIFICACION_PLANOv1_FK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-27 20:40:41 UTC</createdTime>
+<generatorID>6F560913-20EB-8D5C-1B50-C49835FE34D9</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<referredTableLongName>CLASIFICACION_PLANOv1</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>3D2146FF-7792-A3E5-49E8-17825AB1E257</referredTableID>
+<keyObject>BC08130D-134A-367E-835C-7CB98F8C8798</keyObject>
+<referredKeyID>BC08130D-134A-367E-835C-7CB98F8C8798</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id_clas_plano</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

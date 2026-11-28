@@ -3,6 +3,9 @@ module com.commission.cl.commission {
     requires javafx.fxml;
 
     requires org.kordamp.bootstrapfx.core;
+    requires java.sql;
+    requires jbcrypt;
+    requires java.net.http;
 
     opens com.commission.cl.commission to javafx.fxml;
     opens com.commission.cl.commission.controller to javafx.fxml;

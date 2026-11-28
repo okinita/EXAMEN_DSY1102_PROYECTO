@@ -1,0 +1,94 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="78333824-2D2B-84DD-563B-4CF8B7365D07" name="ABONO_COMISION">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 05:57:18 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="EB02E934-2F5C-413F-B646-9F221733089C" value="true"/>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_abono" id="9D5D629D-5AC2-DC1B-A9BA-CE23D197EFCF">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 05:57:24 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="EB02E934-2F5C-413F-B646-9F221733089C" value="true"/>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="monto" id="79AF9B71-5D53-1DCD-E394-513ECA71B58D">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 05:57:33 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="EB02E934-2F5C-413F-B646-9F221733089C" value="true"/>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="fec_abono" id="9D694C47-5650-8034-7EAC-2E960BF71330">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 05:57:49 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="EB02E934-2F5C-413F-B646-9F221733089C" value="true"/>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_comision" id="48B38E19-BC69-37B1-AF7C-096D9A2267B0">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 05:58:08 UTC</createdTime>
+<generatorID>10DE7C0D-66A4-D406-2413-18B224FB35E1</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="EB02E934-2F5C-413F-B646-9F221733089C" value="true"/>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<referedAttribute>A8F4DB04-8B2F-8D2B-948A-232A6074183F</referedAttribute>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_metodo_pago" id="69AF421E-6CB4-3D68-2470-71AFD7E19221">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 05:58:12 UTC</createdTime>
+<generatorID>D1BF4409-C6B0-DCF2-591B-E0E7DD430ABB</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="EB02E934-2F5C-413F-B646-9F221733089C" value="true"/>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<referedAttribute>707C7677-777E-0A45-3EF8-262055D74050</referedAttribute>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="2C61A008-05DB-C80A-7113-44596B118EA8" name="ABONO_COMISION PK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 05:57:32 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="EB02E934-2F5C-413F-B646-9F221733089C" value="true"/>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>9D5D629D-5AC2-DC1B-A9BA-CE23D197EFCF</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

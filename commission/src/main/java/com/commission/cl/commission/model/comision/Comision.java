@@ -16,6 +16,7 @@ public abstract class Comision {
     protected String urlReferencias;
     protected double precioHistorico;
     protected double montoAbonado;
+    protected EstadoComision estado;
 
     protected List<Clasificacion> clasificaciones = new ArrayList<>();
     protected Clasificacion tarifaPersonajeExtra;

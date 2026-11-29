@@ -1,21 +1,19 @@
 package com.commission.cl.commission.model.comision;
 
-import com.commission.cl.commission.model.tipo.Clasificacion;
+import com.commission.cl.commission.model.detalle.ReglaPrecio;
+import com.commission.cl.commission.model.enums.EstadoComision;
 
 import java.util.Date;
+import java.util.Map;
 
 
 public class Ilustracion extends Comision{
 
     private int resolucionDpi;
-    private String formatoArchivo;
 
-
-
-    public Ilustracion(String descPedido, String tamanoLienzo, int cantPersonajes, Date fechaInicio, Date fechaEntregaEstimada, String urlReferencias, double precioHistorico, double montoAbonado, int resolucionDpi, String formatoArchivo) {
-        super(descPedido, tamanoLienzo, cantPersonajes, fechaInicio, fechaEntregaEstimada, urlReferencias, precioHistorico, montoAbonado);
+    public Ilustracion(String tituloComision, String descComision, int cantPersonajes, Date fechaInicio, Date fechaEntregaEstimada, Date fechaEntregaFinal, double precioHistorico, EstadoComision estado, int resolucionDpi) {
+        super(tituloComision, descComision, cantPersonajes, fechaInicio, fechaEntregaEstimada, fechaEntregaFinal, precioHistorico, estado);
         this.resolucionDpi = resolucionDpi;
-        this.formatoArchivo = formatoArchivo;
     }
 
     public int getResolucionDpi() {
@@ -26,13 +24,6 @@ public class Ilustracion extends Comision{
         this.resolucionDpi = resolucionDpi;
     }
 
-    public String getFormatoArchivo() {
-        return formatoArchivo;
-    }
-
-    public void setFormatoArchivo(String formatoArchivo) {
-        this.formatoArchivo = formatoArchivo;
-    }
 
     @Override
     public String getTipoComision() {
@@ -40,15 +31,10 @@ public class Ilustracion extends Comision{
     }
 
     @Override
-    public double costoComision(int cantPersonajes) {
-        double costo = 0;
-        for (Clasificacion clasificacione : clasificaciones) {
-            costo += clasificacione.getPrecio();
-        }
-        if (cantPersonajes > 1){
-            costo = costo + tarifaPersonajeExtra.getPrecio();
-        }
+    public double costoComision(Map<String, ReglaPrecio> reglas) {
+        double precioBase = reglas.containsKey("BASE_ILUSTRACION") ? reglas.get("BASE_ILUSTRACION").getValorFijo() : 0.0;
 
-        return costo;
+        return calcularCostoBase(precioBase, reglas);
+
     }
 }

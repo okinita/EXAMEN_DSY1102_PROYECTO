@@ -1,20 +1,21 @@
 package com.commission.cl.commission.model.comision;
 
-import com.commission.cl.commission.model.tipo.Clasificacion;
+import com.commission.cl.commission.model.detalle.ReglaPrecio;
+import com.commission.cl.commission.model.enums.EstadoComision;
+import com.commission.cl.commission.model.interfaces.InterfaceAnimacion;
 
 import java.util.Date;
+import java.util.Map;
 
 public class Animacion extends Comision implements InterfaceAnimacion {
 
     private int duracionAnimacion;
     private double fps;
-    private String formatoVideo;
 
-    public Animacion(String descPedido, String tamanoLienzo, int cantPersonajes, Date fechaInicio, Date fechaEntregaEstimada, String urlReferencias, double precioHistorico, double montoAbonado, int duracionAnimacion, double fps, String formatoVideo) {
-        super(descPedido, tamanoLienzo, cantPersonajes, fechaInicio, fechaEntregaEstimada, urlReferencias, precioHistorico, montoAbonado);
-        setDuracionAnimacion(duracionAnimacion);
-        setFps(fps);
-        setFormatoVideo(formatoVideo);
+    public Animacion(String tituloComision, String descComision, int cantPersonajes, Date fechaInicio, Date fechaEntregaEstimada, Date fechaEntregaFinal, double precioHistorico, EstadoComision estado, int duracionAnimacion, double fps) {
+        super(tituloComision, descComision, cantPersonajes, fechaInicio, fechaEntregaEstimada, fechaEntregaFinal, precioHistorico, estado);
+        this.duracionAnimacion = duracionAnimacion;
+        this.fps = fps;
     }
 
     public int getDuracionAnimacion() {
@@ -36,13 +37,6 @@ public class Animacion extends Comision implements InterfaceAnimacion {
         this.fps = fps;
     }
 
-    public String getFormatoVideo() {
-        return formatoVideo;
-    }
-
-    public void setFormatoVideo(String formatoVideo) {
-        this.formatoVideo = formatoVideo;
-    }
 
     @Override
     public String getTipoComision() {
@@ -56,20 +50,29 @@ public class Animacion extends Comision implements InterfaceAnimacion {
     }
 
     @Override
-    public double costoComision(int cantPersonajes) {
-        double costo = 0;
-        if (esCleanUp()){
-            for (Clasificacion clasificacione : clasificaciones) {
-                costo += clasificacione.getPrecio();
-            }
-
-
-        }
-        else if (esLoop()) {
-
+    public double costoComision(Map<String, ReglaPrecio> reglas) {
+        double precioBase = reglas.containsKey("BASE_ANIMACION") ? reglas.get("BASE_ANIMACION").getValorFijo() : 0.0;
+        double total = calcularCostoBase(precioBase,reglas);
+        if (this.duracionAnimacion > 0 && reglas.containsKey("SEGUNDO_ANIMACION")){
+            double tarifaSegundo = reglas.get("SEGUNDO_ANIMACION").getValorFijo();
+            total += tarifaSegundo * this.duracionAnimacion;
 
         }
-        return costo;
+
+        if (esLoop() && reglas.containsKey("ANIMACION_LOOP")){
+            ReglaPrecio reglaLoop = reglas.get("ANIMACION_LOOP");
+            total = (total + reglaLoop.getValorFijo()) * reglaLoop.getMultiplicador();
+
+        }
+
+        if (esCleanUp() && reglas.containsKey("ANIMACION_CLEAN_UP")){
+            ReglaPrecio reglaClean = reglas.get("ANIMACION_CLEAN_UP");
+            total = (total + reglaClean.getValorFijo()) * reglaClean.getMultiplicador();
+
+        }
+        return total;
+
+
     }
 
     @Override

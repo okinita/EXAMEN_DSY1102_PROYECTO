@@ -1,10 +1,10 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="C7E54CD7-4A59-E6A5-DE66-08418057360A" name="CLASIFICACION_PLANO">
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="FD6A2FD9-FD7C-7C45-17CC-6F2AD0121E39" name="ESTADO_COMISION">
 <createdBy>Gotielimcita</createdBy>
-<createdTime>2026-11-26 03:21:30 UTC</createdTime>
+<createdTime>2026-11-28 14:04:31 UTC</createdTime>
 <ownerDesignName>MER</ownerDesignName>
 <engineerTo>
-<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
 </engineerTo>
 <adequatelyNormalized>NO</adequatelyNormalized>
 <expectedVolumes>0</expectedVolumes>
@@ -15,38 +15,38 @@
 <minVolumes>0</minVolumes>
 <normalForm>Third</normalForm>
 <attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
-<Attribute name="id_clas_plano" id="3B76E444-FEDA-EF8A-3ED9-EEEA045D791E">
+<Attribute name="id_estado" id="1E4E3756-1856-5AD5-DE2D-0D6F1A418607">
 <createdBy>Gotielimcita</createdBy>
-<createdTime>2026-11-26 03:24:48 UTC</createdTime>
+<createdTime>2026-11-28 14:08:38 UTC</createdTime>
 <ownerDesignName>MER</ownerDesignName>
 <engineerTo>
-<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
 </engineerTo>
 <use>0</use>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="desc_tipo_plano" id="AB6E5B7B-4542-7C64-BF73-9B693E3132F2">
+<Attribute name="desc_estado" id="EDC944DD-0642-C5DD-DEEA-67309FBCED49">
 <createdBy>Gotielimcita</createdBy>
-<createdTime>2026-11-26 03:24:56 UTC</createdTime>
+<createdTime>2026-11-28 14:08:43 UTC</createdTime>
 <ownerDesignName>MER</ownerDesignName>
 <engineerTo>
-<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
 </engineerTo>
 <use>0</use>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 </attributes>
 <identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
-<identifier id="4D5DE54C-F4C2-EB0A-5610-A4C9C113B44F" name="TIPO_PLANO PK">
+<identifier id="EDEA2468-80DC-1032-AF2B-C274F3E186DE" name="ESTADO_COMISION PK">
 <createdBy>Gotielimcita</createdBy>
-<createdTime>2026-11-26 03:24:55 UTC</createdTime>
+<createdTime>2026-11-28 14:08:42 UTC</createdTime>
 <ownerDesignName>MER</ownerDesignName>
 <engineerTo>
-<item key="633D64FE-FF88-D35F-1C03-D9B088D6329D" value="true"/>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
 </engineerTo>
 <pk>true</pk>
 <usedAttributes>
-<attributeRef>3B76E444-FEDA-EF8A-3ED9-EEEA045D791E</attributeRef>
+<attributeRef>1E4E3756-1856-5AD5-DE2D-0D6F1A418607</attributeRef>
 </usedAttributes>
 </identifier>
 </identifiers>

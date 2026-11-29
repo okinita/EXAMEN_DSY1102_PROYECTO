@@ -1,0 +1,85 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="926C8A79-6C85-2692-74AD-A0FFBB0C9AE3" name="OPCION_CLASIFICACION">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 14:16:43 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_categoria" id="74277FE6-CFDF-06AA-6D8B-0A54D12D3898">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 14:18:35 UTC</createdTime>
+<generatorID>E036A84F-4FC5-4A7C-8987-66A8BD16883A</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<referedAttribute>E3C52AE3-52E8-BDB1-51A9-4601223ED5D1</referedAttribute>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_opcion" id="D3D1FD10-A112-D5A9-696E-848F392CCD64">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 21:10:26 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="desc_opcion" id="DC463FD1-469D-DB44-269B-92C08391D402">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 21:10:36 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="incremento_fijo" id="5EF5E3D4-2D13-A87C-8B27-0445A3CD99BB">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 21:10:55 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="multiplicador" id="2345DBC2-5B3F-6CFC-B9A6-05CDCCFA373F">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 21:11:05 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="3FBB5F0A-70F1-520D-C02C-737114806D12" name="OPCION_CLASIFICACION PK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 21:10:31 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>D3D1FD10-A112-D5A9-696E-848F392CCD64</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

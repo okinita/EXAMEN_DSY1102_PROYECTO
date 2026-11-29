@@ -1,0 +1,86 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="843A85AE-EE79-DF78-2A10-259825995EE8" name="ALT_COMISION">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 13:47:41 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id_alt_comision" id="B98D9282-78BB-6EB8-D79B-BB03E3536AD9">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 13:48:07 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="desc_alt" id="8A344042-DA8C-701B-5DB4-501476D859D6">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 13:48:29 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="precio_alt" id="834B3498-7D99-2BC3-66CF-9E149E4ACF9C">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 13:49:25 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="esta_terminado" id="5589979C-5B47-E97D-0E8A-C4D273BCE44C">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 13:50:06 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id_comision" id="81949989-3D1C-CED7-E94C-3D3F7E511A46">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 13:59:57 UTC</createdTime>
+<generatorID>0A7BDCD8-6D22-582A-6356-5C1CA068D5D7</generatorID>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<referedAttribute>A8F4DB04-8B2F-8D2B-948A-232A6074183F</referedAttribute>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="FA4C4AA0-FD46-63F5-4E72-2F13CCFBC630" name="ALT_COMISION PK">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 13:48:27 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>B98D9282-78BB-6EB8-D79B-BB03E3536AD9</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

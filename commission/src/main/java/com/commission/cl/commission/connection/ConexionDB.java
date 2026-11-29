@@ -24,9 +24,5 @@ public class ConexionDB {
         return DriverManager.getConnection(URL,USER,PASS);
     }
 
-    static void main() throws SQLException {
-        Connection cnx = getConnection();
-    }
 
-    //https://kzvpqigbopudptigigzq.supabase.co/rest/v1/
 }

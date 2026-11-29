@@ -1,4 +1,4 @@
-package com.commission.cl.commission.model.comision;
+package com.commission.cl.commission.model.enums;
 
 public enum EstadoComision {
     NO_INICIADO,

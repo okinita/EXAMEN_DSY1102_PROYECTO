@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Relation_42" directorySegmentName="seg_0" id="E036A84F-4FC5-4A7C-8987-66A8BD16883A">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-28 14:18:35 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<sourcePk>D5E1BB3B-1D4A-EB56-A24A-0583289AA7AB</sourcePk>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>80F296B4-F908-5F22-ACBC-DFD17CB6EF12</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>926C8A79-6C85-2692-74AD-A0FFBB0C9AE3</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

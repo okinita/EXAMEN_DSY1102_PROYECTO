@@ -1,4 +1,4 @@
-package com.commission.cl.commission.model.comision;
+package com.commission.cl.commission.model.interfaces;
 
 public interface InterfaceAnimacion {
 

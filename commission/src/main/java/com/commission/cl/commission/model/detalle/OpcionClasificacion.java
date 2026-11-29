@@ -1,0 +1,70 @@
+package com.commission.cl.commission.model.detalle;
+
+public class OpcionClasificacion {
+    private int idOpcion;
+    protected String descOpcion;
+    private double precioFijo;
+    private double multiplicador;
+    private boolean activo;
+    private CategoriaClasificacion categoria;
+
+    public OpcionClasificacion(String descOpcion, double precioFijo, double multiplicador, boolean activo, CategoriaClasificacion categoria) {
+        this.descOpcion = descOpcion;
+        this.precioFijo = precioFijo;
+        this.multiplicador = multiplicador;
+        this.activo = activo;
+        this.categoria = categoria;
+    }
+
+
+    public int getIdOpcion() {
+        return idOpcion;
+    }
+
+    public void setIdOpcion(int idOpcion) {
+        this.idOpcion = idOpcion;
+    }
+
+    public String getDescOpcion() {
+        return descOpcion;
+    }
+
+    public void setDescOpcion(String descOpcion) {
+        this.descOpcion = descOpcion;
+    }
+
+    public double getPrecioFijo() {
+        return precioFijo;
+    }
+
+    public void setPrecioFijo(double precioFijo) {
+        this.precioFijo = precioFijo;
+    }
+
+    public double getMultiplicador() {
+        return multiplicador;
+    }
+
+    public void setMultiplicador(double multiplicador) {
+        this.multiplicador = multiplicador;
+    }
+
+    public CategoriaClasificacion getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(CategoriaClasificacion categoria) {
+        this.categoria = categoria;
+    }
+
+    public boolean isActivo() {
+        return activo;
+    }
+
+    public void setActivo(boolean activo) {
+        this.activo = activo;
+    }
+
+    //public abstract String getClasificacion();
+
+}

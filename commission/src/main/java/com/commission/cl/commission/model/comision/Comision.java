@@ -1,36 +1,37 @@
 package com.commission.cl.commission.model.comision;
 
-import com.commission.cl.commission.model.tipo.Clasificacion;
+import com.commission.cl.commission.model.detalle.AltComision;
+import com.commission.cl.commission.model.detalle.ReglaPrecio;
+import com.commission.cl.commission.model.enums.EstadoComision;
+import com.commission.cl.commission.model.detalle.OpcionClasificacion;
 
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 public abstract class Comision {
     protected int idComision;
-    protected String descPedido;
-    protected String tamanoLienzo;
+    protected String tituloComision;
+    protected String descComision;
     protected int cantPersonajes;
     protected Date fechaInicio;
     protected Date fechaEntregaEstimada;
-    protected String urlReferencias;
+    protected Date fechaEntregaFinal;
     protected double precioHistorico;
-    protected double montoAbonado;
     protected EstadoComision estado;
 
-    protected List<Clasificacion> clasificaciones = new ArrayList<>();
-    protected Clasificacion tarifaPersonajeExtra;
-
-
-    public Comision(String descPedido, String tamanoLienzo, int cantPersonajes, Date fechaInicio, Date fechaEntregaEstimada, String urlReferencias, double precioHistorico, double montoAbonado) {
-        this.descPedido = descPedido;
-        this.tamanoLienzo = tamanoLienzo;
+    protected List<OpcionClasificacion> clasificaciones = new ArrayList<>();
+    protected List<AltComision> alts = new ArrayList<>();
+    public Comision(String tituloComision, String descComision, int cantPersonajes, Date fechaInicio, Date fechaEntregaEstimada, Date fechaEntregaFinal, double precioHistorico, EstadoComision estado) {
+        this.tituloComision = tituloComision;
+        this.descComision = descComision;
         this.cantPersonajes = cantPersonajes;
         this.fechaInicio = fechaInicio;
         this.fechaEntregaEstimada = fechaEntregaEstimada;
-        this.urlReferencias = urlReferencias;
+        this.fechaEntregaFinal = fechaEntregaFinal;
         this.precioHistorico = precioHistorico;
-        this.montoAbonado = montoAbonado;
+        this.estado = estado;
     }
 
     public int getIdComision() {
@@ -41,36 +42,20 @@ public abstract class Comision {
         this.idComision = idComision;
     }
 
-    public List<Clasificacion> getClasificaciones() {
-        return clasificaciones;
+    public String getTituloComision() {
+        return tituloComision;
     }
 
-    public void setClasificaciones(List<Clasificacion> clasificaciones) {
-        this.clasificaciones = clasificaciones;
+    public void setTituloComision(String tituloComision) {
+        this.tituloComision = tituloComision;
     }
 
-    public Clasificacion getTarifaPersonajeExtra() {
-        return tarifaPersonajeExtra;
+    public String getDescComision() {
+        return descComision;
     }
 
-    public void setTarifaPersonajeExtra(Clasificacion tarifaPersonajeExtra) {
-        this.tarifaPersonajeExtra = tarifaPersonajeExtra;
-    }
-
-    public String getDescPedido() {
-        return descPedido;
-    }
-
-    public void setDescPedido(String descPedido) {
-        this.descPedido = descPedido;
-    }
-
-    public String getTamanoLienzo() {
-        return tamanoLienzo;
-    }
-
-    public void setTamanoLienzo(String tamanoLienzo) {
-        this.tamanoLienzo = tamanoLienzo;
+    public void setDescComision(String descComision) {
+        this.descComision = descComision;
     }
 
     public int getCantPersonajes() {
@@ -97,12 +82,12 @@ public abstract class Comision {
         this.fechaEntregaEstimada = fechaEntregaEstimada;
     }
 
-    public String getUrlReferencias() {
-        return urlReferencias;
+    public Date getFechaEntregaFinal() {
+        return fechaEntregaFinal;
     }
 
-    public void setUrlReferencias(String urlReferencias) {
-        this.urlReferencias = urlReferencias;
+    public void setFechaEntregaFinal(Date fechaEntregaFinal) {
+        this.fechaEntregaFinal = fechaEntregaFinal;
     }
 
     public double getPrecioHistorico() {
@@ -113,21 +98,55 @@ public abstract class Comision {
         this.precioHistorico = precioHistorico;
     }
 
-    public double getMontoAbonado() {
-        return montoAbonado;
+    public EstadoComision getEstado() {
+        return estado;
     }
 
-    public void setMontoAbonado(double montoAbonado) {
-        this.montoAbonado = montoAbonado;
+    public void setEstado(EstadoComision estado) {
+        this.estado = estado;
     }
 
-    public void agregarClasificacion(Clasificacion clasificacion){
-        if (clasificacion != null){
-            clasificaciones.add(clasificacion);
-        }
+    public List<OpcionClasificacion> getClasificaciones() {
+        return clasificaciones;
+    }
 
+    public void setClasificaciones(List<OpcionClasificacion> clasificaciones) {
+        this.clasificaciones = clasificaciones;
+    }
+
+    public List<AltComision> getAlts() {
+        return alts;
+    }
+
+    public void setAlts(List<AltComision> alts) {
+        this.alts = alts;
     }
 
     public abstract String getTipoComision();
-    public abstract double costoComision(int cantPersonajes);
+    public abstract double costoComision(Map<String, ReglaPrecio> reglas);
+
+    protected double calcularCostoBase(double precioInicial, Map<String, ReglaPrecio> reglas){
+        double subtotal = precioInicial;
+
+        for (OpcionClasificacion clasificacione : clasificaciones) {
+            subtotal += clasificacione.getPrecioFijo();
+        }
+
+        for (OpcionClasificacion clasificacione : clasificaciones) {
+            subtotal *= clasificacione.getMultiplicador();
+
+        }
+
+        if (this.cantPersonajes > 1 && reglas.containsKey("PERSONAJE_EXTRA")){
+            int extras = this.cantPersonajes - 1;
+            ReglaPrecio reglaPers = reglas.get("PERSONAJE EXTRA");
+            subtotal += (subtotal * extras * reglaPers.getMultiplicador()) + (extras * reglaPers.getValorFijo());
+        }
+        for (AltComision alt : alts) {
+            subtotal += alt.getPrecioAlt();
+
+        }
+        return subtotal;
+
+    }
 }

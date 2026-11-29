@@ -1,12 +1,12 @@
 package com.commission.cl.commission.model.cliente;
 
-public class RedSocial {
+public class ClienteRedSocial {
     private int idRedSocial;
     private String descripcionRedSocial;
     private String usernameRedSocial;
 
 
-    public RedSocial(int idRedSocial, String descripcionRedSocial, String usernameRedSocial) {
+    public ClienteRedSocial(int idRedSocial, String descripcionRedSocial, String usernameRedSocial) {
         this.idRedSocial = idRedSocial;
         this.descripcionRedSocial = descripcionRedSocial;
         this.usernameRedSocial = usernameRedSocial;

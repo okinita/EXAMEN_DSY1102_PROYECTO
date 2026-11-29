@@ -4,10 +4,10 @@ public class Cliente {
     private int idCliente;
     private String nombreCliente;
     private String mail;
-    private RedSocial redContacto;
+    private ClienteRedSocial redContacto;
 
 
-    public Cliente(int idCliente, String nombreCliente, String mail, RedSocial redContacto) {
+    public Cliente(int idCliente, String nombreCliente, String mail, ClienteRedSocial redContacto) {
         this.idCliente = idCliente;
         this.nombreCliente = nombreCliente;
         this.mail = mail;
@@ -38,11 +38,11 @@ public class Cliente {
         this.mail = mail;
     }
 
-    public RedSocial getRedContacto() {
+    public ClienteRedSocial getRedContacto() {
         return redContacto;
     }
 
-    public void setRedContacto(RedSocial redContacto) {
+    public void setRedContacto(ClienteRedSocial redContacto) {
         this.redContacto = redContacto;
     }
 }

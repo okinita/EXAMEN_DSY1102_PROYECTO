@@ -35,6 +35,16 @@
 <use>0</use>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
+<Attribute name="es_sistema" id="716D52FF-EC24-EC11-4BD3-34C6A5B7AFBB">
+<createdBy>Gotielimcita</createdBy>
+<createdTime>2026-11-29 04:23:37 UTC</createdTime>
+<ownerDesignName>MER</ownerDesignName>
+<engineerTo>
+<item key="9C2BFB12-BE7D-D39C-CB69-E91DD3F576A9" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
 </attributes>
 <identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
 <identifier id="D5E1BB3B-1D4A-EB56-A24A-0583289AA7AB" name="CATEGORIA_CLASIFICACION PK">

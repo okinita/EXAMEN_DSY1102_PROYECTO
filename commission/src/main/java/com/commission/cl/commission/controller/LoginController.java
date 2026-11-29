@@ -61,7 +61,7 @@ public class LoginController{
         String username = validarTexto(txtUsuario);
         String pass = validarTexto(psswdContrasena);
         if (login.autenticar(username, pass)){
-            SceneManager.cambiarEscena("vistaCliente");
+            SceneManager.cambiarEscena("main-view");
         }
         else {
             lblLoginMensaje.setText("¡Usuario o contraseña incorrecto!");

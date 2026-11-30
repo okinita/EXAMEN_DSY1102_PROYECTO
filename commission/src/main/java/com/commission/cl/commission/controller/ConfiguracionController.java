@@ -1,9 +1,11 @@
 package com.commission.cl.commission.controller;
 
-import com.commission.cl.commission.DAO.CatalogoDAO;
-import com.commission.cl.commission.DAO.OpcionClasificacionDAO;
+import com.commission.cl.commission.DAO.*;
 import com.commission.cl.commission.model.detalle.CategoriaClasificacion;
+import com.commission.cl.commission.model.detalle.FormatoArchivo;
+import com.commission.cl.commission.model.detalle.FormatoLienzo;
 import com.commission.cl.commission.model.detalle.OpcionClasificacion;
+import com.commission.cl.commission.model.pago.MetodoPago;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -24,7 +26,7 @@ import javafx.scene.control.TextField;
 import java.sql.SQLException;
 
 public class ConfiguracionController {
-
+    // CONFIGURACION CLASIFICACION Y OPCIONES
     @FXML
     private Button btnAgregarCategoria;
 
@@ -76,17 +78,75 @@ public class ConfiguracionController {
     @FXML
     private TextField txtPrecioFijo;
 
+    //DAOS
     private final CatalogoDAO catDao = new CatalogoDAO();
     private final OpcionClasificacionDAO opDao = new OpcionClasificacionDAO();
+    private final FormatoArchivoDAO archivoDao = new FormatoArchivoDAO();
+    private final LienzoDAO lienzoDao = new LienzoDAO();
+    private final MetodoPagoDAO pagoDao = new MetodoPagoDAO();
 
     private CategoriaClasificacion categoriaActiva;
     private OpcionClasificacion opcionEnEdicion;
 
+
+    // FORMATOS Y PAGOS
+
+    @FXML
+    private Button btnAnadirFormato;
+
+    @FXML
+    private Button btnAnadirLienzo;
+
+    @FXML
+    private Button btnAnadirMetodo;
+
+
+    @FXML
+    private Button btnEliminarFormato;
+
+    @FXML
+    private Button btnEliminarLienzo;
+
+    @FXML
+    private Button btnEliminarMetodo;
+
+
+    @FXML
+    private ListView<FormatoArchivo> listArchivo;
+
+
+    @FXML
+    private ListView<FormatoLienzo> listLienzo;
+
+    @FXML
+    private ListView<MetodoPago> listMetodoPago;
+
+
+    @FXML
+    private TextField txtNuevoFormato;
+
+    @FXML
+    private TextField txtNuevoLienzo;
+
+    @FXML
+    private TextField txtNuevoMetodo;
+
+
+
+
+
+
+    //ss
+
     @FXML
     private void initialize(){
         cargarCategorias();
+        cargarFormatoArchivos();
+        cargarLienzos();
+        cargarMetodoPagos();
         configurarColumnas();
         listenerConfig();
+
 
 
     }
@@ -139,11 +199,7 @@ public class ConfiguracionController {
 
     @FXML
     void anadirCategoria() {
-        String nombre = txtNuevaCategoria.getText().trim();
-        if (nombre.isEmpty()){
-            System.out.println("NO");
-            return;
-        }
+        String nombre = validarTexto(txtNuevaCategoria);
         try {
             CategoriaClasificacion nueva = new CategoriaClasificacion(nombre,chkEsSistema.isSelected());
             catDao.guardar(nueva);
@@ -188,11 +244,7 @@ public class ConfiguracionController {
             System.out.println("NO");
             return;
         }
-        String desc = txtDescOpcion.getText().trim();
-        if (desc.isEmpty()){
-            System.out.println("no");
-            return;
-        }
+        String desc = validarTexto(txtDescOpcion);
         try{
             double precioFijo = txtPrecioFijo.getText().isBlank() ? 0.0 :
                     Double.parseDouble(txtPrecioFijo.getText().trim());
@@ -244,6 +296,125 @@ public class ConfiguracionController {
         txtMultiplicador.clear();
         tablaOpciones.getSelectionModel().clearSelection();
 
+    }
+
+// FORMATOS Y PAGOS
+
+    private void cargarLienzos(){
+        try{
+            listLienzo.setItems(FXCollections.observableArrayList(lienzoDao.obtenerTodos()));
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    private void cargarFormatoArchivos(){
+        try{
+            listArchivo.setItems(FXCollections.observableArrayList(archivoDao.obtenerTodos()));
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    private void cargarMetodoPagos(){
+        try{
+            listMetodoPago.setItems(FXCollections.observableArrayList(pagoDao.obtenerTodos()));
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+
+    @FXML
+    void anadirFormato() {
+        String desc = validarTexto(txtNuevoFormato);
+        try{
+            archivoDao.guardar(new FormatoArchivo(desc));
+            txtNuevoFormato.clear();
+            cargarFormatoArchivos();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    @FXML
+    void anadirLienzo() {
+        String desc = validarTexto(txtNuevoLienzo);
+        try{
+            lienzoDao.guardar(new FormatoLienzo(desc));
+            txtNuevoLienzo.clear();
+            cargarLienzos();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
+    void anadirMetodo() {
+        String desc = validarTexto(txtNuevoMetodo); //METERLO DENTRO DEL TRY Y COLOCAR ILLEGAL -- con todos
+        try{
+            pagoDao.guardar(new MetodoPago(desc));
+            txtNuevoMetodo.clear();
+            cargarMetodoPagos();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+
+    @FXML
+    void eliminarFormato() {
+        FormatoArchivo seleccionado = listArchivo.getSelectionModel().getSelectedItem();
+        if (seleccionado == null){
+            return;
+        }
+        try{
+            archivoDao.eliminar(seleccionado.getIdFormatoArchivo());
+            cargarFormatoArchivos();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    @FXML
+    void eliminarLienzo() {
+        FormatoLienzo seleccionado = listLienzo.getSelectionModel().getSelectedItem();
+        if (seleccionado == null){
+            return;
+        }
+        try {
+            lienzoDao.eliminar(seleccionado.getIdLienzo());
+            cargarLienzos();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    @FXML
+    void eliminarMetodo() {
+        MetodoPago seleccionado = listMetodoPago.getSelectionModel().getSelectedItem();
+        if (seleccionado == null){
+            return;
+        }
+        try{
+            pagoDao.eliminar(seleccionado.getIdMetodoPago());
+            cargarMetodoPagos();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+
+    //AUXILIARES
+
+    private String validarTexto(TextField campo){
+        String texto = campo.getText().trim();
+        if(texto.isEmpty()){
+            throw new IllegalArgumentException("El campo no puede estar vacío");
+        }
+        return texto;
     }
 
 }

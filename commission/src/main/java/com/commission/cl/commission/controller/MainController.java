@@ -50,7 +50,7 @@ public class MainController {
 
     }
     @FXML void irATarifa(){
-        SceneManager.cambiarSubVista("tarifa-view");
+        SceneManager.cambiarSubVista("config-view");
     }
 
 }

@@ -1,6 +1,7 @@
 module com.commission.cl.commission {
     requires javafx.controls;
     requires javafx.fxml;
+    requires com.zaxxer.hikari;
 
     requires org.kordamp.bootstrapfx.core;
     requires java.sql;
@@ -9,6 +10,8 @@ module com.commission.cl.commission {
 
     opens com.commission.cl.commission to javafx.fxml;
     opens com.commission.cl.commission.controller to javafx.fxml;
+    opens com.commission.cl.commission.model.detalle to javafx.base;
+
     exports com.commission.cl.commission;
     exports com.commission.cl.commission.controller to javafx.fxml;
 }

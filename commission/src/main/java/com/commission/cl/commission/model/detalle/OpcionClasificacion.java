@@ -8,11 +8,18 @@ public class OpcionClasificacion {
     private boolean activo;
     private CategoriaClasificacion categoria;
 
-    public OpcionClasificacion(String descOpcion, double precioFijo, double multiplicador, boolean activo, CategoriaClasificacion categoria) {
+    public OpcionClasificacion(String descOpcion, double precioFijo, double multiplicador, CategoriaClasificacion categoria) {
         this.descOpcion = descOpcion;
         this.precioFijo = precioFijo;
         this.multiplicador = multiplicador;
-        this.activo = activo;
+        this.categoria = categoria;
+    }
+
+    public OpcionClasificacion(int idOpcion, String descOpcion, double precioFijo, double multiplicador, CategoriaClasificacion categoria) {
+        this.idOpcion = idOpcion;
+        this.descOpcion = descOpcion;
+        this.precioFijo = precioFijo;
+        this.multiplicador = multiplicador;
         this.categoria = categoria;
     }
 

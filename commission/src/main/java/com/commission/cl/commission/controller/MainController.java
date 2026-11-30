@@ -21,6 +21,9 @@ public class MainController {
     private Button btnDashboard;
 
     @FXML
+    private Button btnTarifa;
+
+    @FXML
     private StackPane contenedorCentral;
 
 
@@ -45,6 +48,9 @@ public class MainController {
     void irAComision() {
         SceneManager.cambiarSubVista("comm-view");
 
+    }
+    @FXML void irATarifa(){
+        SceneManager.cambiarSubVista("tarifa-view");
     }
 
 }

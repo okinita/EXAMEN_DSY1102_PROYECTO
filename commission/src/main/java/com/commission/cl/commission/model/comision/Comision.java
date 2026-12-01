@@ -36,7 +36,7 @@ public abstract class Comision {
         this.tituloComision = tituloComision;
         this.descComision = descComision;
         this.cantPersonajes = cantPersonajes;
-        this.fechaInicio = fechaInicio;
+        setFechaInicio(fechaInicio);
         this.fechaEntregaEstimada = fechaEntregaEstimada;
         this.fechaEntregaFinal = fechaEntregaFinal;
         this.precioHistorico = precioHistorico;
@@ -50,7 +50,7 @@ public abstract class Comision {
         this.tituloComision = tituloComision;
         this.descComision = descComision;
         this.cantPersonajes = cantPersonajes;
-        this.fechaInicio = fechaInicio;
+        setFechaInicio(fechaInicio);
         this.fechaEntregaEstimada = fechaEntregaEstimada;
         this.fechaEntregaFinal = fechaEntregaFinal;
         this.precioHistorico = precioHistorico;
@@ -97,7 +97,7 @@ public abstract class Comision {
     }
 
     public void setFechaInicio(LocalDate fechaInicio) {
-        this.fechaInicio = fechaInicio;
+        this.fechaInicio = (fechaInicio != null) ? fechaInicio : LocalDate.now();
     }
 
     public LocalDate getFechaEntregaEstimada() {

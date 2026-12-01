@@ -197,4 +197,19 @@ public class ClienteDAO implements DAOInterface<Cliente, String>{
         }
         return Optional.empty();
     }
+
+    public List<ClienteRedSocial> obtenerCatalogoRedes() throws SQLException{
+        List<ClienteRedSocial> catalogo = new ArrayList<>();
+        String sql = "SELECT * FROM public.red_social ORDER BY id_red_social";
+        try(Connection cnx = ConexionDB.getConnection();
+        PreparedStatement ps = cnx.prepareStatement(sql);
+        ResultSet rs = ps.executeQuery()){
+            while (rs.next()){
+                catalogo.add(new ClienteRedSocial(
+                        rs.getInt("id_red_social"),
+                        rs.getString("desc_red_social"),""));
+            }
+        }
+        return catalogo;
+    }
 }

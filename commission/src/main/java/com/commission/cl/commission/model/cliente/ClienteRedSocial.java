@@ -35,4 +35,9 @@ public class ClienteRedSocial {
     public void setUsernameRedSocial(String usernameRedSocial) {
         this.usernameRedSocial = usernameRedSocial;
     }
+
+    @Override
+    public String toString() {
+        return descripcionRedSocial;
+    }
 }

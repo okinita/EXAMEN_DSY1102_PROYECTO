@@ -40,6 +40,7 @@ public class MainController {
 
     @FXML
     void irAClientes() {
+        SceneManager.cambiarSubVista("cliente-view");
 
 
     }

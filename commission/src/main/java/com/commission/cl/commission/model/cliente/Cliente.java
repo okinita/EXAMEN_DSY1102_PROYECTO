@@ -1,24 +1,33 @@
 package com.commission.cl.commission.model.cliente;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Cliente {
-    private int idCliente;
+    private String idCliente;
     private String nombreCliente;
     private String mail;
-    private ClienteRedSocial redContacto;
+    private boolean esVip;
+    private List<ClienteRedSocial> redes = new ArrayList<>();
 
-
-    public Cliente(int idCliente, String nombreCliente, String mail, ClienteRedSocial redContacto) {
+    public Cliente(String idCliente, String nombreCliente, String mail, boolean esVip) {
         this.idCliente = idCliente;
         this.nombreCliente = nombreCliente;
         this.mail = mail;
-        this.redContacto = redContacto;
+        this.esVip = esVip;
     }
 
-    public int getIdCliente() {
+    public Cliente(String nombreCliente, String mail, boolean esVip) {
+        this.nombreCliente = nombreCliente;
+        this.mail = mail;
+        this.esVip = esVip;
+    }
+
+    public String getIdCliente() {
         return idCliente;
     }
 
-    public void setIdCliente(int idCliente) {
+    public void setIdCliente(String idCliente) {
         this.idCliente = idCliente;
     }
 
@@ -38,11 +47,24 @@ public class Cliente {
         this.mail = mail;
     }
 
-    public ClienteRedSocial getRedContacto() {
-        return redContacto;
+    public List<ClienteRedSocial> getRedes() {
+        return redes;
     }
 
-    public void setRedContacto(ClienteRedSocial redContacto) {
-        this.redContacto = redContacto;
+    public void setRedes(List<ClienteRedSocial> redes) {
+        this.redes = redes;
+    }
+
+    public boolean isEsVip() {
+        return esVip;
+    }
+
+    public void setEsVip(boolean esVip) {
+        this.esVip = esVip;
+    }
+
+    @Override
+    public String toString() {
+        return nombreCliente;
     }
 }

@@ -1,29 +1,38 @@
 package com.commission.cl.commission.model.comision;
 
-import com.commission.cl.commission.model.detalle.AltComision;
-import com.commission.cl.commission.model.detalle.ReglaPrecio;
+import com.commission.cl.commission.model.cliente.Cliente;
+import com.commission.cl.commission.model.detalle.*;
 import com.commission.cl.commission.model.enums.EstadoComision;
-import com.commission.cl.commission.model.detalle.OpcionClasificacion;
+import com.commission.cl.commission.model.pago.AbonoComm;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
 public abstract class Comision {
-    protected int idComision;
+    protected String idComision;
     protected String tituloComision;
     protected String descComision;
     protected int cantPersonajes;
-    protected Date fechaInicio;
-    protected Date fechaEntregaEstimada;
-    protected Date fechaEntregaFinal;
+    protected LocalDate fechaInicio;
+    protected LocalDate fechaEntregaEstimada;
+    protected LocalDate fechaEntregaFinal;
     protected double precioHistorico;
+
+    protected Cliente cliente;
+    protected FormatoLienzo formatoLienzo;
+    protected int idUsuario;
     protected EstadoComision estado;
 
     protected List<OpcionClasificacion> clasificaciones = new ArrayList<>();
     protected List<AltComision> alts = new ArrayList<>();
-    public Comision(String tituloComision, String descComision, int cantPersonajes, Date fechaInicio, Date fechaEntregaEstimada, Date fechaEntregaFinal, double precioHistorico, EstadoComision estado) {
+    protected List<FormatoArchivo> formatoArchivos = new ArrayList<>();
+    protected List<AbonoComm> abonos = new ArrayList<>();
+    protected List<ReferenciaComm> referencias = new ArrayList<>();
+
+    public Comision(String idComision, String tituloComision, String descComision, int cantPersonajes, LocalDate fechaInicio, LocalDate fechaEntregaEstimada, LocalDate fechaEntregaFinal, double precioHistorico, Cliente cliente, FormatoLienzo formatoLienzo, int idUsuario, EstadoComision estado) {
+        this.idComision = idComision;
         this.tituloComision = tituloComision;
         this.descComision = descComision;
         this.cantPersonajes = cantPersonajes;
@@ -31,14 +40,31 @@ public abstract class Comision {
         this.fechaEntregaEstimada = fechaEntregaEstimada;
         this.fechaEntregaFinal = fechaEntregaFinal;
         this.precioHistorico = precioHistorico;
+        this.cliente = cliente;
+        this.formatoLienzo = formatoLienzo;
+        this.idUsuario = idUsuario;
         this.estado = estado;
     }
 
-    public int getIdComision() {
+    public Comision(String tituloComision, String descComision, int cantPersonajes, LocalDate fechaInicio, LocalDate fechaEntregaEstimada, LocalDate fechaEntregaFinal, double precioHistorico, Cliente cliente, FormatoLienzo formatoLienzo, int idUsuario, EstadoComision estado) {
+        this.tituloComision = tituloComision;
+        this.descComision = descComision;
+        this.cantPersonajes = cantPersonajes;
+        this.fechaInicio = fechaInicio;
+        this.fechaEntregaEstimada = fechaEntregaEstimada;
+        this.fechaEntregaFinal = fechaEntregaFinal;
+        this.precioHistorico = precioHistorico;
+        this.cliente = cliente;
+        this.formatoLienzo = formatoLienzo;
+        this.idUsuario = idUsuario;
+        this.estado = estado;
+    }
+
+    public String getIdComision() {
         return idComision;
     }
 
-    public void setIdComision(int idComision) {
+    public void setIdComision(String idComision) {
         this.idComision = idComision;
     }
 
@@ -66,27 +92,27 @@ public abstract class Comision {
         this.cantPersonajes = cantPersonajes;
     }
 
-    public Date getFechaInicio() {
+    public LocalDate getFechaInicio() {
         return fechaInicio;
     }
 
-    public void setFechaInicio(Date fechaInicio) {
+    public void setFechaInicio(LocalDate fechaInicio) {
         this.fechaInicio = fechaInicio;
     }
 
-    public Date getFechaEntregaEstimada() {
+    public LocalDate getFechaEntregaEstimada() {
         return fechaEntregaEstimada;
     }
 
-    public void setFechaEntregaEstimada(Date fechaEntregaEstimada) {
+    public void setFechaEntregaEstimada(LocalDate fechaEntregaEstimada) {
         this.fechaEntregaEstimada = fechaEntregaEstimada;
     }
 
-    public Date getFechaEntregaFinal() {
+    public LocalDate getFechaEntregaFinal() {
         return fechaEntregaFinal;
     }
 
-    public void setFechaEntregaFinal(Date fechaEntregaFinal) {
+    public void setFechaEntregaFinal(LocalDate fechaEntregaFinal) {
         this.fechaEntregaFinal = fechaEntregaFinal;
     }
 
@@ -96,6 +122,30 @@ public abstract class Comision {
 
     public void setPrecioHistorico(double precioHistorico) {
         this.precioHistorico = precioHistorico;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+
+    public FormatoLienzo getFormatoLienzo() {
+        return formatoLienzo;
+    }
+
+    public void setFormatoLienzo(FormatoLienzo formatoLienzo) {
+        this.formatoLienzo = formatoLienzo;
+    }
+
+    public int getIdUsuario() {
+        return idUsuario;
+    }
+
+    public void setIdUsuario(int idUsuario) {
+        this.idUsuario = idUsuario;
     }
 
     public EstadoComision getEstado() {
@@ -122,6 +172,30 @@ public abstract class Comision {
         this.alts = alts;
     }
 
+    public List<FormatoArchivo> getFormatoArchivos() {
+        return formatoArchivos;
+    }
+
+    public void setFormatoArchivos(List<FormatoArchivo> formatoArchivos) {
+        this.formatoArchivos = formatoArchivos;
+    }
+
+    public List<AbonoComm> getAbonos() {
+        return abonos;
+    }
+
+    public void setAbonos(List<AbonoComm> abonos) {
+        this.abonos = abonos;
+    }
+
+    public List<ReferenciaComm> getReferencias() {
+        return referencias;
+    }
+
+    public void setReferencias(List<ReferenciaComm> referencias) {
+        this.referencias = referencias;
+    }
+
     public abstract String getTipoComision();
     public abstract double costoComision(Map<String, ReglaPrecio> reglas);
 
@@ -139,7 +213,7 @@ public abstract class Comision {
 
         if (this.cantPersonajes > 1 && reglas.containsKey("PERSONAJE_EXTRA")){
             int extras = this.cantPersonajes - 1;
-            ReglaPrecio reglaPers = reglas.get("PERSONAJE EXTRA");
+            ReglaPrecio reglaPers = reglas.get("PERSONAJE_EXTRA");
             subtotal += (subtotal * extras * reglaPers.getMultiplicador()) + (extras * reglaPers.getValorFijo());
         }
         for (AltComision alt : alts) {
@@ -149,4 +223,16 @@ public abstract class Comision {
         return subtotal;
 
     }
+
+    public double getTotalPagado(){
+        double pagado = 0.0;
+        if (abonos != null){
+            for (AbonoComm abono : abonos) {
+                pagado += abono.getMonto();
+                
+            }
+        }
+        return  pagado;
+    }
+
 }

@@ -1,21 +1,39 @@
 package com.commission.cl.commission.model.comision;
 
+import com.commission.cl.commission.model.cliente.Cliente;
+import com.commission.cl.commission.model.detalle.AltComision;
+import com.commission.cl.commission.model.detalle.FormatoLienzo;
+import com.commission.cl.commission.model.detalle.OpcionClasificacion;
 import com.commission.cl.commission.model.detalle.ReglaPrecio;
 import com.commission.cl.commission.model.enums.EstadoComision;
 import com.commission.cl.commission.model.interfaces.InterfaceAnimacion;
 
+import java.time.LocalDate;
 import java.util.Date;
+import java.util.List;
 import java.util.Map;
 
 public class Animacion extends Comision implements InterfaceAnimacion {
 
     private int duracionAnimacion;
     private double fps;
+    private boolean esLoop;
+    private boolean esCleanUp;
 
-    public Animacion(String tituloComision, String descComision, int cantPersonajes, Date fechaInicio, Date fechaEntregaEstimada, Date fechaEntregaFinal, double precioHistorico, EstadoComision estado, int duracionAnimacion, double fps) {
-        super(tituloComision, descComision, cantPersonajes, fechaInicio, fechaEntregaEstimada, fechaEntregaFinal, precioHistorico, estado);
+    public Animacion(String idComision, String tituloComision, String descComision, int cantPersonajes, LocalDate fechaInicio, LocalDate fechaEntregaEstimada, LocalDate fechaEntregaFinal, double precioHistorico, Cliente cliente, FormatoLienzo formatoLienzo, int idUsuario, EstadoComision estado, int duracionAnimacion, double fps, boolean esLoop, boolean esCleanUp) {
+        super(idComision, tituloComision, descComision, cantPersonajes, fechaInicio, fechaEntregaEstimada, fechaEntregaFinal, precioHistorico, cliente, formatoLienzo, idUsuario, estado);
         this.duracionAnimacion = duracionAnimacion;
         this.fps = fps;
+        this.esLoop = esLoop;
+        this.esCleanUp = esCleanUp;
+    }
+
+    public Animacion(String tituloComision, String descComision, int cantPersonajes, LocalDate fechaInicio, LocalDate fechaEntregaEstimada, LocalDate fechaEntregaFinal, double precioHistorico, Cliente cliente, FormatoLienzo formatoLienzo, int idUsuario, EstadoComision estado, int duracionAnimacion, double fps, boolean esLoop, boolean esCleanUp) {
+        super(tituloComision, descComision, cantPersonajes, fechaInicio, fechaEntregaEstimada, fechaEntregaFinal, precioHistorico, cliente, formatoLienzo, idUsuario, estado);
+        this.duracionAnimacion = duracionAnimacion;
+        this.fps = fps;
+        this.esLoop = esLoop;
+        this.esCleanUp = esCleanUp;
     }
 
     public int getDuracionAnimacion() {
@@ -37,6 +55,21 @@ public class Animacion extends Comision implements InterfaceAnimacion {
         this.fps = fps;
     }
 
+    public boolean isEsLoop() {
+        return esLoop;
+    }
+
+    public void setEsLoop(boolean esLoop) {
+        this.esLoop = esLoop;
+    }
+
+    public boolean isEsCleanUp() {
+        return esCleanUp;
+    }
+
+    public void setEsCleanUp(boolean esCleanUp) {
+        this.esCleanUp = esCleanUp;
+    }
 
     @Override
     public String getTipoComision() {
@@ -77,11 +110,11 @@ public class Animacion extends Comision implements InterfaceAnimacion {
 
     @Override
     public boolean esCleanUp() {
-        return true;
+        return this.esCleanUp;
     }
 
     @Override
     public boolean esLoop() {
-        return true;
+        return this.esLoop;
     }
 }

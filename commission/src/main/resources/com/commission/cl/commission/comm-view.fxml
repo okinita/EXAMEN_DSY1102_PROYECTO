@@ -8,38 +8,59 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 
-<VBox prefHeight="413.0" prefWidth="730.0" spacing="20.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.CommController">
+<VBox prefHeight="413.0" prefWidth="730.0" spacing="15.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.CommController">
    <children>
-      <Label text="Listado de Comisiones" />
-      <HBox prefHeight="100.0" prefWidth="200.0">
+      <HBox alignment="BOTTOM_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
          <children>
-            <ComboBox prefWidth="150.0" promptText="Seleccionar Cliente" />
+            <Label text="Gestión de Comisiones">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+            <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblActivas" text="Activas: 0" />
+            <Label fx:id="lblPorCobrar" text="Saldo por cobrar: $0" />
          </children>
       </HBox>
-      <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0">
+      <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
          <children>
-            <Button maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="25.0" prefWidth="154.0" text="Agregar Comision" />
-            <Button maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="25.0" prefWidth="211.0" text="Actualizar Datos Comision" />
-            <Button maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="25.0" prefWidth="148.0" text="Eliminar Comision" />
-            <Button maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="25.0" prefWidth="169.0" text="Editar Reglas de Costo" />
-            <TextField maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="25.0" prefWidth="124.0" promptText="Busqueda por nombre" />
+            <ComboBox fx:id="cmbFiltroCliente" prefWidth="180.0" promptText="Todos los clientes" />
+            <ComboBox fx:id="cmbFiltroEstado" prefWidth="160.0" promptText="Todos los estados" />
+            <ComboBox fx:id="cmbFiltroTipo" prefWidth="140.0" promptText="Todos los tipos" />
+            <TextField fx:id="txtBuscar" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="25.0" prefWidth="124.0" promptText="Buscar por título o ID" HBox.hgrow="ALWAYS" />
          </children>
       </HBox>
-      <TableView>
+      <HBox alignment="BOTTOM_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+         <children>
+            <Button fx:id="btnAgregarComision" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#agregarComision" prefHeight="25.0" prefWidth="154.0" text="Nueva Comision" />
+            <Button fx:id="btnEditarPedido" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#editarPedido" prefHeight="25.0" prefWidth="120.0" text="Editar Pedido" />
+            <Button fx:id="btnGestionPagos" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#abrirModalDetallePagos" prefHeight="25.0" prefWidth="148.0" text="Abonos y Detalle" />
+            <Region prefHeight="200.0" prefWidth="200.0" />
+            <Button fx:id="btnEliminarComision" mnemonicParsing="false" onAction="#eliminarComision" prefHeight="25.0" prefWidth="119.0" text="Eliminar" />
+         </children>
+      </HBox>
+      <TableView fx:id="tablaComisiones" VBox.vgrow="ALWAYS">
          <columns>
-            <TableColumn prefWidth="61.0" text="Id " />
-            <TableColumn prefWidth="85.0" text="Tipo Pedido" />
-            <TableColumn prefWidth="93.0" text="Tamaño Lienzo" />
-            <TableColumn text="Fecha Inicio" />
-            <TableColumn prefWidth="107.0" text="Costo Comisión" />
-            <TableColumn prefWidth="78.0" text="Estado" />
+            <TableColumn fx:id="colId" prefWidth="61.0" text="Id " />
+            <TableColumn fx:id="colTitulo" prefWidth="75.0" text="Título" />
+            <TableColumn fx:id="colCliente" prefWidth="75.0" text="Cliente" />
+            <TableColumn fx:id="colTipo" prefWidth="85.0" text="Tipo Pedido" />
+            <TableColumn fx:id="colEntrega" prefWidth="111.0" text="Entrega Est." />
+            <TableColumn fx:id="colTotal" prefWidth="85.0" text="Total" />
+            <TableColumn fx:id="colPagado" prefWidth="89.0" text="Pagado" />
+            <TableColumn fx:id="colEstado" prefWidth="107.0" text="Estado" />
          </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
       </TableView>
    </children>
    <padding>
-      <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
 </VBox>

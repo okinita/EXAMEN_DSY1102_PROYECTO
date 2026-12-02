@@ -73,18 +73,22 @@ public class Animacion extends Comision implements InterfaceAnimacion {
 
     @Override
     public String getTipoComision() {
-        if (esCleanUp()){
+        if (esCleanUp() && esLoop()) return "Animación Loop + Clean-Up";
+        else if (esCleanUp()){
             return "Animación Clean-Up";
         }
-        else{
+        else if (esLoop()){
             return "Animación Loop";
+        }
+        else{
+            return "Animación";
         }
 
     }
 
     @Override
     public double costoComision(Map<String, ReglaPrecio> reglas) {
-        double precioBase = reglas.containsKey("BASE_ANIMACION") ? reglas.get("BASE_ANIMACION").getValorFijo() : 0.0;
+        double precioBase = reglas.containsKey("PRECIO_BASE_ANIMACION") ? reglas.get("PRECIO_BASE_ANIMACION").getValorFijo() : 0.0;
         double total = calcularCostoBase(precioBase,reglas);
         if (this.duracionAnimacion > 0 && reglas.containsKey("SEGUNDO_ANIMACION")){
             double tarifaSegundo = reglas.get("SEGUNDO_ANIMACION").getValorFijo();

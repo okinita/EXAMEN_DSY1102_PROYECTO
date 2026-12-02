@@ -40,7 +40,7 @@ public class Ilustracion extends Comision{
 
     @Override
     public double costoComision(Map<String, ReglaPrecio> reglas) {
-        double precioBase = reglas.containsKey("BASE_ILUSTRACION") ? reglas.get("BASE_ILUSTRACION").getValorFijo() : 0.0;
+        double precioBase = reglas.containsKey("PRECIO_BASE_ILUSTRACION") ? reglas.get("PRECIO_BASE_ILUSTRACION").getValorFijo() : 0.0;
 
         return calcularCostoBase(precioBase, reglas);
 

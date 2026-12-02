@@ -206,11 +206,19 @@ public class AbonoFormController {
     void agregarReferencia() {
         try {
         String url = txtUrlRef.getText() == null ? "" : txtUrlRef.getText().trim();
-            String desc = txtDescRef.getText() == null ? "" : txtDescRef.getText().trim();
-            comDao.agregarReferencia(comisionActiva.getIdComision(), new ReferenciaComm(url, desc));
-            txtUrlRef.clear();
-            txtDescRef.clear();
-            refrescarDatos();
+        String desc = txtDescRef.getText() == null ? "" : txtDescRef.getText().trim();
+        if (url.isEmpty() && desc.isEmpty()){
+            mostrarAlerta("Datos insuficientes", "Debes ingresar al menos una URL o una descripción de referencia.");
+            return;
+        }
+
+        String urlFinal = url.isEmpty() ? "Sin enlace" : url;
+        String descFinal = desc.isEmpty() ? "Referencia sin nota" : desc;
+
+        comDao.agregarReferencia(comisionActiva.getIdComision(), new ReferenciaComm(urlFinal, descFinal));
+        txtUrlRef.clear();
+        txtDescRef.clear();
+        refrescarDatos();
         } catch (SQLException e) {
             mostrarAlerta("Error", e.getMessage());
         }

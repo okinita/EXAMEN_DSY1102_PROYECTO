@@ -2,7 +2,6 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.Separator?>
@@ -11,7 +10,6 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.control.cell.PropertyValueFactory?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
@@ -33,11 +31,6 @@
                               <Label text="1. Categorías" />
                               <ListView fx:id="listCategorias" prefHeight="171.0" prefWidth="157.0" VBox.vgrow="ALWAYS" />
                               <TextField fx:id="txtNuevaCategoria" promptText="Ej: Acabado, Plano..." />
-                              <CheckBox fx:id="chkEsSistema" mnemonicParsing="false" text="¿Es una Tarifa Base?">
-                                 <tooltip>
-                                    <Tooltip text=" Marcalo si esta categoria contiene  tarifas globales. Ej:  personaje extra, precio base de animacion,etc. Y que no debe aparecer desplegable al crear una comision" />
-                                 </tooltip>
-                              </CheckBox>
                               <HBox prefHeight="100.0" prefWidth="200.0" spacing="8.0">
                                  <children>
                                     <Button fx:id="btnAgregarCategoria" mnemonicParsing="false" onAction="#anadirCategoria" text="Añadir" />

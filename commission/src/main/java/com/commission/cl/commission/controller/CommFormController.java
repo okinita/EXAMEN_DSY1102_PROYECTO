@@ -139,9 +139,11 @@ public class CommFormController {
         listFormatoArchivo.setItems(archivosSel);
         listAlts.setItems(altsSel);
 
+        cargarCatalogos();
         configurarListenersTipoYCalculo();
         configurarDobleClickEliminar();
-        cargarCatalogos();
+        recalcularPrecio();
+
 
 
     }
@@ -191,6 +193,11 @@ public class CommFormController {
             boxAnimacion.setVisible(!esIlu);
             recalcularPrecio(); // RECALCULA EL PRECIO POR CAMBIO DE CATEGORIA
         });
+        cmbCliente.valueProperty().addListener((obs, oldVal, newVal) -> recalcularPrecio());
+        spnPersonajes.valueProperty().addListener((obs, o, n) -> recalcularPrecio());
+        chkEsLoop.selectedProperty().addListener((obs, o, n) -> recalcularPrecio());
+        chkEsCleanUp.selectedProperty().addListener((obs, o, n) -> recalcularPrecio());
+        txtDuracion.textProperty().addListener((obs, o, n) -> recalcularPrecio());
     }
 
     private void configurarDobleClickEliminar(){
@@ -219,6 +226,20 @@ public class CommFormController {
             cmbLienzo.setItems(FXCollections.observableArrayList(lienzoDao.obtenerTodos()));
             cmbFormatoArchivo.setItems(FXCollections.observableArrayList(archivoDao.obtenerTodos()));
             cmbClasificacion.setItems(FXCollections.observableArrayList(opcionDao.obtenerTodos()));
+            reglasPrecio.clear();
+            ObservableList<OpcionClasificacion> opcionesArtisticas = FXCollections.observableArrayList();
+
+            for (OpcionClasificacion op : opcionDao.obtenerTodos()) {
+                if(op.getCategoria().isEsSistema()){
+                    reglasPrecio.put(op.getDescOpcion().trim().toUpperCase(),
+                    new ReglaPrecio(op.getPrecioFijo(),op.getMultiplicador()));
+                }
+                else {
+                    opcionesArtisticas.add(op);
+                }
+                cmbClasificacion.setItems(opcionesArtisticas);
+
+            }
         } catch (SQLException e) {
             mostrarAlerta("Error","Error al cargar catálogos: "+ e.getMessage());
         }
@@ -335,7 +356,7 @@ public class CommFormController {
             com = new Ilustracion(titulo,desc,personajes,inicio,estimada,null,precio,cli,lienzo,idUsuario,estado,dpi);
         }
         else{
-            int duracion = txtDuracion.getText().isBlank() ? 1 : Integer.parseInt(txtDuracion.getText().trim());
+            int duracion = txtDuracion.getText().isBlank() ? 0 : Integer.parseInt(txtDuracion.getText().trim());
             double fps = txtFps.getText().isBlank() ? 24.0 : Double.parseDouble(txtFps.getText().trim());
             com = new Animacion(titulo,desc,personajes,inicio,estimada,null,precio,cli,lienzo,idUsuario,estado,duracion,fps,chkEsLoop.isSelected(),chkEsCleanUp.isSelected());
         }

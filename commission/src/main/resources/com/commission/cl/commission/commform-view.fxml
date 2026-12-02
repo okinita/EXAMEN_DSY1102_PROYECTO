@@ -12,6 +12,7 @@
 <?import javafx.scene.control.Spinner?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
@@ -71,8 +72,12 @@
                   <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0">
                      <children>
                         <Label text="Tipo de Comision: " />
-                        <RadioButton fx:id="rbIlustracion" mnemonicParsing="false" selected="true" text="Ilustracion" />
-                        <RadioButton fx:id="rbAnimacion" mnemonicParsing="false" text="Animación" />
+                        <RadioButton fx:id="rbIlustracion" mnemonicParsing="false" selected="true" text="Ilustracion">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="grupoTipoComision" />
+                           </toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="rbAnimacion" mnemonicParsing="false" text="Animación" toggleGroup="$grupoTipoComision" />
                      </children>
                   </HBox>
                   <HBox fx:id="boxIlustracion" alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">

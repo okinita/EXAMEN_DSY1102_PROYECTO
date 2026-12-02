@@ -10,20 +10,33 @@ import java.sql.SQLException;
 
 public class SistemaLogin {
     public boolean registrarUsuario(String username, String plainPass) {
-        if (username == null || username.trim().isEmpty() || plainPass == null || plainPass.trim().isEmpty()){
-            return  false;
-        }
-        String hash = BCrypt.hashpw(plainPass, BCrypt.gensalt(12));
-        String sql = "INSERT INTO usuario (username, hash_pass) VALUES (?,?)";
-        try (Connection cnx = ConexionDB.getConnection();
-             PreparedStatement ps = cnx.prepareStatement(sql)) {
-            ps.setString(1, username);
-            ps.setString(2, hash);
-            return ps.executeUpdate() > 0;
-        } catch (SQLException e) {
-            e.printStackTrace();
+        if (username == null || username.trim().isEmpty() || plainPass == null || plainPass.trim().isEmpty()) {
             return false;
         }
+        String hash = BCrypt.hashpw(plainPass, BCrypt.gensalt(12));
+        String sql = "INSERT INTO usuario (username, hash_pass) VALUES (?,?) RETURNING id_usuario";
+        try (Connection cnx = ConexionDB.getConnection()) {
+            cnx.setAutoCommit(false);
+            try (PreparedStatement ps = cnx.prepareStatement(sql)) {
+                ps.setString(1, username);
+                ps.setString(2, hash);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        int nuevoIdUsuario = rs.getInt("id_usuario");
+                        ConfiguracionInicial.generarPorDefecto(cnx, nuevoIdUsuario);
+                        cnx.commit();
+                        return true;
+                    }
+                } catch (SQLException e) {
+                    cnx.rollback();
+                    throw e;
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return false;
+
     }
 
 

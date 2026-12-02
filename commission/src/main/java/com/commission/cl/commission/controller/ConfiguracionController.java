@@ -9,19 +9,11 @@ import com.commission.cl.commission.model.pago.MetodoPago;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
+import javafx.scene.control.*;
 
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TabPane;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
 
 import java.sql.SQLException;
 
@@ -42,8 +34,6 @@ public class ConfiguracionController {
     @FXML
     private Button btnLimpiarOpcion;
 
-    @FXML
-    private CheckBox chkEsSistema;
 
     @FXML
     private TableColumn<OpcionClasificacion, String> colDescripcion;
@@ -165,10 +155,20 @@ public class ConfiguracionController {
                     if (seleccionada != null){
                         lblCategoriaSeleccionada.setText("2. Opciones de : "+ seleccionada.getNombreCategoria());
                         cargarOpcionesCategoria(seleccionada);
+
+                        boolean esSistema = seleccionada.isEsSistema();
+                        btnEliminarCategoria.setDisable(esSistema);
+                        txtDescOpcion.setDisable(esSistema);
+                        btnEliminarOpcion.setDisable(esSistema);
+                        btnLimpiarOpcion.setDisable(esSistema);
                     }
                     else{
                         lblCategoriaSeleccionada.setText("2. Opciones de :");
                         tablaOpciones.getItems().clear();
+                        btnEliminarCategoria.setDisable(false);
+                        txtDescOpcion.setDisable(false);
+                        btnEliminarOpcion.setDisable(false);
+                        btnLimpiarOpcion.setDisable(false);
                     }
 
 
@@ -193,7 +193,7 @@ public class ConfiguracionController {
         try{
             listCategorias.setItems(FXCollections.observableArrayList(catDao.obtenerTodos()));
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            mostrarAlerta("Error SQL: ",e.getMessage());
         }
     }
 
@@ -201,14 +201,13 @@ public class ConfiguracionController {
     void anadirCategoria() {
         String nombre = validarTexto(txtNuevaCategoria);
         try {
-            CategoriaClasificacion nueva = new CategoriaClasificacion(nombre,chkEsSistema.isSelected());
+            CategoriaClasificacion nueva = new CategoriaClasificacion(nombre,false);
             catDao.guardar(nueva);
             txtNuevaCategoria.clear();
-            chkEsSistema.setSelected(false);
             cargarCategorias();
 
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            mostrarAlerta("Error SQL: ",e.getMessage());
         }
 
     }
@@ -216,7 +215,7 @@ public class ConfiguracionController {
     @FXML
     void eliminarCategoria() {
         if (categoriaActiva == null){
-            System.out.println("no");
+            mostrarAlerta("Error: ","Debe seleccionar una categoría para poder eliminarla");
             return;
         }
 
@@ -224,7 +223,7 @@ public class ConfiguracionController {
             catDao.eliminar(categoriaActiva.getIdCategoria());
             cargarCategorias();
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            mostrarAlerta("Error SQL: ",e.getMessage());
         }
 
     }
@@ -234,14 +233,14 @@ public class ConfiguracionController {
         try{
             tablaOpciones.setItems(FXCollections.observableArrayList(opDao.obtenerPorCategoria(categoria)));
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            mostrarAlerta("Error SQL: ",e.getMessage());
         }
     }
 
     @FXML
     void guardarOpcion() {
         if (categoriaActiva == null){
-            System.out.println("NO");
+            mostrarAlerta("Error: ","¡Debe seleccionar una categoría!");
             return;
         }
         String desc = validarTexto(txtDescOpcion);
@@ -266,14 +265,14 @@ public class ConfiguracionController {
             cargarOpcionesCategoria(categoriaActiva);
 
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            mostrarAlerta("Error SQL: ",e.getMessage());
         }
 
     }
     @FXML
     void eliminarOpcion() {
         if (opcionEnEdicion == null){
-            System.out.println("no");
+            mostrarAlerta("Error: ","Debes seleccionar una opción para poder eliminarla");
             return;
         }
         try{
@@ -281,7 +280,7 @@ public class ConfiguracionController {
             limpiarOpcion();
             cargarOpcionesCategoria(categoriaActiva);
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            mostrarAlerta("Error SQL: ",e.getMessage());
         }
 
     }
@@ -304,21 +303,21 @@ public class ConfiguracionController {
         try{
             listLienzo.setItems(FXCollections.observableArrayList(lienzoDao.obtenerTodos()));
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            mostrarAlerta("Error SQL: ",e.getMessage());
         }
     }
     private void cargarFormatoArchivos(){
         try{
             listArchivo.setItems(FXCollections.observableArrayList(archivoDao.obtenerTodos()));
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            mostrarAlerta("Error SQL: ",e.getMessage());
         }
     }
     private void cargarMetodoPagos(){
         try{
             listMetodoPago.setItems(FXCollections.observableArrayList(pagoDao.obtenerTodos()));
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            mostrarAlerta("Error SQL: ",e.getMessage());
         }
     }
 
@@ -331,7 +330,7 @@ public class ConfiguracionController {
             txtNuevoFormato.clear();
             cargarFormatoArchivos();
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            mostrarAlerta("Error SQL: ",e.getMessage());
         }
 
     }
@@ -344,7 +343,7 @@ public class ConfiguracionController {
             txtNuevoLienzo.clear();
             cargarLienzos();
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            mostrarAlerta("Error SQL: ",e.getMessage());
         }
     }
 
@@ -356,7 +355,7 @@ public class ConfiguracionController {
             txtNuevoMetodo.clear();
             cargarMetodoPagos();
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            mostrarAlerta("Error SQL: ",e.getMessage());
         }
     }
 
@@ -371,7 +370,7 @@ public class ConfiguracionController {
             archivoDao.eliminar(seleccionado.getIdFormatoArchivo());
             cargarFormatoArchivos();
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            mostrarAlerta("Error SQL: ",e.getMessage());
         }
 
     }
@@ -386,7 +385,7 @@ public class ConfiguracionController {
             lienzoDao.eliminar(seleccionado.getIdLienzo());
             cargarLienzos();
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            mostrarAlerta("Error SQL: ",e.getMessage());
         }
 
     }
@@ -401,7 +400,7 @@ public class ConfiguracionController {
             pagoDao.eliminar(seleccionado.getIdMetodoPago());
             cargarMetodoPagos();
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            mostrarAlerta("Error SQL: ",e.getMessage());
         }
 
     }
@@ -412,9 +411,18 @@ public class ConfiguracionController {
     private String validarTexto(TextField campo){
         String texto = campo.getText().trim();
         if(texto.isEmpty()){
-            throw new IllegalArgumentException("El campo no puede estar vacío");
+            mostrarAlerta("Error","El campo de texto no puede estar vacío ni ser nulo");
         }
         return texto;
+    }
+
+
+    private void mostrarAlerta(String titulo, String mensaje) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle(titulo);
+        alert.setHeaderText(null);
+        alert.setContentText(mensaje);
+        alert.showAndWait();
     }
 
 }

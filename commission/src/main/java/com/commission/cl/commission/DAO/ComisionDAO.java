@@ -239,7 +239,7 @@ public class ComisionDAO implements DAOInterface<Comision, String>{
                 ps.executeUpdate();
             }
         } else if (comision instanceof Animacion ani) {
-            String sql = "INSERT INTO public.ilustracion (id_comision,duracion_animacion,fps,es_loop,es_clean_up) VALUES (?,?,?,?,?)";
+            String sql = "INSERT INTO public.animacion (id_comision,duracion_animacion,fps,es_loop,es_clean_up) VALUES (?,?,?,?,?)";
             try(PreparedStatement ps = cnx.prepareStatement(sql)){
                 ps.setString(1,comision.getIdComision());
                 ps.setInt(2,ani.getDuracionAnimacion());

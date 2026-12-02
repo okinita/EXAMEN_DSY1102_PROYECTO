@@ -7,7 +7,6 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -18,8 +17,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.sql.SQLException;
-import java.util.Locale;
-import java.util.stream.Collectors;
+
 
 public class ClienteController {
 
@@ -80,7 +78,7 @@ public class ClienteController {
         colCliente.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getNombreCliente()));
         colMail.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getMail()));
         colVip.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().isEsVip() ? "★ Sí" : "No"));
-        // colComm.setCellValueFactory(cell -> new SimpleObjectProperty<>(cell.getValue().getCantidadComisiones()));
+        colComm.setCellValueFactory(cell -> new SimpleObjectProperty<>(cell.getValue().getCantidadComisiones()));
 
 
         // COLUMNA REDES CON MENU DESPLEGABLE para ahorrar espacio
@@ -129,7 +127,7 @@ public class ClienteController {
         tablaClientes.setItems(clientesFiltrados);
 
         txtBusqueda.textProperty().addListener((obs,oldVal,newVal) -> aplicarFiltros());
-        chkSoloVip.textProperty().addListener((obs,oldVal,newVal) -> aplicarFiltros());
+        chkSoloVip.selectedProperty().addListener((obs,oldVal,newVal) -> aplicarFiltros());
     }
 
     private void aplicarFiltros(){

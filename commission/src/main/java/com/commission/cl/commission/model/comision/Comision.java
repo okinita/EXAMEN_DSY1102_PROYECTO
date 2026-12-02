@@ -214,13 +214,20 @@ public abstract class Comision {
         if (this.cantPersonajes > 1 && reglas.containsKey("PERSONAJE_EXTRA")){
             int extras = this.cantPersonajes - 1;
             ReglaPrecio reglaPers = reglas.get("PERSONAJE_EXTRA");
-            subtotal += (subtotal * extras * reglaPers.getMultiplicador()) + (extras * reglaPers.getValorFijo());
+            if(reglaPers.getMultiplicador() != 1.0){
+                subtotal += subtotal * extras * reglaPers.getMultiplicador();
+            }
+            subtotal +=  extras * reglaPers.getValorFijo();
         }
         for (AltComision alt : alts) {
             subtotal += alt.getPrecioAlt();
 
         }
-        return subtotal;
+        if (this.cliente != null && this.cliente.isEsVip() && reglas.containsKey("DESCUENTO_VIP")) {
+            ReglaPrecio reglaVip = reglas.get("DESCUENTO_VIP");
+            subtotal = (subtotal + reglaVip.getValorFijo()) * reglaVip.getMultiplicador();
+        }
+        return Math.max(0, subtotal);
 
     }
 

@@ -14,6 +14,11 @@ public class ReglaPrecio {
         this.multiplicador = multiplicador;
     }
 
+    public ReglaPrecio(double valorFijo, double multiplicador) {
+        this.valorFijo = valorFijo;
+        this.multiplicador = multiplicador;
+    }
+
     public int getIdRegla() {
         return idRegla;
     }

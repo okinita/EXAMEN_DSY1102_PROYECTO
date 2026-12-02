@@ -151,6 +151,7 @@ public class CommController {
     private void cargarCombosFiltro() {
 
         try {
+
             Cliente todosClientes = new Cliente("", "Todos los clientes", "", false);
             ObservableList<Cliente> clientes = FXCollections.observableArrayList();
             clientes.add(todosClientes);
@@ -225,8 +226,16 @@ public class CommController {
 
     @FXML
     void agregarComision() {
-        abrirModalFormulario(null);
+        try {
 
+            if (clienteDao.obtenerTodos().isEmpty()) {
+                mostrarAlerta("Sin clientes registrados", "Debes registrar al menos un cliente antes de crear una comisión.");
+                return;
+            }
+            abrirModalFormulario(null);
+        } catch (SQLException e) {
+        mostrarAlerta("Error", "No se pudo verificar la lista de clientes: " + e.getMessage());
+    }
 
     }
 

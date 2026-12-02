@@ -80,4 +80,9 @@ public class AltComision {
         }
         return subtotal;
     }
+
+    @Override
+    public String toString() {
+        return descAlt;
+    }
 }

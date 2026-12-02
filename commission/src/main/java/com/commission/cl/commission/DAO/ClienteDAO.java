@@ -1,6 +1,7 @@
 package com.commission.cl.commission.DAO;
 
 import com.commission.cl.commission.connection.ConexionDB;
+import com.commission.cl.commission.login.SesionUsuario;
 import com.commission.cl.commission.model.cliente.Cliente;
 import com.commission.cl.commission.model.cliente.ClienteRedSocial;
 
@@ -15,21 +16,34 @@ import java.util.Optional;
 public class ClienteDAO implements DAOInterface<Cliente, String>{
 
     @Override
+
+    // SELECT QUE DEPENDE DE LA SESION INICIADA
     public List<Cliente> obtenerTodos() throws SQLException {
         List<Cliente> clientes = new ArrayList<>();
-        String sql = "SELECT * FROM public.cliente ORDER BY nombre_cliente";
-        try(Connection cnx = ConexionDB.getConnection();
-            PreparedStatement ps = cnx.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery()){
-            while (rs.next()){
-                String idCliente = rs.getString("id_cliente");
-                String nombreCliente = rs.getString("nombre_cliente");
-                String mail = rs.getString("mail");
-                boolean vip = rs.getBoolean("es_vip");
-                Cliente cliente = new Cliente(idCliente,nombreCliente,mail,vip);
-                cliente.setRedes(obtenerRedesCliente(cnx,cliente.getIdCliente()));
-                clientes.add(cliente);
+        String sql = "SELECT c.*, COUNT(com.id_comision) AS total_comisiones " +
+                "FROM public.cliente c " +
+                "LEFT JOIN public.comision com ON c.id_cliente = com.id_cliente " +
+                "WHERE c.id_usuario = ? " +
+                "GROUP BY c.id_cliente " +
+                "ORDER BY c.nombre_cliente";
 
+        try (Connection cnx = ConexionDB.getConnection();
+             PreparedStatement ps = cnx.prepareStatement(sql)) {
+
+            ps.setInt(1, SesionUsuario.getIdUsuarioActual());
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    String idCliente = rs.getString("id_cliente");
+                    String nombreCliente = rs.getString("nombre_cliente");
+                    String mail = rs.getString("mail");
+                    boolean vip = rs.getBoolean("es_vip");
+
+                    Cliente cliente = new Cliente(idCliente, nombreCliente, mail, vip);
+                    cliente.setCantidadComisiones(rs.getInt("total_comisiones"));
+                    cliente.setRedes(obtenerRedesCliente(cnx, idCliente));
+                    clientes.add(cliente);
+                }
             }
         }
         return clientes;
@@ -60,7 +74,7 @@ public class ClienteDAO implements DAOInterface<Cliente, String>{
 
     @Override
     public void guardar(Cliente cliente) throws SQLException {
-        String sqlCliente = "INSERT INTO public.cliente(nombre_cliente,es_vip,mail) VALUES (?,?,?) RETURNING id_cliente"; // PERMITE USAR EL RESULT SET PA AGARRAR RRSS
+        String sqlCliente = "INSERT INTO public.cliente(nombre_cliente,es_vip,mail, id_usuario) VALUES (?,?,?,?) RETURNING id_cliente"; // PERMITE USAR EL RESULT SET PA AGARRAR RRSS
         String sqlRedes = "INSERT INTO public.cliente_red_social(id_cliente,id_red_social,usuario_red_social) VALUES (?,?,?)";
 
         try(Connection cnx = ConexionDB.getConnection())
@@ -72,6 +86,7 @@ public class ClienteDAO implements DAOInterface<Cliente, String>{
                 ps.setBoolean(2, cliente.isEsVip());
                 String mail = (cliente.getMail() == null || cliente.getMail().isEmpty()) ? "No entregado": cliente.getMail().trim();
                 ps.setString(3,mail);
+                ps.setInt(4, SesionUsuario.getIdUsuarioActual());
                 try(ResultSet rs = ps.executeQuery()){
                     if(rs.next()){
                         cliente.setIdCliente(rs.getString("id_cliente"));

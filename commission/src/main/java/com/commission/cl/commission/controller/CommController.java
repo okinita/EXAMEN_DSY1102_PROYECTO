@@ -222,10 +222,6 @@ public class CommController {
     }
 
 
-    @FXML
-    void abrirModalDetallePagos() {
-
-    }
 
     @FXML
     void agregarComision() {
@@ -272,7 +268,6 @@ public class CommController {
 
 
     }
-
     private void abrirModalFormulario(Comision commAEditar){
         try{
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/commission/cl/commission/commform-view.fxml"));
@@ -283,6 +278,32 @@ public class CommController {
 
             Stage modalStage = new Stage();
             modalStage.setTitle(commAEditar == null ? "Nueva Comisión": "Editar Comisión");
+            modalStage.initModality(Modality.APPLICATION_MODAL);
+            modalStage.setScene(new Scene(root));
+            modalStage.showAndWait();
+
+            cargarComisiones();
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    @FXML
+    private void abrirModalDetallePagos(){
+        Comision sel = tablaComisiones.getSelectionModel().getSelectedItem();
+        if (sel == null){
+            mostrarAlerta("Sin selección", "Selecciona una comisión para gestionar sus abonos y detalles.");
+            return;
+        }
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/commission/cl/commission/abonoform-view.fxml"));
+            Parent root = loader.load();
+
+            AbonoFormController modalController = loader.getController();
+            modalController.setComision(sel);
+
+            Stage modalStage = new Stage();
+            modalStage.setTitle("Abonos y Detalles - "+ sel.getIdComision());
             modalStage.initModality(Modality.APPLICATION_MODAL);
             modalStage.setScene(new Scene(root));
             modalStage.showAndWait();

@@ -1,15 +1,12 @@
 package com.commission.cl.commission.controller;
 
 import com.commission.cl.commission.SceneManager;
-import com.commission.cl.commission.connection.SistemaLogin;
+import com.commission.cl.commission.login.SistemaLogin;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-
-import java.net.URL;
-import java.util.ResourceBundle;
 
 public class LoginController{
 

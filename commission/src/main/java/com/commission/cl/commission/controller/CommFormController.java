@@ -1,6 +1,7 @@
 package com.commission.cl.commission.controller;
 
 import com.commission.cl.commission.DAO.*;
+import com.commission.cl.commission.login.SesionUsuario;
 import com.commission.cl.commission.model.cliente.Cliente;
 import com.commission.cl.commission.model.comision.Animacion;
 import com.commission.cl.commission.model.comision.Comision;
@@ -242,10 +243,15 @@ public class CommFormController {
     @FXML
     void agregarClasificacion() {
         OpcionClasificacion op = cmbClasificacion.getValue();
-        if(op != null && !classSel.contains(op)){
-            classSel.add(op);
+        if(op != null){
+            boolean yaExiste = classSel.stream().anyMatch(c->c.getIdOpcion() == op.getIdOpcion());
+            if (!yaExiste){
+                classSel.add(op);
+                recalcularPrecio();
+            }
+
             cmbClasificacion.getSelectionModel().clearSelection();
-            recalcularPrecio();
+
         }
 
     }
@@ -253,8 +259,12 @@ public class CommFormController {
     @FXML
     void agregarFormatoArchivo() {
         FormatoArchivo fa = cmbFormatoArchivo.getValue();
-        if (fa != null && !archivosSel.contains(fa)){
-            archivosSel.add(fa);
+        if (fa != null){
+            boolean yaExiste = archivosSel.stream().anyMatch(c->c.getIdFormatoArchivo() == fa.getIdFormatoArchivo());
+            if (!yaExiste){
+                archivosSel.add(fa);
+            }
+
             cmbFormatoArchivo.getSelectionModel().clearSelection();
 
         }
@@ -317,7 +327,7 @@ public class CommFormController {
         LocalDate estimada = dpFechaEntrega.getValue();
         Cliente cli = cmbCliente.getValue();
         FormatoLienzo lienzo = cmbLienzo.getValue();
-        int idUsuario = 1;
+        int idUsuario = SesionUsuario.getIdUsuarioActual();
         EstadoComision estado = EstadoComision.NO_INICIADO;
         Comision com;
         if (rbIlustracion.isSelected()){

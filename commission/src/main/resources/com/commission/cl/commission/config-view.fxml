@@ -103,11 +103,11 @@
                            <children>
                               <Label text="Formatos de Lienzo" />
                               <ListView fx:id="listLienzo" prefHeight="200.0" prefWidth="200.0" />
-                              <TextField fx:id="txtNuevoLienzo" />
+                              <TextField fx:id="txtNuevoLienzo" promptText="Ej: 1920x1080" />
                               <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0">
                                  <children>
-                                    <Button fx:id="btnAnadirLienzo" mnemonicParsing="false" onAction="#anadirLienzo" text="Button" />
-                                    <Button fx:id="btnEliminarLienzo" mnemonicParsing="false" onAction="#eliminarLienzo" text="Button" />
+                                    <Button fx:id="btnAnadirLienzo" mnemonicParsing="false" onAction="#anadirLienzo" text="Añadir " />
+                                    <Button fx:id="btnEliminarLienzo" mnemonicParsing="false" onAction="#eliminarLienzo" text="Eliminar" />
                                  </children>
                               </HBox>
                            </children>
@@ -116,11 +116,11 @@
                            <children>
                               <Label text="Formatos de Archivo" />
                               <ListView fx:id="listArchivo" prefHeight="200.0" prefWidth="200.0" />
-                              <TextField fx:id="txtNuevoFormato" />
+                              <TextField fx:id="txtNuevoFormato" promptText="Ej: PSD,PNG,MP4" />
                               <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0">
                                  <children>
-                                    <Button fx:id="btnAnadirFormato" mnemonicParsing="false" onAction="#anadirFormato" text="Button" />
-                                    <Button fx:id="btnEliminarFormato" mnemonicParsing="false" onAction="#eliminarFormato" text="Button" />
+                                    <Button fx:id="btnAnadirFormato" mnemonicParsing="false" onAction="#anadirFormato" text="Añadir" />
+                                    <Button fx:id="btnEliminarFormato" mnemonicParsing="false" onAction="#eliminarFormato" text="Eliminar" />
                                  </children>
                               </HBox>
                            </children>
@@ -129,11 +129,11 @@
                            <children>
                               <Label text="Métodos de Pago" />
                               <ListView fx:id="listMetodoPago" prefHeight="200.0" prefWidth="200.0" />
-                              <TextField fx:id="txtNuevoMetodo" />
+                              <TextField fx:id="txtNuevoMetodo" promptText="Ej: PayPal, Ko-Fi" />
                               <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0">
                                  <children>
-                                    <Button fx:id="btnAnadirMetodo" mnemonicParsing="false" onAction="#anadirMetodo" text="Button" />
-                                    <Button fx:id="btnEliminarMetodo" mnemonicParsing="false" onAction="#eliminarMetodo" text="Button" />
+                                    <Button fx:id="btnAnadirMetodo" mnemonicParsing="false" onAction="#anadirMetodo" text="Añadir" />
+                                    <Button fx:id="btnEliminarMetodo" mnemonicParsing="false" onAction="#eliminarMetodo" text="Eliminar" />
                                  </children>
                               </HBox>
                            </children>

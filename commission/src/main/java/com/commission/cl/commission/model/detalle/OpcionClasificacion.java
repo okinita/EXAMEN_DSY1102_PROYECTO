@@ -72,6 +72,11 @@ public class OpcionClasificacion {
         this.activo = activo;
     }
 
+    @Override
+    public String toString() {
+        return descOpcion;
+    }
+
     //public abstract String getClasificacion();
 
 }

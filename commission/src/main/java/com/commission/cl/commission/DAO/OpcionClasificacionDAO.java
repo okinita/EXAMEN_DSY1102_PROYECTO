@@ -2,6 +2,7 @@ package com.commission.cl.commission.DAO;
 
 
 import com.commission.cl.commission.connection.ConexionDB;
+import com.commission.cl.commission.login.SesionUsuario;
 import com.commission.cl.commission.model.detalle.CategoriaClasificacion;
 import com.commission.cl.commission.model.detalle.OpcionClasificacion;
 
@@ -109,22 +110,25 @@ public class OpcionClasificacionDAO implements DAOInterface<OpcionClasificacion,
     }
 
     @Override
-    public List obtenerTodos() throws SQLException {
+    public List<OpcionClasificacion> obtenerTodos() throws SQLException {
         List<OpcionClasificacion> opciones = new ArrayList<>();
-        String sql = "SELECT * FROM public.opcion_clasificacion o JOIN public.categoria_clasificacion c ON o.id_categoria = c.id_categoria ORDER BY id_opcion";
+        String sql = "SELECT * FROM public.opcion_clasificacion o JOIN public.categoria_clasificacion c ON o.id_categoria = c.id_categoria WHERE c.id_usuario = ? ORDER BY id_opcion";
         try(Connection cnx = ConexionDB.getConnection();
-            PreparedStatement ps = cnx.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery()){
-            while (rs.next()){
-                CategoriaClasificacion cat = new CategoriaClasificacion(rs.getInt("id_categoria"),rs.getString("nombre_categoria"),rs.getBoolean("es_sistema"));
+            PreparedStatement ps = cnx.prepareStatement(sql)){
+            ps.setInt(1, SesionUsuario.getIdUsuarioActual());
+            try(ResultSet rs = ps.executeQuery()){
+                while (rs.next()){
+                    CategoriaClasificacion cat = new CategoriaClasificacion(rs.getInt("id_categoria"),rs.getString("nombre_categoria"),rs.getBoolean("es_sistema"));
 
-                int idOpcion = rs.getInt("id_opcion");
-                String descOpcion = rs.getString("desc_opcion");
-                double precioFijo = rs.getDouble("precio_fijo");
-                double multiplicador = rs.getDouble("multiplicador");
-                OpcionClasificacion op = new OpcionClasificacion(idOpcion,descOpcion,precioFijo,multiplicador,cat);
-                opciones.add(op);
-            }
+                    int idOpcion = rs.getInt("id_opcion");
+                    String descOpcion = rs.getString("desc_opcion");
+                    double precioFijo = rs.getDouble("precio_fijo");
+                    double multiplicador = rs.getDouble("multiplicador");
+                    OpcionClasificacion op = new OpcionClasificacion(idOpcion,descOpcion,precioFijo,multiplicador,cat);
+                    opciones.add(op);
+                }
+        }
+
         }
         return opciones;
     }

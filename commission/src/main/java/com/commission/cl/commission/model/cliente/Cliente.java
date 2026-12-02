@@ -8,6 +8,7 @@ public class Cliente {
     private String nombreCliente;
     private String mail;
     private boolean esVip;
+    private int cantidadComisiones;
     private List<ClienteRedSocial> redes = new ArrayList<>();
 
     public Cliente(String idCliente, String nombreCliente, String mail, boolean esVip) {
@@ -61,6 +62,14 @@ public class Cliente {
 
     public void setEsVip(boolean esVip) {
         this.esVip = esVip;
+    }
+
+    public int getCantidadComisiones() {
+        return cantidadComisiones;
+    }
+
+    public void setCantidadComisiones(int cantidadComisiones) {
+        this.cantidadComisiones = cantidadComisiones;
     }
 
     @Override

@@ -1,6 +1,7 @@
 package com.commission.cl.commission.DAO;
 
 import com.commission.cl.commission.connection.ConexionDB;
+import com.commission.cl.commission.login.SesionUsuario;
 import com.commission.cl.commission.model.cliente.Cliente;
 import com.commission.cl.commission.model.comision.Animacion;
 import com.commission.cl.commission.model.comision.Comision;
@@ -24,25 +25,32 @@ public class ComisionDAO implements DAOInterface<Comision, String>{
     @Override
     public List<Comision> obtenerTodos() throws SQLException {
         List<Comision> comisiones = new ArrayList<>();
-        String sql = "SELECT c.* FROM public.comision c JOIN public.cliente cli ON c.id_cliente = cli.id_cliente " +
+        String sql = "SELECT c.*, cli.nombre_cliente, cli.es_vip, cli.mail, " +
+                "fl.desc_formato_lienzo, " +
+                "ilu.resolucion_dpi, " +
+                "ani.duracion_animacion, ani.fps, ani.es_loop, ani.es_clean_up " +
+                "FROM public.comision c " +
+                "JOIN public.cliente cli ON c.id_cliente = cli.id_cliente " +
                 "JOIN public.formato_lienzo fl ON c.id_formato_lienzo = fl.id_formato_lienzo " +
                 "LEFT JOIN public.ilustracion ilu ON c.id_comision = ilu.id_comision " +
                 "LEFT JOIN public.animacion ani ON c.id_comision = ani.id_comision " +
+                "WHERE c.id_usuario = ? " +
                 "ORDER BY c.id_comision DESC";
-        try(Connection cnx = ConexionDB.getConnection();
-            PreparedStatement ps = cnx.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery()){
-            while (rs.next()){
+        try (Connection cnx = ConexionDB.getConnection();
+             PreparedStatement ps = cnx.prepareStatement(sql)) {
+             ps.setInt(1, SesionUsuario.getIdUsuarioActual());
+        try (ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
                 Comision comision = mapearComision(rs);
-                comision.setAbonos(cargarAbonos(cnx,comision.getIdComision()));
-                comision.setClasificaciones(cargarClasificaciones(cnx,comision.getIdComision()));
-                comision.setFormatoArchivos(cargarFormatoArchivo(cnx,comision.getIdComision()));
-                comision.setAlts(cargarAlts(cnx,comision.getIdComision()));
-                comision.setReferencias(cargarReferencias(cnx,comision.getIdComision()));
+                comision.setAbonos(cargarAbonos(cnx, comision.getIdComision()));
+                comision.setClasificaciones(cargarClasificaciones(cnx, comision.getIdComision()));
+                comision.setFormatoArchivos(cargarFormatoArchivo(cnx, comision.getIdComision()));
+                comision.setAlts(cargarAlts(cnx, comision.getIdComision()));
+                comision.setReferencias(cargarReferencias(cnx, comision.getIdComision()));
                 comisiones.add(comision);
 
-
             }
+        }
         }
         return comisiones;
     }
@@ -126,10 +134,14 @@ public class ComisionDAO implements DAOInterface<Comision, String>{
 
     @Override
     public Optional<Comision> buscarPorId(String id) throws SQLException {
-        String sql = "SELECT * FROM public.comision c JOIN public.cliente cli ON " +
-                "c.id_cliente = cli.id_cliente JOIN public_formato_lienzo fl ON " +
-                "c.id_formato_lienzo = fl.id_formato_lienzo LEFT JOIN " +
-                "public.ilustracion ilu ON c.id_comision = ilu.id_comision " +
+        String sql = "SELECT c.*, cli.nombre_cliente, cli.es_vip, cli.mail, " +
+                "fl.desc_formato_lienzo, " +
+                "ilu.resolucion_dpi, " +
+                "ani.duracion_animacion, ani.fps, ani.es_loop, ani.es_clean_up " +
+                "FROM public.comision c " +
+                "JOIN public.cliente cli ON c.id_cliente = cli.id_cliente " +
+                "JOIN public.formato_lienzo fl ON c.id_formato_lienzo = fl.id_formato_lienzo " +
+                "LEFT JOIN public.ilustracion ilu ON c.id_comision = ilu.id_comision " +
                 "LEFT JOIN public.animacion ani ON c.id_comision = ani.id_comision " +
                 "WHERE c.id_comision = ?";
 
@@ -168,7 +180,7 @@ public class ComisionDAO implements DAOInterface<Comision, String>{
     //Metodo AGREGAR ABONO INDIVIDUAL en Modal
 
     public void registrarAbono(String idComision,AbonoComm abono) throws SQLException{
-        String sql = "INSERT INTO public.abono_comision(id_comision,id_metodo_pago,monto,fec_abono VALUES(?,?,?,?)";
+        String sql = "INSERT INTO public.abono_comision(id_comision,id_metodo_pago,monto,fec_abono) VALUES(?,?,?,?)";
         try(Connection cnx = ConexionDB.getConnection();
         PreparedStatement ps = cnx.prepareStatement(sql)){
             ps.setString(1,idComision);
@@ -321,7 +333,7 @@ public class ComisionDAO implements DAOInterface<Comision, String>{
     private void limpiarDetallesYSubtipos(Connection cnx, String idComision) throws SQLException{
         String[] tablas = {"ilustracion","animacion","comision_clasificacion","comision_formato","alt_comision","referencia_comision","abono_comision"};
         for (String tabla : tablas) {
-            try(PreparedStatement ps = cnx.prepareStatement("DELETE FROM public."+ tabla +"WHERE id_comision = ?")){
+            try(PreparedStatement ps = cnx.prepareStatement("DELETE FROM public."+ tabla +" WHERE id_comision = ?")){
                 ps.setString(1,idComision);
                 ps.executeUpdate();
 
@@ -333,7 +345,7 @@ public class ComisionDAO implements DAOInterface<Comision, String>{
 
     private List cargarAbonos(Connection cnx, String idComision) throws SQLException{
         List lista = new ArrayList<>();
-        String sql = "SELECT a.*, m.desc_metodopago FROM public.abono_comision a JOIN " +
+        String sql = "SELECT a.*, m.desc_metodo_pago FROM public.abono_comision a JOIN " +
                 "public.metodo_pago m ON a.id_metodo_pago = m.id_metodo_pago " +
                 "WHERE a.id_comision = ?";
         try(PreparedStatement ps = cnx.prepareStatement(sql)){
@@ -351,9 +363,9 @@ public class ComisionDAO implements DAOInterface<Comision, String>{
 
     private List cargarClasificaciones(Connection cnx,String idComision) throws SQLException{
         List lista = new ArrayList<>();
-        String sql = "SELECT o*,c.nombre_categoria, c_es_sistema FROM public.comision_clasificacion cc" +
-                "JOIN public.opcion_clasificacion o ON cc.id_opcion = o.id_opcion" +
-                "JOIN public.categoria_clasificacion c ON o.id_categoria = c.id_categoria" +
+        String sql = "SELECT o.*,c.nombre_categoria, c.es_sistema FROM public.comision_clasificacion cc " +
+                "JOIN public.opcion_clasificacion o ON cc.id_opcion = o.id_opcion " +
+                "JOIN public.categoria_clasificacion c ON o.id_categoria = c.id_categoria " +
                 "WHERE cc.id_comision = ?";
         try(PreparedStatement ps = cnx.prepareStatement(sql)){
             ps.setString(1,idComision);
@@ -373,7 +385,7 @@ public class ComisionDAO implements DAOInterface<Comision, String>{
     private List cargarFormatoArchivo(Connection cnx,String idComision) throws SQLException {
         List lista = new ArrayList<>();
         String sql = "SELECT f.* FROM public.comision_formato cf JOIN " +
-                "public.formato_archivo ON cf.id_formato_archivo = f.id_formato_archivo " +
+                "public.formato_archivo f ON cf.id_formato_archivo = f.id_formato_archivo " +
                 "WHERE cf.id_comision = ?";
         try(PreparedStatement ps = cnx.prepareStatement(sql)){
             ps.setString(1,idComision);
@@ -415,6 +427,47 @@ public class ComisionDAO implements DAOInterface<Comision, String>{
             }
         }
         return lista;
+    }
+
+    public void eliminarAbono(int idAbono) throws SQLException{
+        String sql = "DELETE FROM public.abono_comision WHERE id_abono = ?";
+        try(Connection cnx = ConexionDB.getConnection();
+            PreparedStatement ps = cnx.prepareStatement(sql)){
+            ps.setInt(1,idAbono);
+            ps.executeUpdate();
+
+        }
+    }
+
+    public void actualizarEstadoAlt(int idAlt,boolean terminado) throws SQLException{
+        String sql = "UPDATE public.alt_comision SET esta_terminado = ? WHERE id_alt = ?";
+        try(Connection cnx = ConexionDB.getConnection();
+        PreparedStatement ps = cnx.prepareStatement(sql)){
+            ps.setBoolean(1,terminado);
+            ps.setInt(2,idAlt);
+            ps.executeUpdate();
+        }
+    }
+
+    public void agregarReferencia(String idComision,ReferenciaComm ref) throws SQLException{
+        String sql = "INSERT INTO public.referencia_comision(id_comision,url_referencia,desc_referencia) VALUES (?,?,?)";
+        try(Connection cnx = ConexionDB.getConnection();
+        PreparedStatement ps = cnx.prepareStatement(sql)){
+            ps.setString(1,idComision);
+            ps.setString(2,ref.getUrlRef());
+            ps.setString(3,ref.getDescRef());
+            ps.executeUpdate();
+        }
+    }
+
+    public void eliminarReferencia(int idReferencia) throws SQLException{
+        String sql = "DELETE FROM public.referencia_comision WHERE id_referencia = ?";
+        try(Connection cnx = ConexionDB.getConnection();
+            PreparedStatement ps = cnx.prepareStatement(sql)){
+            ps.setInt(1,idReferencia);
+            ps.executeUpdate();
+
+        }
     }
 
 

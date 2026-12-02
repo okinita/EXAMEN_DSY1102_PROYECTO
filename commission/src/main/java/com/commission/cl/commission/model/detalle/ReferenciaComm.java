@@ -40,4 +40,9 @@ public class ReferenciaComm {
     public void setDescRef(String descRef) {
         this.descRef = descRef;
     }
+
+    @Override
+    public String toString() {
+        return descRef;
+    }
 }

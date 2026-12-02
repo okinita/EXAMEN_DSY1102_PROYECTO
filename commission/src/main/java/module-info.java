@@ -8,6 +8,7 @@ module com.commission.cl.commission {
     requires jbcrypt;
     requires java.net.http;
     requires org.postgresql.jdbc;
+    requires java.desktop;
 
     opens com.commission.cl.commission to javafx.fxml;
     opens com.commission.cl.commission.controller to javafx.fxml;

@@ -1,5 +1,6 @@
-package com.commission.cl.commission.connection;
+package com.commission.cl.commission.login;
 
+import com.commission.cl.commission.connection.ConexionDB;
 import org.mindrot.jbcrypt.BCrypt;
 
 import java.sql.Connection;
@@ -27,7 +28,7 @@ public class SistemaLogin {
 
 
     public boolean autenticar(String username, String plainPass) {
-        String sql = "SELECT hash_pass FROM usuario WHERE username = ?";
+        String sql = "SELECT id_usuario, hash_pass FROM usuario WHERE username = ?";
         try (Connection cnx = ConexionDB.getConnection();
              PreparedStatement ps = cnx.prepareStatement(sql)) {
             ps.setString(1, username);
@@ -35,7 +36,11 @@ public class SistemaLogin {
 
                 if (rs.next()) {
                     String hashGuardado = rs.getString("hash_pass");
-                    return BCrypt.checkpw(plainPass, hashGuardado);
+
+                    if (BCrypt.checkpw(plainPass, hashGuardado)){
+                        SesionUsuario.iniciarSesion(rs.getInt("id_usuario"),username);
+                        return true;
+                    }
                 }
             }
 

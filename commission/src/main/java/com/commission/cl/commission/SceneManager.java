@@ -5,8 +5,10 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import org.kordamp.bootstrapfx.BootstrapFX;
 
 import java.io.IOException;
+import java.net.URL;
 
 public class SceneManager {
 
@@ -28,8 +30,23 @@ public class SceneManager {
             FXMLLoader loader = new FXMLLoader(SceneManager.class.getResource("/com/commission/cl/commission/"+ fxml + ".fxml"));
             Parent root = loader.load();
 
-            stagePrimaria.setScene(new Scene(root));
-            stagePrimaria.sizeToScene();
+            Scene scene = new Scene(root);
+            aplicarEstilos(scene);
+
+            stagePrimaria.setScene(scene);
+
+            if ("login-view".equals(fxml)) {
+                stagePrimaria.setMinWidth(0);
+                stagePrimaria.setMinHeight(0);
+                stagePrimaria.setResizable(false);
+                stagePrimaria.sizeToScene();
+            } else {
+                stagePrimaria.setResizable(true);
+                stagePrimaria.setMinWidth(950);
+                stagePrimaria.setMinHeight(620);
+                stagePrimaria.setWidth(1120);
+                stagePrimaria.setHeight(700);
+            };
             stagePrimaria.centerOnScreen();
 
         } catch (IOException e) {
@@ -45,6 +62,14 @@ public class SceneManager {
             contenedorCentral.getChildren().setAll(vista);
         } catch (IOException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    public static void aplicarEstilos(Scene scene){
+        scene.getStylesheets().add(BootstrapFX.bootstrapFXStylesheet());
+        URL cssUrl = SceneManager.class.getResource("/com/commission/cl/commission/estilos.css");
+        if (cssUrl != null){
+            scene.getStylesheets().add(cssUrl.toExternalForm());
         }
     }
 }

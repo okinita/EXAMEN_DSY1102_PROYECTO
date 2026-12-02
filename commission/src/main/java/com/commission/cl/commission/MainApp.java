@@ -12,7 +12,7 @@ public class MainApp extends Application {
     public void start(Stage stage) throws IOException {
         SceneManager.setStage(stage);
         SceneManager.cambiarEscena("login-view");
-        stage.setTitle("Hello!");
+        stage.setTitle("Gestor de Comisiones");
         stage.show();
     }
 }

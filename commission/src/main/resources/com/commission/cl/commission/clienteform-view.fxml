@@ -11,8 +11,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="420.0" spacing="12.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.ClienteFormController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="479.0" prefWidth="546.0" spacing="12.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.ClienteFormController">
    <children>
       <Label fx:id="lblTituloModal" text="Nuevo Cliente" />
       <Label text="Nombre cliente" />
@@ -26,15 +25,15 @@
          <children>
             <ComboBox fx:id="cmbRedSocial" prefWidth="140.0" promptText="Red Social" />
             <TextField fx:id="txtUsernameRed" promptText="\@usuario" HBox.hgrow="ALWAYS" />
-            <Button fx:id="btnAnadirRed" mnemonicParsing="false" onAction="#anadirRed" text="Añadir Red" />
+            <Button fx:id="btnAnadirRed" mnemonicParsing="false" onAction="#anadirRed" prefHeight="35.0" prefWidth="138.0" styleClass="btn-exito" text="Añadir Red" />
          </children>
       </HBox>
       <ListView fx:id="listRedesCliente" prefHeight="110.0" prefWidth="200.0" />
-      <Button fx:id="btnQuitarRed" mnemonicParsing="false" onAction="#quitarRed" text="Quitar Red Seleccionada" />
+      <Button fx:id="btnQuitarRed" mnemonicParsing="false" onAction="#quitarRed" styleClass="btn-peligro" text="Quitar Red Seleccionada" />
       <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
          <children>
-            <Button fx:id="btnGuardarCliente" mnemonicParsing="false" onAction="#guardarCliente" text="Guardar" />
-            <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#cerrarModal" text="Cancelar" />
+            <Button fx:id="btnGuardarCliente" mnemonicParsing="false" onAction="#guardarCliente" styleClass="btn-primario" text="Guardar" />
+            <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#cerrarModal" styleClass="btn-peligro" text="Cancelar" />
          </children>
       </HBox>
    </children>

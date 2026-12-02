@@ -1,6 +1,7 @@
 package com.commission.cl.commission.controller;
 
 import com.commission.cl.commission.DAO.ClienteDAO;
+import com.commission.cl.commission.SceneManager;
 import com.commission.cl.commission.model.cliente.Cliente;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -90,6 +91,7 @@ public class ClienteController {
                 super.updateItem(item, empty);
 
                 if (empty || getTableRow() == null || getTableRow().getItem() == null) {
+                    setText(null);
                     setGraphic(null);
                     return;
                 }
@@ -160,10 +162,13 @@ public class ClienteController {
             ClienteFormController modalController = loader.getController();
             modalController.setCliente(clienteAEditar);
 
+            Scene scene = new Scene(root);
+            SceneManager.aplicarEstilos(scene);
+
             Stage modalStage = new Stage();
             modalStage.setTitle(clienteAEditar == null ? "Agregar Cliente": "Actualizar Cliente");
             modalStage.initModality(Modality.APPLICATION_MODAL);
-            modalStage.setScene(new Scene(root));
+            modalStage.setScene(scene);
             modalStage.showAndWait();
 
             cargarClientes();

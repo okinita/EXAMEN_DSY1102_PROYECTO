@@ -11,56 +11,55 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<VBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" spacing="16.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.DashboardController">
+<VBox alignment="CENTER_LEFT" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" spacing="16.0" styleClass="root" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.DashboardController">
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
    <children>
-      <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+      <HBox alignment="CENTER_LEFT" prefHeight="31.0" prefWidth="560.0" spacing="10.0">
          <children>
-            <Label fx:id="lblBienvenida" prefHeight="27.0" prefWidth="375.0" text="¡Hola, Artista! Resumen de tu estudio">
+            <Label fx:id="lblBienvenida" prefHeight="27.0" prefWidth="375.0" styleClass="dash-titulo" stylesheets="@estilos.css" text="¡Hola, Artista! Resumen de tu estudio">
                <font>
-                  <Font name="System Bold" size="18.0" />
+                  <Font name="System Bold" size="27.0" />
                </font>
             </Label>
             <Region prefHeight="76.0" prefWidth="103.0" HBox.hgrow="ALWAYS" />
-            <Button mnemonicParsing="false" onAction="#cargarDatosDashboard" prefHeight="25.0" prefWidth="176.0" text="Actualizar" />
+            <Button mnemonicParsing="false" onAction="#cargarDatosDashboard" prefHeight="25.0" prefWidth="176.0" styleClass="btn-primario" stylesheets="@estilos.css" text="Actualizar" />
          </children>
       </HBox>
-      <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0">
+      <HBox prefHeight="51.0" prefWidth="560.0" spacing="15.0">
          <children>
-            <VBox prefHeight="77.0" prefWidth="112.0" spacing="5.0" HBox.hgrow="ALWAYS">
+            <VBox prefHeight="77.0" prefWidth="112.0" spacing="5.0" styleClass="dashboard-hbox" stylesheets="@estilos.css" HBox.hgrow="ALWAYS">
                <padding>
                   <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                </padding>
                <children>
-                  <Label text="Coms Activas" wrapText="true" />
-                  <Label fx:id="lblCommActivas" text="0" />
+                  <Label styleClass="dash-titulo" text="Coms Activas" wrapText="true" />
+                  <Label fx:id="lblCommActivas" styleClass="dash-valor" text="0" />
                </children>
             </VBox>
-            <VBox prefHeight="77.0" prefWidth="130.0" spacing="5.0" HBox.hgrow="ALWAYS">
+            <VBox prefHeight="77.0" prefWidth="130.0" spacing="5.0" styleClass="dashboard-hbox" stylesheets="@estilos.css" HBox.hgrow="ALWAYS">
                <padding>
                   <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                </padding>
                <children>
-                  <Label text="Total Recaudado" />
-                  <Label fx:id="lblRecaudado" text="\$0" />
+                  <Label styleClass="dash-titulo" text="Total Recaudado" />
+                  <Label fx:id="lblRecaudado" styleClass="dash-valor" text="\$0" />
                </children>
             </VBox>
-            <VBox prefHeight="77.0" prefWidth="133.0" spacing="5.0" HBox.hgrow="ALWAYS">
+            <VBox prefHeight="88.0" prefWidth="145.0" spacing="5.0" styleClass="dashboard-hbox" stylesheets="@estilos.css" HBox.hgrow="ALWAYS">
                <padding>
                   <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                </padding>
                <children>
-                  <Label text="Saldo por Cobrar: " />
-                  <Label fx:id="lblPorCobrar" text="\$0" />
+                  <Label styleClass="dash-titulo" text="Saldo por Cobrar: " />
+                  <Label fx:id="lblPorCobrar" styleClass="dash-valor" text="\$0" />
                </children>
             </VBox>
-            <VBox prefHeight="77.0" prefWidth="128.0" spacing="5.0" HBox.hgrow="ALWAYS">
+            <VBox prefHeight="77.0" prefWidth="128.0" spacing="5.0" styleClass="dashboard-hbox" stylesheets="@estilos.css" HBox.hgrow="ALWAYS">
                <children>
-                  <Label text="Clientes / VIP " />
-                  <Label fx:id="lblClientes" text="0 / 0 " />
+                  <Label styleClass="dash-titulo" stylesheets="@estilos.css" text="Clientes / VIP " />
+                  <Label fx:id="lblClientes" styleClass="dash-valor" text="0 / 0 " />
                </children>
                <padding>
                   <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
@@ -70,19 +69,19 @@
       </HBox>
       <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0" VBox.vgrow="ALWAYS">
          <children>
-            <VBox prefHeight="200.0" prefWidth="100.0" spacing="8.0" HBox.hgrow="ALWAYS">
+            <VBox prefHeight="225.0" prefWidth="403.0" spacing="8.0" HBox.hgrow="ALWAYS">
                <children>
-                  <Label text="Próximas Entregas (Ordenadas por fecha límite)">
+                  <Label styleClass="dash-titulo" text="Próximas Entregas (Ordenadas por fecha límite)">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font>
                   </Label>
-                  <TableView fx:id="tablaProximasEntregas" prefHeight="200.0" prefWidth="200.0">
+                  <TableView fx:id="tablaProximasEntregas" maxWidth="1.7976931348623157E308" prefHeight="197.0" prefWidth="314.0" VBox.vgrow="ALWAYS">
                     <columns>
-                      <TableColumn fx:id="colEntrega" prefWidth="75.0" text="Entrega Est." />
-                      <TableColumn fx:id="colCom" prefWidth="75.0" text="Comisión" />
+                      <TableColumn fx:id="colEntrega" prefWidth="84.0" text="Entrega Est." />
+                      <TableColumn fx:id="colCom" prefWidth="63.0" text="Comisión" />
                         <TableColumn fx:id="colCliente" prefWidth="75.0" text="Cliente" />
-                        <TableColumn fx:id="colEstado" prefWidth="75.0" text="Estado" />
+                        <TableColumn fx:id="colEstado" prefWidth="77.0" text="Estado" />
                     </columns>
                      <columnResizePolicy>
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -90,14 +89,11 @@
                   </TableView>
                </children>
             </VBox>
-            <VBox prefHeight="175.0" prefWidth="243.0" spacing="8.0">
+            <VBox alignment="TOP_CENTER" prefWidth="320.0" spacing="8.0" styleClass="dashboard-hbox" HBox.hgrow="ALWAYS">
                <children>
-                  <Label text="Pedidos por Estado">
-                     <font>
-                        <Font name="System Bold" size="12.0" />
-                     </font>
-                  </Label>
-                  <PieChart fx:id="chartEstados" labelsVisible="false" VBox.vgrow="ALWAYS" />
+                  <Label style="-fx-font-weight: bold;" styleClass="dash-titulo" stylesheets="@estilos.css" text="Pedidos por Estado" />
+                  <PieChart fx:id="chartEstados" labelsVisible="false" legendVisible="false" minHeight="158.0" prefHeight="158.0" prefWidth="212.0" VBox.vgrow="NEVER" />
+                  <VBox fx:id="boxLeyenda" spacing="6.0" />
                </children>
             </VBox>
          </children>

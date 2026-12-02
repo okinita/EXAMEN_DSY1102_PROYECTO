@@ -12,8 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<VBox prefHeight="413.0" prefWidth="730.0" spacing="15.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.CommController">
+<VBox prefHeight="413.0" prefWidth="730.0" spacing="15.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.CommController">
    <children>
       <HBox alignment="BOTTOM_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
          <children>
@@ -32,16 +31,16 @@
             <ComboBox fx:id="cmbFiltroCliente" prefWidth="180.0" promptText="Todos los clientes" />
             <ComboBox fx:id="cmbFiltroEstado" prefWidth="160.0" promptText="Todos los estados" />
             <ComboBox fx:id="cmbFiltroTipo" prefWidth="140.0" promptText="Todos los tipos" />
-            <TextField fx:id="txtBuscar" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="25.0" prefWidth="124.0" promptText="Buscar por título o ID" HBox.hgrow="ALWAYS" />
+            <TextField fx:id="txtBuscar" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="37.0" prefWidth="176.0" promptText="Buscar por título o ID" />
          </children>
       </HBox>
       <HBox alignment="BOTTOM_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
          <children>
-            <Button fx:id="btnAgregarComision" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#agregarComision" prefHeight="25.0" prefWidth="154.0" text="Nueva Comision" />
-            <Button fx:id="btnEditarPedido" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#editarPedido" prefHeight="25.0" prefWidth="120.0" text="Editar Pedido" />
-            <Button fx:id="btnGestionPagos" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#abrirModalDetallePagos" prefHeight="25.0" prefWidth="148.0" text="Abonos y Detalle" />
-            <Region prefHeight="200.0" prefWidth="200.0" />
-            <Button fx:id="btnEliminarComision" mnemonicParsing="false" onAction="#eliminarComision" prefHeight="25.0" prefWidth="119.0" text="Eliminar" />
+            <Button fx:id="btnAgregarComision" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#agregarComision" prefHeight="25.0" prefWidth="154.0" styleClass="btn-exito" text="Nueva Comision" />
+            <Button fx:id="btnEditarPedido" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#editarPedido" prefHeight="25.0" prefWidth="120.0" styleClass="btn-primario" text="Editar Pedido" />
+            <Button fx:id="btnGestionPagos" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#abrirModalDetallePagos" prefHeight="35.0" prefWidth="149.0" styleClass="btn-primario" text="Abonos y Detalle" />
+            <Region prefHeight="35.0" prefWidth="95.0" />
+            <Button fx:id="btnEliminarComision" mnemonicParsing="false" onAction="#eliminarComision" prefHeight="25.0" prefWidth="119.0" styleClass="btn-peligro" text="Eliminar" />
          </children>
       </HBox>
       <TableView fx:id="tablaComisiones" VBox.vgrow="ALWAYS">

@@ -2,6 +2,7 @@ package com.commission.cl.commission.controller;
 
 import com.commission.cl.commission.DAO.ClienteDAO;
 import com.commission.cl.commission.DAO.ComisionDAO;
+import com.commission.cl.commission.SceneManager;
 import com.commission.cl.commission.model.cliente.Cliente;
 import com.commission.cl.commission.model.comision.Comision;
 import com.commission.cl.commission.model.enums.EstadoComision;
@@ -284,11 +285,14 @@ public class CommController {
 
             CommFormController modalController = loader.getController();
             modalController.setComision(commAEditar);
+            Scene scene = new Scene(root);
+            SceneManager.aplicarEstilos(scene);
+
 
             Stage modalStage = new Stage();
             modalStage.setTitle(commAEditar == null ? "Nueva Comisión": "Editar Comisión");
             modalStage.initModality(Modality.APPLICATION_MODAL);
-            modalStage.setScene(new Scene(root));
+            modalStage.setScene(scene);
             modalStage.showAndWait();
 
             cargarComisiones();
@@ -310,11 +314,13 @@ public class CommController {
 
             AbonoFormController modalController = loader.getController();
             modalController.setComision(sel);
+            Scene scene = new Scene(root);
+            SceneManager.aplicarEstilos(scene);
 
             Stage modalStage = new Stage();
             modalStage.setTitle("Abonos y Detalles - "+ sel.getIdComision());
             modalStage.initModality(Modality.APPLICATION_MODAL);
-            modalStage.setScene(new Scene(root));
+            modalStage.setScene(scene);
             modalStage.showAndWait();
 
             cargarComisiones();

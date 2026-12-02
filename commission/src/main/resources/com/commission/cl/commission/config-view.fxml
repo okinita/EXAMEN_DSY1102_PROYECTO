@@ -15,34 +15,34 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<TabPane fx:id="tabPaneConfig" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="609.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.ConfiguracionController">
+<TabPane fx:id="tabPaneConfig" minHeight="-Infinity" minWidth="-Infinity" prefHeight="511.0" prefWidth="888.0" stylesheets="@estilos.css" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.ConfiguracionController">
   <tabs>
     <Tab text="Tarifas y Clasificaciones">
       <content>
-        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="470.0" prefWidth="693.0">
                <children>
-                  <HBox prefHeight="351.0" prefWidth="600.0" spacing="15.0">
+                  <HBox prefHeight="446.0" prefWidth="888.0" spacing="15.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                      <padding>
                         <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                      </padding>
                      <children>
-                        <VBox prefHeight="321.0" prefWidth="180.0" spacing="10.0">
+                        <VBox prefHeight="416.0" prefWidth="228.0" spacing="10.0">
                            <children>
                               <Label text="1. Categorías" />
-                              <ListView fx:id="listCategorias" prefHeight="171.0" prefWidth="157.0" VBox.vgrow="ALWAYS" />
+                              <ListView fx:id="listCategorias" prefHeight="230.0" prefWidth="152.0" VBox.vgrow="ALWAYS" />
                               <TextField fx:id="txtNuevaCategoria" promptText="Ej: Acabado, Plano..." />
-                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="8.0">
+                              <HBox prefHeight="100.0" prefWidth="172.0" spacing="8.0">
                                  <children>
-                                    <Button fx:id="btnAgregarCategoria" mnemonicParsing="false" onAction="#anadirCategoria" text="Añadir" />
-                                    <Button fx:id="btnEliminarCategoria" mnemonicParsing="false" onAction="#eliminarCategoria" text="Eliminar" />
+                                    <Button fx:id="btnAgregarCategoria" mnemonicParsing="false" onAction="#anadirCategoria" styleClass="btn-exito" text="Añadir" />
+                                    <Button fx:id="btnEliminarCategoria" mnemonicParsing="false" onAction="#eliminarCategoria" styleClass="btn-peligro" text="Eliminar" />
                                  </children>
                               </HBox>
                            </children>
                         </VBox>
-                        <VBox prefHeight="200.0" prefWidth="320.0" HBox.hgrow="ALWAYS">
+                        <VBox prefHeight="416.0" prefWidth="365.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label fx:id="lblCategoriaSeleccionada" text="2. Opciones de:" />
-                              <TableView fx:id="tablaOpciones" prefHeight="304.0" prefWidth="135.0" VBox.vgrow="ALWAYS">
+                              <TableView fx:id="tablaOpciones" prefHeight="397.0" prefWidth="349.0" VBox.vgrow="ALWAYS">
                                 <columns>
                                     <TableColumn fx:id="colDescripcion" prefWidth="73.0" text="Descripción">
                                         <cellValueFactory>
@@ -62,7 +62,7 @@
                               </TableView>
                            </children>
                         </VBox>
-                        <VBox prefHeight="321.0" prefWidth="179.0" spacing="10.0">
+                        <VBox prefHeight="321.0" prefWidth="179.0" spacing="10.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label text="3. Crear / Editar Opción" />
                               <Label text="Nombre / Descripción" />
@@ -73,8 +73,8 @@
                               <Label opacity="0.59" prefHeight="17.0" prefWidth="181.0" text="1.0 = Sin Recargo" wrapText="true" />
                               <TextField fx:id="txtMultiplicador" promptText="1.00" />
                               <Separator prefWidth="200.0" />
-                              <Button fx:id="btnGuardarOpcion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#guardarOpcion" text="Guardar" />
-                              <Button fx:id="btnLimpiarOpcion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#limpiarOpcion" text="Nueva / Limpiar" />
+                              <Button fx:id="btnGuardarOpcion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#guardarOpcion" styleClass="btn-primario" text="Guardar" />
+                              <Button fx:id="btnLimpiarOpcion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#limpiarOpcion" styleClass="btn-exito" text="Nueva / Limpiar" />
                               <Button fx:id="btnEliminarOpcion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#eliminarOpcion" text="Eliminar" />
                            </children>
                         </VBox>
@@ -87,7 +87,7 @@
       <content>
         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                <children>
-                  <HBox prefHeight="371.0" prefWidth="609.0" spacing="20.0">
+                  <HBox prefHeight="371.0" prefWidth="609.0" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                      <padding>
                         <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                      </padding>

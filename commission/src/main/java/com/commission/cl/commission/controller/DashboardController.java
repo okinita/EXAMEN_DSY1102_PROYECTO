@@ -16,6 +16,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.layout.VBox;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -51,6 +52,8 @@ public class DashboardController {
 
     @FXML
     private Label lblCommActivas;
+
+    @FXML private VBox boxLeyenda;
 
     @FXML
     private Label lblPorCobrar;
@@ -120,6 +123,21 @@ public class DashboardController {
             conteoPorEstado.forEach((estado,cantidad) ->
                     datosGrafico.add(new PieChart.Data(estado.toString() + " ("+ cantidad + ")",cantidad)));
             chartEstados.setData(datosGrafico);
+            boxLeyenda.getChildren().clear();
+            String[] coloresPie = {"#f3622d", "#fba71b", "#57b757", "#41a9c9", "#9a42c8"};
+            int i = 0;
+            for (PieChart.Data d : datosGrafico) {
+                String color = coloresPie[i % coloresPie.length];
+                d.getNode().setStyle("-fx-pie-color: " + color + ";");
+
+                javafx.scene.shape.Circle punto = new javafx.scene.shape.Circle(5, javafx.scene.paint.Color.web(color));
+                Label texto = new Label(d.getName());
+                javafx.scene.layout.HBox fila = new javafx.scene.layout.HBox(8, punto, texto);
+                fila.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+                boxLeyenda.getChildren().add(fila);
+                i++;
+            }
+
 
         }
         catch (SQLException e){
@@ -132,6 +150,8 @@ public class DashboardController {
         }
 
     }
+
+
 
 }
 

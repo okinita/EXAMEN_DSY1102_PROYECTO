@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="620.0" prefWidth="820.0" spacing="15.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.CommFormController">
+   <children>
+      <Label fx:id="lblTituloModal" text="Nueva Comisión">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+      </Label>
+      <HBox prefHeight="100.0" prefWidth="200.0" spacing="20.0" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Cliente" />
+                  <ComboBox fx:id="cmbCliente" prefWidth="150.0" promptText="Selecciona un Cliente" />
+                  <Label text="Título del Pedido" />
+                  <TextField fx:id="txtTitulo" promptText="Ilustración medio cuerpo OC" />
+                  <Label text="Descripción/Notas" />
+                  <TextArea fx:id="txtDescripcion" prefHeight="70.0" prefWidth="200.0" wrapText="true" />
+                  <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <VBox prefHeight="200.0" prefWidth="110.0" spacing="4.0">
+                           <children>
+                              <Label text="Formato del Lienzo" />
+                              <ComboBox fx:id="cmbLienzo" prefWidth="150.0" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="110.0" spacing="4.0">
+                           <children>
+                              <Label text="Personajes" />
+                              <Spinner fx:id="spnPersonajes" editable="true" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <VBox prefHeight="200.0" prefWidth="100.0" spacing="4.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="Fecha Inicio" />
+                              <DatePicker fx:id="dpFechaInicio" maxWidth="1.7976931348623157E308" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" spacing="4.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="Entrega Estimada" />
+                              <DatePicker fx:id="dpFechaEntrega" maxWidth="1.7976931348623157E308" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <Separator prefWidth="200.0" />
+                  <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0">
+                     <children>
+                        <Label text="Tipo de Comision: " />
+                        <RadioButton fx:id="rbIlustracion" mnemonicParsing="false" selected="true" text="Ilustracion" />
+                        <RadioButton fx:id="rbAnimacion" mnemonicParsing="false" text="Animación" />
+                     </children>
+                  </HBox>
+                  <HBox fx:id="boxIlustracion" alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                     <children>
+                        <Label text="Resolucion (DPI):" />
+                        <TextField fx:id="txtDpi" prefWidth="100.0" text="300" />
+                     </children>
+                  </HBox>
+                  <VBox fx:id="boxAnimacion" prefHeight="200.0" prefWidth="100.0" spacing="8.0" visible="false">
+                     <children>
+                        <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                           <children>
+                              <TextField fx:id="txtDuracion" promptText="Duración (seg)" HBox.hgrow="ALWAYS" />
+                              <TextField fx:id="txtFps" promptText="FPS (ej:24)" HBox.hgrow="ALWAYS" />
+                           </children>
+                        </HBox>
+                        <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0">
+                           <children>
+                              <CheckBox fx:id="chkEsLoop" mnemonicParsing="false" text="¿Es loop?" />
+                              <CheckBox fx:id="chkEsCleanUp" mnemonicParsing="false" text="¿Es clean up?" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+            <Separator orientation="VERTICAL" prefHeight="435.0" prefWidth="0.0" />
+            <VBox prefHeight="435.0" prefWidth="378.0" spacing="10.0">
+               <children>
+                  <Label text="Clasificaciones / Acabados" />
+                  <HBox prefHeight="100.0" prefWidth="200.0" spacing="8.0">
+                     <children>
+                        <ComboBox fx:id="cmbClasificacion" prefWidth="150.0" promptText="Elegir opción:" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnAgregarClas" mnemonicParsing="false" onAction="#agregarClasificacion" text="+" />
+                     </children>
+                  </HBox>
+                  <ListView fx:id="listClasificaciones" prefHeight="200.0" prefWidth="85.0" />
+                  <Label text="Formatos de archivo de entrega" />
+                  <HBox prefHeight="100.0" prefWidth="200.0" spacing="8.0">
+                     <children>
+                        <ComboBox fx:id="cmbFormatoArchivo" prefWidth="150.0" promptText="Ej: PSD,MP4,PNG" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnAnadirFormato" mnemonicParsing="false" onAction="#agregarFormatoArchivo" text="+" />
+                     </children>
+                  </HBox>
+                  <ListView fx:id="listFormatoArchivo" prefHeight="200.0" prefWidth="393.0" />
+                  <Label text=" Versiones Alt / Extras" />
+                  <HBox prefHeight="100.0" prefWidth="200.0" spacing="8.0">
+                     <children>
+                        <TextField fx:id="txtDescAlt" promptText="Descripción Alt" HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="txtPrecioAlt" prefWidth="85.0" promptText="\$ Precio" />
+                        <Button fx:id="btnAnadirAlt" mnemonicParsing="false" onAction="#agregarAlt" text="+" />
+                     </children>
+                  </HBox>
+                  <ListView fx:id="listAlts" prefHeight="200.0" prefWidth="85.0" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0">
+         <children>
+            <Label text="Total Estimado:" />
+            <TextField fx:id="txtPrecioFinal" prefWidth="130.0" promptText="\$ 0" />
+            <Button fx:id="btnRecalcular" mnemonicParsing="false" onAction="#recalcularPrecio" text="Recalcular" />
+            <Region prefHeight="200.0" prefWidth="200.0" />
+            <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#guardarComision" text="Guardar Comisión" />
+            <Button fx:id="btnCerrar" mnemonicParsing="false" onAction="#cerrarModal" text="Cancelar" />
+         </children>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>

@@ -20,6 +20,12 @@ public class AltComision {
         this.estaTerminado = estaTerminado;
     }
 
+    public AltComision(String descAlt, double precioAlt, boolean estaTerminado) {
+        this.descAlt = descAlt;
+        this.precioAlt = precioAlt;
+        this.estaTerminado = estaTerminado;
+    }
+
     public int getIdAlt() {
         return idAlt;
     }

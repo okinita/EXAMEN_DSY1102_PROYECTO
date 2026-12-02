@@ -1,6 +1,7 @@
 package com.commission.cl.commission.controller;
 
 import com.commission.cl.commission.SceneManager;
+import com.commission.cl.commission.login.SesionUsuario;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -21,7 +22,7 @@ public class MainController {
     private Button btnDashboard;
 
     @FXML
-    private Button btnTarifa;
+    private Button btnConfig;
 
     @FXML
     private StackPane contenedorCentral;
@@ -30,13 +31,23 @@ public class MainController {
     @FXML
     void initialize(){
         SceneManager.setContenedorCentral(contenedorCentral);
-        SceneManager.cambiarSubVista("login-view");
+        actualizarEstadoMenu(true);
+        SceneManager.cambiarSubVista("dashboard-view");
     }
 
     @FXML
-    void cerrar(ActionEvent event) {
+    void irADashboard(){
+        SceneManager.cambiarSubVista("dashboard-view");
 
     }
+
+    @FXML
+    void cerrar() {
+        SesionUsuario.cerrarSesion();
+        SceneManager.cambiarEscena("login-view");
+    }
+
+
 
     @FXML
     void irAClientes() {
@@ -50,9 +61,19 @@ public class MainController {
         SceneManager.cambiarSubVista("comm-view");
 
     }
-    @FXML void irATarifa(){
+    @FXML void irAConfiguracion(){
         SceneManager.cambiarSubVista("config-view");
     }
+
+    public void actualizarEstadoMenu(boolean sesionActiva) {
+        btnDashboard.setDisable(!sesionActiva);
+        btnClientes.setDisable(!sesionActiva);
+        btnComision.setDisable(!sesionActiva);
+        btnConfig.setDisable(!sesionActiva);
+        btnCerrar.setDisable(!sesionActiva);
+    }
+
+
 
 }
 

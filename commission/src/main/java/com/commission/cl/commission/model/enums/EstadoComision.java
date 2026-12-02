@@ -5,7 +5,7 @@ public enum EstadoComision {
     EN_PROCESO_DE_PAGO(2, "En proceso de pagarse"),
     EN_PRODUCCION(3, "En produccion"),
     TERMINADO(4, "Terminado"),
-    CANCELADA(5, "Anulado");
+    ANULADO(5, "Anulado");
 
     private final int idEstado;
     private final String descripcion;

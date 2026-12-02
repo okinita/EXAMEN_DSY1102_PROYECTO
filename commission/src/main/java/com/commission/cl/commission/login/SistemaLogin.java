@@ -9,7 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class SistemaLogin {
-    public boolean registrarUsuario(String username, String plainPass) {
+    public boolean registrarUsuario(String username, String plainPass) throws SQLException {
         if (username == null || username.trim().isEmpty() || plainPass == null || plainPass.trim().isEmpty()) {
             return false;
         }

@@ -14,8 +14,9 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<TabPane fx:id="tabPaneConfig" minHeight="-Infinity" minWidth="-Infinity" prefHeight="511.0" prefWidth="888.0" stylesheets="@estilos.css" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.ConfiguracionController">
+<TabPane fx:id="tabPaneConfig" minHeight="-Infinity" minWidth="-Infinity" prefHeight="511.0" prefWidth="888.0" stylesheets="@css/estilos.css" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.ConfiguracionController">
   <tabs>
     <Tab text="Tarifas y Clasificaciones">
       <content>
@@ -26,10 +27,10 @@
                         <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                      </padding>
                      <children>
-                        <VBox prefHeight="416.0" prefWidth="228.0" spacing="10.0">
+                        <VBox prefHeight="440.0" prefWidth="238.0" spacing="10.0">
                            <children>
-                              <Label text="1. Categorías" />
-                              <ListView fx:id="listCategorias" prefHeight="230.0" prefWidth="152.0" VBox.vgrow="ALWAYS" />
+                              <Label styleClass="subtitulo-seccion" text="1. Categorías" />
+                              <ListView fx:id="listCategorias" prefHeight="254.0" prefWidth="254.0" VBox.vgrow="ALWAYS" />
                               <TextField fx:id="txtNuevaCategoria" promptText="Ej: Acabado, Plano..." />
                               <HBox prefHeight="100.0" prefWidth="172.0" spacing="8.0">
                                  <children>
@@ -41,7 +42,7 @@
                         </VBox>
                         <VBox prefHeight="416.0" prefWidth="365.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label fx:id="lblCategoriaSeleccionada" text="2. Opciones de:" />
+                              <Label fx:id="lblCategoriaSeleccionada" styleClass="subtitulo-seccion" text="2. Opciones de:" />
                               <TableView fx:id="tablaOpciones" prefHeight="397.0" prefWidth="349.0" VBox.vgrow="ALWAYS">
                                 <columns>
                                     <TableColumn fx:id="colDescripcion" prefWidth="73.0" text="Descripción">
@@ -64,18 +65,27 @@
                         </VBox>
                         <VBox prefHeight="321.0" prefWidth="179.0" spacing="10.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label text="3. Crear / Editar Opción" />
-                              <Label text="Nombre / Descripción" />
+                              <Label styleClass="subtitulo-seccion" text="3. Crear / Editar Opción" />
+                              <Label text="Nombre / Descripción">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font></Label>
                               <TextField fx:id="txtDescOpcion" promptText="Ej: Full Render" />
-                              <Label text="Incremento Fijo ($)" />
+                              <Label text="Incremento Fijo ($)">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font></Label>
                               <TextField fx:id="txtPrecioFijo" promptText="0" />
-                              <Label prefHeight="17.0" prefWidth="181.0" text="Multiplicador" wrapText="true" />
+                              <Label prefHeight="17.0" prefWidth="181.0" text="Multiplicador" wrapText="true">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font></Label>
                               <Label opacity="0.59" prefHeight="17.0" prefWidth="181.0" text="1.0 = Sin Recargo" wrapText="true" />
                               <TextField fx:id="txtMultiplicador" promptText="1.00" />
                               <Separator prefWidth="200.0" />
                               <Button fx:id="btnGuardarOpcion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#guardarOpcion" styleClass="btn-primario" text="Guardar" />
                               <Button fx:id="btnLimpiarOpcion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#limpiarOpcion" styleClass="btn-exito" text="Nueva / Limpiar" />
-                              <Button fx:id="btnEliminarOpcion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#eliminarOpcion" text="Eliminar" />
+                              <Button fx:id="btnEliminarOpcion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#eliminarOpcion" styleClass="btn-peligro" text="Eliminar" />
                            </children>
                         </VBox>
                      </children>
@@ -94,39 +104,39 @@
                      <children>
                         <VBox prefHeight="200.0" prefWidth="100.0" spacing="15.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label text="Formatos de Lienzo" />
-                              <ListView fx:id="listLienzo" prefHeight="200.0" prefWidth="200.0" />
+                              <Label styleClass="subtitulo-seccion" text="Formatos de Lienzo" />
+                              <ListView fx:id="listLienzo" prefHeight="268.0" prefWidth="273.0" />
                               <TextField fx:id="txtNuevoLienzo" promptText="Ej: 1920x1080" />
                               <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0">
                                  <children>
-                                    <Button fx:id="btnAnadirLienzo" mnemonicParsing="false" onAction="#anadirLienzo" text="Añadir " />
-                                    <Button fx:id="btnEliminarLienzo" mnemonicParsing="false" onAction="#eliminarLienzo" text="Eliminar" />
+                                    <Button fx:id="btnAnadirLienzo" mnemonicParsing="false" onAction="#anadirLienzo" styleClass="btn-exito" text="Añadir " />
+                                    <Button fx:id="btnEliminarLienzo" mnemonicParsing="false" onAction="#eliminarLienzo" styleClass="btn-peligro" text="Eliminar" />
                                  </children>
                               </HBox>
                            </children>
                         </VBox>
                         <VBox prefHeight="200.0" prefWidth="100.0" spacing="15.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label text="Formatos de Archivo" />
-                              <ListView fx:id="listArchivo" prefHeight="200.0" prefWidth="200.0" />
+                              <Label styleClass="subtitulo-seccion" text="Formatos de Archivo" />
+                              <ListView fx:id="listArchivo" prefHeight="267.0" prefWidth="273.0" />
                               <TextField fx:id="txtNuevoFormato" promptText="Ej: PSD,PNG,MP4" />
                               <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0">
                                  <children>
-                                    <Button fx:id="btnAnadirFormato" mnemonicParsing="false" onAction="#anadirFormato" text="Añadir" />
-                                    <Button fx:id="btnEliminarFormato" mnemonicParsing="false" onAction="#eliminarFormato" text="Eliminar" />
+                                    <Button fx:id="btnAnadirFormato" mnemonicParsing="false" onAction="#anadirFormato" styleClass="btn-exito" text="Añadir" />
+                                    <Button fx:id="btnEliminarFormato" mnemonicParsing="false" onAction="#eliminarFormato" styleClass="btn-peligro" text="Eliminar" />
                                  </children>
                               </HBox>
                            </children>
                         </VBox>
                         <VBox prefHeight="200.0" prefWidth="100.0" spacing="15.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label text="Métodos de Pago" />
-                              <ListView fx:id="listMetodoPago" prefHeight="200.0" prefWidth="200.0" />
+                              <Label styleClass="subtitulo-seccion" text="Métodos de Pago" />
+                              <ListView fx:id="listMetodoPago" prefHeight="268.0" prefWidth="272.0" />
                               <TextField fx:id="txtNuevoMetodo" promptText="Ej: PayPal, Ko-Fi" />
                               <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0">
                                  <children>
-                                    <Button fx:id="btnAnadirMetodo" mnemonicParsing="false" onAction="#anadirMetodo" text="Añadir" />
-                                    <Button fx:id="btnEliminarMetodo" mnemonicParsing="false" onAction="#eliminarMetodo" text="Eliminar" />
+                                    <Button fx:id="btnAnadirMetodo" mnemonicParsing="false" onAction="#anadirMetodo" styleClass="btn-exito" text="Añadir" />
+                                    <Button fx:id="btnEliminarMetodo" mnemonicParsing="false" onAction="#eliminarMetodo" styleClass="btn-peligro" text="Eliminar" />
                                  </children>
                               </HBox>
                            </children>

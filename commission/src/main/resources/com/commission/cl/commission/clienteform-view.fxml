@@ -11,16 +11,16 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="479.0" prefWidth="546.0" spacing="12.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.ClienteFormController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="479.0" prefWidth="546.0" spacing="12.0" stylesheets="@css/estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.ClienteFormController">
    <children>
-      <Label fx:id="lblTituloModal" text="Nuevo Cliente" />
-      <Label text="Nombre cliente" />
+      <Label fx:id="lblTituloModal" styleClass="titulo-principal" text="Nuevo Cliente" />
+      <Label styleClass="subtitulo-seccion" text="Nombre cliente" />
       <TextField fx:id="txtNombre" promptText="Camilita" />
-      <Label text="Correo Electrónico (Opcional)" />
+      <Label styleClass="subtitulo-seccion" text="Correo Electrónico (Opcional)" />
       <TextField fx:id="txtMail" promptText="correo@ejemplo.com" />
       <CheckBox fx:id="chkVip" mnemonicParsing="false" text="¿Es cliente VIP?" />
       <Separator prefWidth="200.0" />
-      <Label text="Redes Sociales de Contacto" />
+      <Label styleClass="subtitulo-seccion" text="Redes Sociales de Contacto" />
       <HBox prefHeight="100.0" prefWidth="200.0" spacing="8.0">
          <children>
             <ComboBox fx:id="cmbRedSocial" prefWidth="140.0" promptText="Red Social" />

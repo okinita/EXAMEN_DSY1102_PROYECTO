@@ -4,6 +4,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import org.kordamp.bootstrapfx.BootstrapFX;
 
@@ -66,8 +67,10 @@ public class SceneManager {
     }
 
     public static void aplicarEstilos(Scene scene){
+        Font.loadFont(SceneManager.class.getResourceAsStream("/com/commission/cl/commission/fonts/Quicksand-Medium.ttf"), 14);
+        Font.loadFont(SceneManager.class.getResourceAsStream("/com/commission/cl/commission/fonts/Quicksand-Bold.ttf"), 14);
         scene.getStylesheets().add(BootstrapFX.bootstrapFXStylesheet());
-        URL cssUrl = SceneManager.class.getResource("/com/commission/cl/commission/estilos.css");
+        URL cssUrl = SceneManager.class.getResource("/com/commission/cl/commission/css/estilos.css");
         if (cssUrl != null){
             scene.getStylesheets().add(cssUrl.toExternalForm());
         }

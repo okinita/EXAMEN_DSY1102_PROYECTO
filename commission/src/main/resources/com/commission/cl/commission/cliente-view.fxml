@@ -10,14 +10,14 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="458.0" prefWidth="660.0" spacing="15.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.ClienteController">
+<VBox prefHeight="458.0" prefWidth="660.0" spacing="15.0" stylesheets="@css/estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.ClienteController">
    <children>
-      <Label styleClass="dash-titulo" text="Listado de Clientela" />
+      <Label styleClass="titulo-principal" text="Listado de Clientela" />
       <HBox prefHeight="50.0" prefWidth="600.0" spacing="15.0">
          <children>
             <Button fx:id="btnAgregar" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#agregarCliente" prefHeight="300.0" styleClass="btn-primario" text="Agregar Cliente" wrapText="true" />
             <Button fx:id="btnActualizar" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#actualizarCliente" prefHeight="50.0" prefWidth="184.0" styleClass="btn-primario" text="Actualizar Datos Cliente" wrapText="true" />
-            <Button fx:id="btnEliminar" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#eliminarCliente" prefHeight="300.0" styleClass="btn-peligro" text="Eliminar Cliente" wrapText="true" />
+            <Button fx:id="btnEliminar" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#eliminarCliente" prefHeight="50.0" prefWidth="128.0" styleClass="btn-peligro" text="Eliminar Cliente" wrapText="true" />
             <TextField fx:id="txtBusqueda" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" promptText="Busqueda por nombre" />
             <CheckBox fx:id="chkSoloVip" mnemonicParsing="false" text="Mostrar solo Vips" wrapText="true" />
          </children>

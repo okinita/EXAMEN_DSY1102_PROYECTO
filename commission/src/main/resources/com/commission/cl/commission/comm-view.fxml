@@ -12,18 +12,18 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="413.0" prefWidth="730.0" spacing="15.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.CommController">
+<VBox prefHeight="413.0" prefWidth="730.0" spacing="15.0" stylesheets="@css/estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.CommController">
    <children>
       <HBox alignment="BOTTOM_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
          <children>
-            <Label text="Gestión de Comisiones">
+            <Label styleClass="titulo-principal" text="Gestión de Comisiones">
                <font>
                   <Font name="System Bold" size="18.0" />
                </font>
             </Label>
             <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-            <Label fx:id="lblActivas" text="Activas: 0" />
-            <Label fx:id="lblPorCobrar" text="Saldo por cobrar: $0" />
+            <Label fx:id="lblActivas" styleClass="subtitulo-seccion" text="Activas: 0" />
+            <Label fx:id="lblPorCobrar" styleClass="subtitulo-seccion" text="Saldo por cobrar: $0 USD" />
          </children>
       </HBox>
       <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
@@ -48,8 +48,8 @@
             <TableColumn fx:id="colId" prefWidth="61.0" text="Id " />
             <TableColumn fx:id="colTitulo" prefWidth="75.0" text="Título" />
             <TableColumn fx:id="colCliente" prefWidth="75.0" text="Cliente" />
-            <TableColumn fx:id="colTipo" prefWidth="85.0" text="Tipo Pedido" />
-            <TableColumn fx:id="colEntrega" prefWidth="111.0" text="Entrega Est." />
+            <TableColumn fx:id="colTipo" prefWidth="97.0" text="Tipo Pedido" />
+            <TableColumn fx:id="colEntrega" prefWidth="97.0" text="Entrega Est." />
             <TableColumn fx:id="colTotal" prefWidth="85.0" text="Total" />
             <TableColumn fx:id="colPagado" prefWidth="89.0" text="Pagado" />
             <TableColumn fx:id="colEstado" prefWidth="107.0" text="Estado" />

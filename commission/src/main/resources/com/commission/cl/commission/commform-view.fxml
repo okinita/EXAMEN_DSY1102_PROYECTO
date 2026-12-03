@@ -18,10 +18,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="620.0" prefWidth="820.0" spacing="15.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.CommFormController">
+<VBox minHeight="-Infinity" minWidth="-Infinity" prefHeight="660.0" prefWidth="880.0" spacing="15.0" stylesheets="@css/estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.CommFormController">
    <children>
-      <Label fx:id="lblTituloModal" text="Nueva Comisión">
+      <Label fx:id="lblTituloModal" styleClass="titulo-principal" text="Nueva Comisión">
          <font>
             <Font name="System Bold" size="18.0" />
          </font>
@@ -30,24 +29,24 @@
          <children>
             <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0" HBox.hgrow="ALWAYS">
                <children>
-                  <Label text="Cliente" />
-                  <ComboBox fx:id="cmbCliente" prefWidth="150.0" promptText="Selecciona un Cliente" />
-                  <Label text="Título del Pedido" />
+                  <Label styleClass="subtitulo-seccion" text="Cliente" />
+                  <ComboBox fx:id="cmbCliente" prefHeight="31.0" prefWidth="179.0" promptText="Selecciona un Cliente" />
+                  <Label styleClass="subtitulo-seccion" text="Título del Pedido" />
                   <TextField fx:id="txtTitulo" promptText="Ilustración medio cuerpo OC" />
-                  <Label text="Descripción/Notas" />
-                  <TextArea fx:id="txtDescripcion" prefHeight="70.0" prefWidth="200.0" wrapText="true" />
-                  <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                  <Label styleClass="subtitulo-seccion" text="Descripción/Notas" />
+                  <TextArea fx:id="txtDescripcion" prefHeight="66.0" prefWidth="419.0" wrapText="true" />
+                  <HBox prefHeight="52.0" prefWidth="419.0" spacing="10.0">
                      <children>
-                        <VBox prefHeight="200.0" prefWidth="110.0" spacing="4.0">
+                        <VBox prefHeight="65.0" prefWidth="200.0" spacing="4.0">
                            <children>
-                              <Label text="Formato del Lienzo" />
-                              <ComboBox fx:id="cmbLienzo" prefWidth="150.0" />
+                              <Label styleClass="subtitulo-seccion" text="Formato del Lienzo" />
+                              <ComboBox fx:id="cmbLienzo" prefHeight="31.0" prefWidth="184.0" promptText="Selecciona un Tamaño" />
                            </children>
                         </VBox>
-                        <VBox prefHeight="200.0" prefWidth="110.0" spacing="4.0">
+                        <VBox prefHeight="65.0" prefWidth="171.0" spacing="4.0">
                            <children>
-                              <Label text="Personajes" />
-                              <Spinner fx:id="spnPersonajes" editable="true" />
+                              <Label styleClass="subtitulo-seccion" text="Cantidad  de Personajes" />
+                              <Spinner fx:id="spnPersonajes" editable="true" prefHeight="41.0" prefWidth="132.0" />
                            </children>
                         </VBox>
                      </children>
@@ -56,13 +55,13 @@
                      <children>
                         <VBox prefHeight="200.0" prefWidth="100.0" spacing="4.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label text="Fecha Inicio" />
+                              <Label styleClass="subtitulo-seccion" text="Fecha Inicio" />
                               <DatePicker fx:id="dpFechaInicio" maxWidth="1.7976931348623157E308" />
                            </children>
                         </VBox>
                         <VBox prefHeight="200.0" prefWidth="100.0" spacing="4.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label text="Entrega Estimada" />
+                              <Label styleClass="subtitulo-seccion" text="Entrega Estimada" />
                               <DatePicker fx:id="dpFechaEntrega" maxWidth="1.7976931348623157E308" />
                            </children>
                         </VBox>
@@ -71,18 +70,18 @@
                   <Separator prefWidth="200.0" />
                   <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0">
                      <children>
-                        <Label text="Tipo de Comision: " />
-                        <RadioButton fx:id="rbIlustracion" mnemonicParsing="false" selected="true" text="Ilustracion">
+                        <Label styleClass="subtitulo-seccion" text="Tipo de Comision: " />
+                        <RadioButton fx:id="rbIlustracion" mnemonicParsing="false" selected="true" styleClass="subtitulo-seccion" text="Ilustracion">
                            <toggleGroup>
                               <ToggleGroup fx:id="grupoTipoComision" />
                            </toggleGroup>
                         </RadioButton>
-                        <RadioButton fx:id="rbAnimacion" mnemonicParsing="false" text="Animación" toggleGroup="$grupoTipoComision" />
+                        <RadioButton fx:id="rbAnimacion" mnemonicParsing="false" styleClass="subtitulo-seccion" text="Animación" toggleGroup="$grupoTipoComision" />
                      </children>
                   </HBox>
                   <HBox fx:id="boxIlustracion" alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                      <children>
-                        <Label text="Resolucion (DPI):" />
+                        <Label styleClass="subtitulo-seccion" text="Resolucion (DPI):" />
                         <TextField fx:id="txtDpi" prefWidth="100.0" text="300" />
                      </children>
                   </HBox>
@@ -107,28 +106,28 @@
             <Separator orientation="VERTICAL" prefHeight="435.0" prefWidth="0.0" />
             <VBox prefHeight="435.0" prefWidth="378.0" spacing="10.0">
                <children>
-                  <Label text="Clasificaciones / Acabados" />
+                  <Label styleClass="subtitulo-seccion" text="Clasificaciones / Acabados" />
                   <HBox prefHeight="100.0" prefWidth="200.0" spacing="8.0">
                      <children>
                         <ComboBox fx:id="cmbClasificacion" prefWidth="150.0" promptText="Elegir opción:" HBox.hgrow="ALWAYS" />
-                        <Button fx:id="btnAgregarClas" mnemonicParsing="false" onAction="#agregarClasificacion" text="+" />
+                        <Button fx:id="btnAgregarClas" mnemonicParsing="false" onAction="#agregarClasificacion" styleClass="btn-exito" text="+" />
                      </children>
                   </HBox>
                   <ListView fx:id="listClasificaciones" prefHeight="200.0" prefWidth="85.0" />
-                  <Label text="Formatos de archivo de entrega" />
+                  <Label styleClass="subtitulo-seccion" text="Formatos de archivo de entrega" />
                   <HBox prefHeight="100.0" prefWidth="200.0" spacing="8.0">
                      <children>
                         <ComboBox fx:id="cmbFormatoArchivo" prefWidth="150.0" promptText="Ej: PSD,MP4,PNG" HBox.hgrow="ALWAYS" />
-                        <Button fx:id="btnAnadirFormato" mnemonicParsing="false" onAction="#agregarFormatoArchivo" text="+" />
+                        <Button fx:id="btnAnadirFormato" mnemonicParsing="false" onAction="#agregarFormatoArchivo" styleClass="btn-exito" text="+" />
                      </children>
                   </HBox>
                   <ListView fx:id="listFormatoArchivo" prefHeight="200.0" prefWidth="393.0" />
-                  <Label text=" Versiones Alt / Extras" />
+                  <Label styleClass="subtitulo-seccion" text=" Versiones Alt / Extras" />
                   <HBox prefHeight="100.0" prefWidth="200.0" spacing="8.0">
                      <children>
                         <TextField fx:id="txtDescAlt" promptText="Descripción Alt" HBox.hgrow="ALWAYS" />
                         <TextField fx:id="txtPrecioAlt" prefWidth="85.0" promptText="\$ Precio" />
-                        <Button fx:id="btnAnadirAlt" mnemonicParsing="false" onAction="#agregarAlt" text="+" />
+                        <Button fx:id="btnAnadirAlt" mnemonicParsing="false" onAction="#agregarAlt" styleClass="btn-exito" text="+" />
                      </children>
                   </HBox>
                   <ListView fx:id="listAlts" prefHeight="200.0" prefWidth="85.0" />
@@ -136,14 +135,14 @@
             </VBox>
          </children>
       </HBox>
-      <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0">
+      <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0" VBox.vgrow="ALWAYS">
          <children>
-            <Label text="Total Estimado:" />
-            <TextField fx:id="txtPrecioFinal" prefWidth="130.0" promptText="\$ 0" />
-            <Button fx:id="btnRecalcular" mnemonicParsing="false" onAction="#recalcularPrecio" text="Recalcular" />
+            <Label styleClass="subtitulo-seccion" text="Total Estimado:" />
+            <TextField fx:id="txtPrecioFinal" prefWidth="130.0" promptText="\$ 0 USD" />
+            <Button fx:id="btnRecalcular" minWidth="-Infinity" mnemonicParsing="false" onAction="#recalcularPrecio" styleClass="btn-primario" text="Recalcular" />
             <Region prefHeight="200.0" prefWidth="200.0" />
-            <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#guardarComision" text="Guardar Comisión" />
-            <Button fx:id="btnCerrar" mnemonicParsing="false" onAction="#cerrarModal" text="Cancelar" />
+            <Button fx:id="btnGuardar" minWidth="-Infinity" mnemonicParsing="false" onAction="#guardarComision" styleClass="btn-primario" text="Guardar Comisión" />
+            <Button fx:id="btnCerrar" minWidth="-Infinity" mnemonicParsing="false" onAction="#cerrarModal" styleClass="btn-peligro" text="Cancelar" />
          </children>
       </HBox>
    </children>

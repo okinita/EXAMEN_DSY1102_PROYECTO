@@ -162,6 +162,9 @@ public class ClienteFormController {
                 mostrarAlerta("Error al guardar",e.getMessage());
             }
         }
+        catch (IllegalArgumentException e){
+            mostrarAlerta("Dato Invalido", e.getMessage());
+        }
 
 
     }

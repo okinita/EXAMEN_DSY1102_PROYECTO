@@ -244,22 +244,7 @@ public class CommFormController {
             mostrarAlerta("Error","Error al cargar catálogos: "+ e.getMessage());
         }
     }
-    @FXML
-    void agregarAlt() {
-        String desc = txtDescAlt.getText().trim();
-        if (desc.isEmpty()) return;
-        try{
-            double precio = txtPrecioAlt.getText().isBlank() ? 0.0 : Double.parseDouble(txtPrecioAlt.getText().trim());
-            altsSel.add(new AltComision(desc, precio,false));
-            txtDescAlt.clear();
-            txtPrecioAlt.clear();
-            recalcularPrecio();
-        }
-        catch (NumberFormatException e){
-            mostrarAlerta("Precio inválido","Ingresa un monto númerico válido para el Alt");
-        }
 
-    }
 
     @FXML
     void agregarClasificacion() {
@@ -276,6 +261,30 @@ public class CommFormController {
         }
 
     }
+    @FXML
+    void agregarAlt() {
+        String desc = txtDescAlt.getText().trim();
+        String precioStr = txtPrecioAlt.getText() == null ? "" : txtPrecioAlt.getText().trim();
+        if (desc.isEmpty() || precioStr.isEmpty()){
+            mostrarAlerta("Campos incompletos","No puede dejar vació el precio o la descripción del Alt");
+        }
+        try{
+            double precio = Double.parseDouble(precioStr.replace(",","."));
+            altsSel.add(new AltComision(desc, precio,false));
+            txtDescAlt.clear();
+            txtPrecioAlt.clear();
+            recalcularPrecio();
+        }
+        catch (NumberFormatException e){
+            mostrarAlerta("Precio inválido","Ingresa un monto númerico válido para el Alt");
+        }
+        catch (IllegalArgumentException e){
+            mostrarAlerta("Dato invalido",e.getMessage());
+        }
+
+    }
+
+
 
     @FXML
     void agregarFormatoArchivo() {
@@ -306,8 +315,21 @@ public class CommFormController {
             return;
 
         }
+        if (cmbLienzo.getValue() == null) {
+            mostrarAlerta("Falta lienzo", "Debes seleccionar un formato de lienzo.");
+            return;
+        }
+        if (archivosSel.isEmpty()) {
+            mostrarAlerta("Falta formato", "Agrega al menos un formato de archivo de entrega (ej. PNG, PSD).");
+            return;
+        }
+
         try {
             double precioFinal = txtPrecioFinal.getText().isBlank() ? 0.0 : Double.parseDouble(txtPrecioFinal.getText().replace(",", ".").trim());
+            if (precioFinal < 0){
+                mostrarAlerta("Precio inválido", "El precio total no puede ser negativo.");
+                return;
+            }
             Comision comision = construirObjetoComision(precioFinal);
             if (comisionEnEdicion == null) {
                 comDao.guardar(comision);
@@ -323,6 +345,9 @@ public class CommFormController {
             mostrarAlerta("Error numérico", "Revisa que DPI, Duración, FPS y Precio sean números válidos.");
         } catch (SQLException e) {
             mostrarAlerta("Error de Base de Datos", e.getMessage());
+        }
+        catch (IllegalArgumentException e){
+            mostrarAlerta("Dato Invalido",e.getMessage());
         }
 
     }

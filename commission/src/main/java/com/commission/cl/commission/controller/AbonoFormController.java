@@ -134,7 +134,7 @@ public class AbonoFormController {
                 actualizarResumenDinero();
             });
         } catch (SQLException e) {
-            mostrarAlerta("Error", "No se pudieron refrescar los datos: " + e.getMessage());
+            mostrarAlerta("Error SQL: ", "No se pudieron refrescar los datos: " + e.getMessage());
         }
     }
 
@@ -173,7 +173,7 @@ public class AbonoFormController {
                         comDao.actualizarEstadoAlt(alt.getIdAlt(), nuevoEstado);
                         refrescarDatos();
                     } catch (SQLException ex) {
-                        mostrarAlerta("Error", ex.getMessage());
+                        mostrarAlerta("Error: ", ex.getMessage());
                     }
                 }
             }
@@ -182,7 +182,7 @@ public class AbonoFormController {
         tablaReferencias.setOnMouseClicked(e ->{
             if(e.getClickCount() == 2){
                 ReferenciaComm ref = tablaReferencias.getSelectionModel().getSelectedItem();
-                if (ref != null){
+                if (ref != null && !"Sin enlace".equals(ref.getUrlRef())){
                     ClipboardContent content = new ClipboardContent();
                     content.putString(ref.getUrlRef());
                     Clipboard.getSystemClipboard().setContent(content);
@@ -196,7 +196,7 @@ public class AbonoFormController {
         try{
             cmbMetodoPago.setItems(FXCollections.observableArrayList(pagoDao.obtenerTodos()));
         } catch (SQLException e) {
-            mostrarAlerta("Error", e.getMessage());
+            mostrarAlerta("Error SQL: ", e.getMessage());
         }
     }
 
@@ -220,7 +220,7 @@ public class AbonoFormController {
         txtDescRef.clear();
         refrescarDatos();
         } catch (SQLException e) {
-            mostrarAlerta("Error", e.getMessage());
+            mostrarAlerta("Error SQL: ", e.getMessage());
         }
     }
 
@@ -233,12 +233,15 @@ public class AbonoFormController {
     @FXML
     void eliminarAbonoSel() {
         AbonoComm sel = tablaAbonos.getSelectionModel().getSelectedItem();
-        if(sel == null) return;
+        if(sel == null){
+            mostrarAlerta("Sin selección","Selecciona un abono de la tabla para eliminarla");
+            return;
+        }
         try{
             comDao.eliminarAbono(sel.getIdAbono());
             refrescarDatos();
         } catch (SQLException e) {
-            mostrarAlerta("Error",e.getMessage());
+            mostrarAlerta("Error SQL: ",e.getMessage());
         }
 
     }
@@ -246,12 +249,15 @@ public class AbonoFormController {
     @FXML
     void eliminarRef() {
         ReferenciaComm sel = tablaReferencias.getSelectionModel().getSelectedItem();
-        if(sel == null) return;
+        if(sel == null){
+            mostrarAlerta("Sin selección","Selecciona una referencia de la tabla para eliminarla");
+            return;
+        }
         try{
             comDao.eliminarReferencia(sel.getIdRef());
             refrescarDatos();
         } catch (SQLException e) {
-            mostrarAlerta("Error",e.getMessage());
+            mostrarAlerta("Erro SQL: ",e.getMessage());
         }
 
     }
@@ -259,25 +265,43 @@ public class AbonoFormController {
     @FXML
     void registrarAbono() {
         MetodoPago mp = cmbMetodoPago.getValue();
-        if (mp == null || txtMontoAbono.getText().isBlank()){
+        String montoStr = txtMontoAbono.getText() == null ? "" : txtMontoAbono.getText().trim();
+        LocalDate fecha = dpFechaAbono.getValue() != null ? dpFechaAbono.getValue() : LocalDate.now();
+        if (mp == null || montoStr.isEmpty()){
             mostrarAlerta("Datos incompletos", "Selecciona un método de pago e ingresa el monto");
             return;
         }
         try{
-            double monto = Double.parseDouble(txtMontoAbono.getText().replace(",", ".").trim());
-            LocalDate fecha = dpFechaAbono.getValue() != null ? dpFechaAbono.getValue() : LocalDate.now();
+            double monto = Double.parseDouble(montoStr.replace(",","."));
+            if (monto <= 0){
+                mostrarAlerta("Monto inválido", "El monto del abono debe ser mayor a $0.");
+                return;
+            }
+            double totalPedido = comisionActiva.getPrecioHistorico();
+            double totalPagado = comisionActiva.getTotalPagado();
+            double pendiente = Math.max(0, totalPedido - totalPagado);
+
+            if (pendiente == 0){
+                mostrarAlerta("Comisión pagada", "Esta comisión ya está pagada en su totalidad.");
+                return;
+            }
+
             AbonoComm nuevo = new AbonoComm(mp, monto, fecha);
 
             comDao.registrarAbono(comisionActiva.getIdComision(),nuevo);
             txtMontoAbono.clear();
+            cmbMetodoPago.getSelectionModel().clearSelection();
             refrescarDatos();
 
         }
+        catch (NumberFormatException e){
+            mostrarAlerta("Número inválido", "Ingresa un monto numérico válido.");
+        }
         catch (IllegalArgumentException e){
-            mostrarAlerta("Monto inválido", "Ingresa un monto númerico mayor a 0");
+            mostrarAlerta("Dato invalido",e.getMessage());
         }
         catch (SQLException e) {
-            mostrarAlerta("Error SQL", e.getMessage());
+            mostrarAlerta("Error SQL: ", e.getMessage());
         }
 
     }

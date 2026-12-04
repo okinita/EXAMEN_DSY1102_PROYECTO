@@ -199,14 +199,24 @@ public class ConfiguracionController {
 
     @FXML
     void anadirCategoria() {
-        String nombre = validarTexto(txtNuevaCategoria);
+
         try {
+            String nombre = validarTexto(txtNuevaCategoria);
             CategoriaClasificacion nueva = new CategoriaClasificacion(nombre,false);
+            boolean duplicada = listCategorias.getItems().stream()
+                    .anyMatch(c -> c.getNombreCategoria().equalsIgnoreCase(nombre));
+            if (duplicada){
+                mostrarAlerta("Duplicado","Ya existe una categoría con ese nombre");
+                return;
+            }
             catDao.guardar(nueva);
             txtNuevaCategoria.clear();
             cargarCategorias();
 
-        } catch (SQLException e) {
+        } catch (IllegalArgumentException e){
+            mostrarAlerta("Campo vacío",e.getMessage());
+        }
+        catch (SQLException e) {
             mostrarAlerta("Error SQL: ",e.getMessage());
         }
 
@@ -223,7 +233,7 @@ public class ConfiguracionController {
             catDao.eliminar(categoriaActiva.getIdCategoria());
             cargarCategorias();
         } catch (SQLException e) {
-            mostrarAlerta("Error SQL: ",e.getMessage());
+            mostrarAlerta("Error SQL", "No se puede eliminar esta categoría porque tiene opciones asociadas en comisiones");
         }
 
     }
@@ -243,12 +253,15 @@ public class ConfiguracionController {
             mostrarAlerta("Error: ","¡Debe seleccionar una categoría!");
             return;
         }
-        String desc = validarTexto(txtDescOpcion);
+        if (categoriaActiva.isEsSistema() && opcionEnEdicion == null) {
+            mostrarAlerta("Acción no permitida", "No puedes crear nuevas reglas en la categoría del sistema; selecciona una existente para editar sus valores.");
+            return;
+        }
+
         try{
-            double precioFijo = txtPrecioFijo.getText().isBlank() ? 0.0 :
-                    Double.parseDouble(txtPrecioFijo.getText().trim());
-            double multiplicador = txtMultiplicador.getText().isBlank() ? 1.0  :
-                    Double.parseDouble(txtMultiplicador.getText().trim());
+            String desc = validarTexto(txtDescOpcion);
+            double precioFijo = txtPrecioFijo.getText().isBlank() ? 0.0 : Double.parseDouble(txtPrecioFijo.getText().trim().replace(",", "."));
+            double multiplicador = txtMultiplicador.getText().isBlank() ? 1.0  : Double.parseDouble(txtMultiplicador.getText().trim().replace(",", "."));
 
             if (opcionEnEdicion == null){
                 OpcionClasificacion nueva = new OpcionClasificacion(desc, precioFijo,multiplicador,categoriaActiva);
@@ -264,7 +277,13 @@ public class ConfiguracionController {
             limpiarOpcion();
             cargarOpcionesCategoria(categoriaActiva);
 
-        } catch (SQLException e) {
+        } catch (NumberFormatException e){
+            mostrarAlerta("Número inválido", "El Precio Fijo y el Multiplicador deben ser valores numéricos válidos.");
+        }
+        catch (IllegalArgumentException e){
+            mostrarAlerta("Dato Invalido",e.getMessage());
+        }
+        catch (SQLException e) {
             mostrarAlerta("Error SQL: ",e.getMessage());
         }
 
@@ -324,12 +343,16 @@ public class ConfiguracionController {
 
     @FXML
     void anadirFormato() {
-        String desc = validarTexto(txtNuevoFormato);
+
         try{
+            String desc = validarTexto(txtNuevoFormato);
             archivoDao.guardar(new FormatoArchivo(desc));
             txtNuevoFormato.clear();
             cargarFormatoArchivos();
-        } catch (SQLException e) {
+        }catch (IllegalArgumentException e){
+            mostrarAlerta("Campo vacío",e.getMessage());
+        }
+        catch (SQLException e) {
             mostrarAlerta("Error SQL: ",e.getMessage());
         }
 
@@ -337,24 +360,29 @@ public class ConfiguracionController {
 
     @FXML
     void anadirLienzo() {
-        String desc = validarTexto(txtNuevoLienzo);
         try{
+            String desc = validarTexto(txtNuevoLienzo);
             lienzoDao.guardar(new FormatoLienzo(desc));
             txtNuevoLienzo.clear();
             cargarLienzos();
-        } catch (SQLException e) {
+        }
+        catch (IllegalArgumentException e){
+            mostrarAlerta("Campo vacío",e.getMessage());
+        }catch (SQLException e) {
             mostrarAlerta("Error SQL: ",e.getMessage());
         }
     }
 
     @FXML
     void anadirMetodo() {
-        String desc = validarTexto(txtNuevoMetodo); //METERLO DENTRO DEL TRY Y COLOCAR ILLEGAL -- con todos
         try{
+            String desc = validarTexto(txtNuevoMetodo);
             pagoDao.guardar(new MetodoPago(desc));
             txtNuevoMetodo.clear();
             cargarMetodoPagos();
-        } catch (SQLException e) {
+        } catch (IllegalArgumentException e){
+            mostrarAlerta("Campo vacío",e.getMessage());
+        }catch (SQLException e) {
             mostrarAlerta("Error SQL: ",e.getMessage());
         }
     }
@@ -364,6 +392,7 @@ public class ConfiguracionController {
     void eliminarFormato() {
         FormatoArchivo seleccionado = listArchivo.getSelectionModel().getSelectedItem();
         if (seleccionado == null){
+            mostrarAlerta("Error: ","Debes seleccionar un formato de archivo para poder eliminarlo");
             return;
         }
         try{
@@ -379,6 +408,7 @@ public class ConfiguracionController {
     void eliminarLienzo() {
         FormatoLienzo seleccionado = listLienzo.getSelectionModel().getSelectedItem();
         if (seleccionado == null){
+            mostrarAlerta("Error: ","Debes seleccionar un formato de lienzo para poder eliminarlo");
             return;
         }
         try {
@@ -394,6 +424,7 @@ public class ConfiguracionController {
     void eliminarMetodo() {
         MetodoPago seleccionado = listMetodoPago.getSelectionModel().getSelectedItem();
         if (seleccionado == null){
+            mostrarAlerta("Error: ","Debes seleccionar un metodo de pago para poder eliminarlo");
             return;
         }
         try{

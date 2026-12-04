@@ -7,9 +7,9 @@ public class ClienteRedSocial {
 
 
     public ClienteRedSocial(int idRedSocial, String descripcionRedSocial, String usernameRedSocial) {
-        this.idRedSocial = idRedSocial;
-        this.descripcionRedSocial = descripcionRedSocial;
-        this.usernameRedSocial = usernameRedSocial;
+        setIdRedSocial(idRedSocial);
+        setDescripcionRedSocial(descripcionRedSocial);
+        setUsernameRedSocial(usernameRedSocial);
     }
 
     public int getIdRedSocial() {

@@ -7,14 +7,15 @@ public class ReferenciaComm {
 
 
     public ReferenciaComm(int idRef, String urlRef, String descRef) {
-        this.idRef = idRef;
-        this.urlRef = urlRef;
-        this.descRef = descRef;
+        setIdRef(idRef);
+        setUrlRef(urlRef);
+        setDescRef(descRef);
+
     }
 
     public ReferenciaComm(String urlRef, String descRef) {
-        this.urlRef = urlRef;
-        this.descRef = descRef;
+        setUrlRef(urlRef);
+        setDescRef(descRef);
     }
 
     public int getIdRef() {

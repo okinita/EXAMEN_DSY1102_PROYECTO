@@ -6,12 +6,12 @@ public class MetodoPago {
 
 
     public MetodoPago(int idMetodoPago, String descMetodoPago) {
-        this.idMetodoPago = idMetodoPago;
-        this.descMetodoPago = descMetodoPago;
+        setIdMetodoPago(idMetodoPago);
+        setDescMetodoPago(descMetodoPago);
     }
 
     public MetodoPago(String descMetodoPago) {
-        this.descMetodoPago = descMetodoPago;
+        setDescMetodoPago(descMetodoPago);
     }
 
     public String getDescMetodoPago() {

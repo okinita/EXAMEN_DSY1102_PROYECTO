@@ -16,12 +16,12 @@ public class Ilustracion extends Comision{
 
     public Ilustracion(String idComision, String tituloComision, String descComision, int cantPersonajes, LocalDate fechaInicio, LocalDate fechaEntregaEstimada, LocalDate fechaEntregaFinal, double precioHistorico, Cliente cliente, FormatoLienzo formatoLienzo, int idUsuario, EstadoComision estado, int resolucionDpi) {
         super(idComision, tituloComision, descComision, cantPersonajes, fechaInicio, fechaEntregaEstimada, fechaEntregaFinal, precioHistorico, cliente, formatoLienzo, idUsuario, estado);
-        this.resolucionDpi = resolucionDpi;
+        setResolucionDpi(resolucionDpi);
     }
 
     public Ilustracion(String tituloComision, String descComision, int cantPersonajes, LocalDate fechaInicio, LocalDate fechaEntregaEstimada, LocalDate fechaEntregaFinal, double precioHistorico, Cliente cliente, FormatoLienzo formatoLienzo, int idUsuario, EstadoComision estado, int resolucionDpi) {
         super(tituloComision, descComision, cantPersonajes, fechaInicio, fechaEntregaEstimada, fechaEntregaFinal, precioHistorico, cliente, formatoLienzo, idUsuario, estado);
-        this.resolucionDpi = resolucionDpi;
+        setResolucionDpi(resolucionDpi);
     }
 
     public int getResolucionDpi() {
@@ -29,6 +29,10 @@ public class Ilustracion extends Comision{
     }
 
     public void setResolucionDpi(int resolucionDpi) {
+        if (resolucionDpi < 1) {
+            throw new IllegalArgumentException("La resolución DPI de la ilustración no puede ser un valor inferior a 1 (Valores Recomendados 300 o 150)");
+        }
+
         this.resolucionDpi = resolucionDpi;
     }
 

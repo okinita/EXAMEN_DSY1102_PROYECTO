@@ -32,32 +32,32 @@ public abstract class Comision {
     protected List<ReferenciaComm> referencias = new ArrayList<>();
 
     public Comision(String idComision, String tituloComision, String descComision, int cantPersonajes, LocalDate fechaInicio, LocalDate fechaEntregaEstimada, LocalDate fechaEntregaFinal, double precioHistorico, Cliente cliente, FormatoLienzo formatoLienzo, int idUsuario, EstadoComision estado) {
-        this.idComision = idComision;
-        this.tituloComision = tituloComision;
-        this.descComision = descComision;
-        this.cantPersonajes = cantPersonajes;
+        setIdComision(idComision);
+        setTituloComision(tituloComision);
+        setDescComision(descComision);
+        setCantPersonajes(cantPersonajes);
         setFechaInicio(fechaInicio);
-        this.fechaEntregaEstimada = fechaEntregaEstimada;
-        this.fechaEntregaFinal = fechaEntregaFinal;
-        this.precioHistorico = precioHistorico;
-        this.cliente = cliente;
-        this.formatoLienzo = formatoLienzo;
-        this.idUsuario = idUsuario;
-        this.estado = estado;
+        setFechaEntregaEstimada(fechaEntregaEstimada);
+        setFechaEntregaFinal(fechaEntregaFinal);
+        setPrecioHistorico(precioHistorico);
+        setCliente(cliente);
+        setFormatoLienzo(formatoLienzo);
+        setIdUsuario(idUsuario);
+        setEstado(estado);
     }
 
     public Comision(String tituloComision, String descComision, int cantPersonajes, LocalDate fechaInicio, LocalDate fechaEntregaEstimada, LocalDate fechaEntregaFinal, double precioHistorico, Cliente cliente, FormatoLienzo formatoLienzo, int idUsuario, EstadoComision estado) {
-        this.tituloComision = tituloComision;
-        this.descComision = descComision;
-        this.cantPersonajes = cantPersonajes;
+        setTituloComision(tituloComision);
+        setDescComision(descComision);
+        setCantPersonajes(cantPersonajes);
         setFechaInicio(fechaInicio);
-        this.fechaEntregaEstimada = fechaEntregaEstimada;
-        this.fechaEntregaFinal = fechaEntregaFinal;
-        this.precioHistorico = precioHistorico;
-        this.cliente = cliente;
-        this.formatoLienzo = formatoLienzo;
-        this.idUsuario = idUsuario;
-        this.estado = estado;
+        setFechaEntregaEstimada(fechaEntregaEstimada);
+        setFechaEntregaFinal(fechaEntregaFinal);
+        setPrecioHistorico(precioHistorico);
+        setCliente(cliente);
+        setFormatoLienzo(formatoLienzo);
+        setIdUsuario(idUsuario);
+        setEstado(estado);
     }
 
     public String getIdComision() {
@@ -73,6 +73,9 @@ public abstract class Comision {
     }
 
     public void setTituloComision(String tituloComision) {
+        if (tituloComision == null || tituloComision.trim().isEmpty()){
+            throw new IllegalArgumentException("El título de la comisión es obligatorio y no puede estar vacío");
+        }
         this.tituloComision = tituloComision;
     }
 
@@ -89,6 +92,9 @@ public abstract class Comision {
     }
 
     public void setCantPersonajes(int cantPersonajes) {
+        if (cantPersonajes < 1){
+            throw new IllegalArgumentException("La cantidad de personajes no puede ser menor a 1");
+        }
         this.cantPersonajes = cantPersonajes;
     }
 
@@ -105,6 +111,9 @@ public abstract class Comision {
     }
 
     public void setFechaEntregaEstimada(LocalDate fechaEntregaEstimada) {
+        if (fechaEntregaEstimada != null && this.fechaInicio != null && fechaEntregaEstimada.isBefore(this.fechaInicio)){
+            throw new IllegalArgumentException("La fecha de entrega estimada no puede ser anterior a la fecha de inicio");
+        }
         this.fechaEntregaEstimada = fechaEntregaEstimada;
     }
 
@@ -121,6 +130,9 @@ public abstract class Comision {
     }
 
     public void setPrecioHistorico(double precioHistorico) {
+        if (precioHistorico < 0) {
+            throw new IllegalArgumentException("El precio de la comisión no puede ser un valor negativo");
+        }
         this.precioHistorico = precioHistorico;
     }
 

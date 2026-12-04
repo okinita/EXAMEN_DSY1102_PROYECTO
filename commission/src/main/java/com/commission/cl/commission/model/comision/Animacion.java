@@ -7,10 +7,7 @@ import com.commission.cl.commission.model.detalle.OpcionClasificacion;
 import com.commission.cl.commission.model.detalle.ReglaPrecio;
 import com.commission.cl.commission.model.enums.EstadoComision;
 import com.commission.cl.commission.model.interfaces.InterfaceAnimacion;
-
 import java.time.LocalDate;
-import java.util.Date;
-import java.util.List;
 import java.util.Map;
 
 public class Animacion extends Comision implements InterfaceAnimacion {
@@ -22,18 +19,18 @@ public class Animacion extends Comision implements InterfaceAnimacion {
 
     public Animacion(String idComision, String tituloComision, String descComision, int cantPersonajes, LocalDate fechaInicio, LocalDate fechaEntregaEstimada, LocalDate fechaEntregaFinal, double precioHistorico, Cliente cliente, FormatoLienzo formatoLienzo, int idUsuario, EstadoComision estado, int duracionAnimacion, double fps, boolean esLoop, boolean esCleanUp) {
         super(idComision, tituloComision, descComision, cantPersonajes, fechaInicio, fechaEntregaEstimada, fechaEntregaFinal, precioHistorico, cliente, formatoLienzo, idUsuario, estado);
-        this.duracionAnimacion = duracionAnimacion;
-        this.fps = fps;
-        this.esLoop = esLoop;
-        this.esCleanUp = esCleanUp;
+        setDuracionAnimacion(duracionAnimacion);
+        setFps(fps);
+        setEsLoop(esLoop);
+        setEsCleanUp(esCleanUp);
     }
 
     public Animacion(String tituloComision, String descComision, int cantPersonajes, LocalDate fechaInicio, LocalDate fechaEntregaEstimada, LocalDate fechaEntregaFinal, double precioHistorico, Cliente cliente, FormatoLienzo formatoLienzo, int idUsuario, EstadoComision estado, int duracionAnimacion, double fps, boolean esLoop, boolean esCleanUp) {
         super(tituloComision, descComision, cantPersonajes, fechaInicio, fechaEntregaEstimada, fechaEntregaFinal, precioHistorico, cliente, formatoLienzo, idUsuario, estado);
-        this.duracionAnimacion = duracionAnimacion;
-        this.fps = fps;
-        this.esLoop = esLoop;
-        this.esCleanUp = esCleanUp;
+        setDuracionAnimacion(duracionAnimacion);
+        setFps(fps);
+        setEsLoop(esLoop);
+        setEsCleanUp(esCleanUp);
     }
 
     public int getDuracionAnimacion() {
@@ -52,6 +49,9 @@ public class Animacion extends Comision implements InterfaceAnimacion {
     }
 
     public void setFps(double fps) {
+        if (fps < 1){
+            throw new IllegalArgumentException("Los Frames por segundo no puede ser inferior a 1");
+        }
         this.fps = fps;
     }
 

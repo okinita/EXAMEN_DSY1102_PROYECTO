@@ -8,15 +8,15 @@ public class ReglaPrecio {
 
 
     public ReglaPrecio(int idRegla, String codigoRegla, double valorFijo, double multiplicador) {
-        this.idRegla = idRegla;
-        this.codigoRegla = codigoRegla;
-        this.valorFijo = valorFijo;
-        this.multiplicador = multiplicador;
+        setIdRegla(idRegla);
+        setCodigoRegla(codigoRegla);
+        setValorFijo(valorFijo);
+        setMultiplicador(multiplicador);
     }
 
     public ReglaPrecio(double valorFijo, double multiplicador) {
-        this.valorFijo = valorFijo;
-        this.multiplicador = multiplicador;
+        setValorFijo(valorFijo);
+        setMultiplicador(multiplicador);
     }
 
     public int getIdRegla() {
@@ -40,6 +40,9 @@ public class ReglaPrecio {
     }
 
     public void setValorFijo(double valorFijo) {
+        if (valorFijo < 0){
+            throw new IllegalArgumentException("No puedes colocar valores negativos como precio fijo de una regla");
+        }
         this.valorFijo = valorFijo;
     }
 
@@ -48,6 +51,9 @@ public class ReglaPrecio {
     }
 
     public void setMultiplicador(double multiplicador) {
+        if (multiplicador <= 0){
+            throw new IllegalArgumentException("No puedes colocar un multiplicador negativo o igual a 0");
+        }
         this.multiplicador = multiplicador;
     }
 }

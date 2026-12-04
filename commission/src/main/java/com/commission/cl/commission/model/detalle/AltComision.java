@@ -14,16 +14,16 @@ public class AltComision {
 
 
     public AltComision(int idAlt, String descAlt, double precioAlt, boolean estaTerminado) {
-        this.idAlt = idAlt;
-        this.descAlt = descAlt;
-        this.precioAlt = precioAlt;
-        this.estaTerminado = estaTerminado;
+        setIdAlt(idAlt);
+        setDescAlt(descAlt);
+        setPrecioAlt(precioAlt);
+        setEstaTerminado(estaTerminado);
     }
 
     public AltComision(String descAlt, double precioAlt, boolean estaTerminado) {
-        this.descAlt = descAlt;
-        this.precioAlt = precioAlt;
-        this.estaTerminado = estaTerminado;
+        setDescAlt(descAlt);
+        setPrecioAlt(precioAlt);
+        setEstaTerminado(estaTerminado);
     }
 
     public int getIdAlt() {
@@ -47,6 +47,9 @@ public class AltComision {
     }
 
     public void setPrecioAlt(double precioAlt) {
+        if (precioAlt < 0){
+            throw new IllegalArgumentException("No puedes colocar precios de Alts negativos");
+        }
         this.precioAlt = precioAlt;
     }
 

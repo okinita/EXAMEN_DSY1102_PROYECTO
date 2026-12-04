@@ -53,6 +53,9 @@ public class OpcionClasificacion {
     }
 
     public void setMultiplicador(double multiplicador) {
+        if (multiplicador <= 0){
+            throw new IllegalArgumentException("No puedes colocar un multiplicador negativo o igual a 0");
+        }
         this.multiplicador = multiplicador;
     }
 
@@ -77,6 +80,5 @@ public class OpcionClasificacion {
         return descOpcion;
     }
 
-    //public abstract String getClasificacion();
 
 }

@@ -44,7 +44,7 @@ public class AbonoComm {
 
     public void setMonto(double monto) {
         if (monto <= 0){
-            throw new IllegalArgumentException("El monto del abono debe ser mayor a 0");
+            throw new IllegalArgumentException("El monto del abono debe ser mayor a $0 USD");
         }
         this.monto = monto;
     }

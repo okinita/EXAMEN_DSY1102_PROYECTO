@@ -81,7 +81,7 @@ src/main/
 
 
 ```markdown
-
+```
 | Login | Dashboard |
 | :---: | :---: |
 | ![Login](docs/login.png) | ![Dashboard](docs/dashboard.png) |
@@ -93,7 +93,7 @@ src/main/
 | Sección de Clientes |
 | :---: | :---: |
 | ![Clientes](docs/cliente.png) | 
-```
+
 
 | Sección de Configuración Categorias | Formatos y pagos  |
 | :---: | :---: |

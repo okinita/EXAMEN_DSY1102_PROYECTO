@@ -22,6 +22,8 @@ import java.util.List;
 import java.util.Optional;
 
 public class ComisionDAO implements DAOInterface<Comision, String>{
+
+    // CARGA TODO EN MENOS VIAJES HACIENDO PS PARA CADA SENTENCIA SELECT =  LA TABLA CARGA MAS RAPIDO
     @Override
     public List<Comision> obtenerTodos() throws SQLException {
 

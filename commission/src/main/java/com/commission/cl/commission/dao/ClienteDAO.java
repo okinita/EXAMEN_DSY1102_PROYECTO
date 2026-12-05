@@ -17,7 +17,7 @@ public class ClienteDAO implements DAOInterface<Cliente, String>{
 
     @Override
 
-    // SELECT QUE DEPENDE DE LA SESION INICIADA
+    // SELECT QUE DEPENDE DE LA SESION INICIADA + OBTIENE LAS REDES DE MANERA SEPARADA PARA PODER HACER UNA EJECUCION MAS RAPIDA
     public List<Cliente> obtenerTodos() throws SQLException {
         List<Cliente> clientes = new ArrayList<>();
         int idUsuario = SesionUsuario.getIdUsuarioActual();

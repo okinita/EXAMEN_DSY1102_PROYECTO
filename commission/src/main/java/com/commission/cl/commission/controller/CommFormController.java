@@ -138,6 +138,8 @@ public class CommFormController {
         listFormatoArchivo.setItems(archivosSel);
         listAlts.setItems(altsSel);
 
+        configurarComboClientes();
+
         cargarCatalogos();
         configurarListenersTipoYCalculo();
         configurarDobleClickEliminar();
@@ -157,7 +159,13 @@ public class CommFormController {
             return;
         }
         lblTituloModal.setText("Editar Comisión (" +comision.getIdComision()+")");
-        cmbCliente.setValue(comision.getCliente());
+        cmbCliente.getItems().stream()
+                .filter(c -> c.getIdCliente().equals(comision.getCliente().getIdCliente()))
+                .findFirst()
+                .ifPresentOrElse(
+                        c -> cmbCliente.getSelectionModel().select(c),
+                        () -> cmbCliente.setValue(comision.getCliente())
+                );
         txtTitulo.setText(comision.getTituloComision());
         txtDescripcion.setText(comision.getDescComision());
         cmbLienzo.setValue(comision.getFormatoLienzo());
@@ -406,6 +414,28 @@ public class CommFormController {
             com.setReferencias(new ArrayList<>(comisionEnEdicion.getReferencias()));
         }
         return com;
+    }
+
+    private void configurarComboClientes() {
+        javafx.util.Callback<ListView<Cliente>, ListCell<Cliente>> cellFactory = lv -> new ListCell<>() {
+            @Override
+            protected void updateItem(Cliente cli, boolean empty) {
+                super.updateItem(cli, empty);
+                if (empty || cli == null) {
+                    setText(null);
+                    setStyle("");
+                } else if (cli.isEsVip()) {
+                    setText("★ " + cli.getNombreCliente() + " (VIP)");
+                    setStyle("-fx-text-fill: #7c3aed; -fx-font-weight: bold;");
+                } else {
+                    setText(cli.getNombreCliente());
+                    setStyle("-fx-text-fill: #2e1065; -fx-font-weight: normal;");
+                }
+            }
+        };
+
+        cmbCliente.setCellFactory(cellFactory);
+        cmbCliente.setButtonCell(cellFactory.call(null));
     }
 
     private void mostrarAlerta(String titulo, String mensaje) {

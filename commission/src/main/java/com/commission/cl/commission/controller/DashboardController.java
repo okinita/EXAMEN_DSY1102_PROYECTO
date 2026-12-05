@@ -2,6 +2,7 @@ package com.commission.cl.commission.controller;
 
 import com.commission.cl.commission.DAO.ClienteDAO;
 import com.commission.cl.commission.DAO.ComisionDAO;
+import com.commission.cl.commission.login.DatosComisiones;
 import com.commission.cl.commission.login.SesionUsuario;
 import com.commission.cl.commission.model.cliente.Cliente;
 import com.commission.cl.commission.model.comision.Comision;
@@ -79,6 +80,8 @@ public class DashboardController {
 
     }
 
+
+
     private void configurarColumnas() {
         colEntrega.setCellValueFactory(cell -> {
             LocalDate fecha = cell.getValue().getFechaEntregaEstimada();
@@ -92,10 +95,22 @@ public class DashboardController {
     @FXML
     void cargarDatosDashboard() {
 
-        try{
-            List<Comision> comisiones = comDao.obtenerTodos();
-            List<Cliente> clientes = clienteDao.obtenerTodos();
+        tablaProximasEntregas.setPlaceholder(new Label("Cargando Estadisticas"));
 
+        javafx.concurrent.Task<DatosComisiones> tarea = new javafx.concurrent.Task<>(){
+
+            @Override
+            protected DatosComisiones call() throws Exception {
+                List<Cliente> clientes = clienteDao.obtenerTodos();
+                List<Comision> comisiones = comDao.obtenerTodos();
+                return new DatosComisiones(clientes,comisiones);
+            }
+        };
+
+        tarea.setOnSucceeded(e->{
+
+            List<Comision> comisiones = tarea.getValue().comisiones();
+            List<Cliente> clientes = tarea.getValue().clientes();
             long activas = comisiones.stream().filter(c -> c.getEstado() != EstadoComision.TERMINADO && c.getEstado() != EstadoComision.ANULADO).count();
             double recaudado = comisiones.stream().mapToDouble(Comision::getTotalPagado).sum();
             double porCobrar = comisiones.stream().filter(c -> c.getEstado() != EstadoComision.ANULADO)
@@ -139,15 +154,23 @@ public class DashboardController {
             }
 
 
-        }
-        catch (SQLException e){
+
+        });
+
+        tarea.setOnFailed(e->{
+
+            tablaProximasEntregas.setPlaceholder(new Label("Error al cargar"));
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error");
             alert.setHeaderText(null);
-            alert.setContentText("No se pudieron cargar las estadísticas: " + e.getMessage());
+            alert.setContentText("No se pudieron cargar las estadísticas: " + tarea.getException().getMessage());
             alert.showAndWait();
+        });
 
-        }
+        Thread hilo = new Thread(tarea);
+        hilo.setDaemon(true);
+        hilo.start();
+
 
     }
 

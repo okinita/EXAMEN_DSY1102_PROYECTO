@@ -3,6 +3,7 @@ package com.commission.cl.commission.controller;
 import com.commission.cl.commission.DAO.ClienteDAO;
 import com.commission.cl.commission.DAO.ComisionDAO;
 import com.commission.cl.commission.SceneManager;
+import com.commission.cl.commission.login.DatosComisiones;
 import com.commission.cl.commission.model.cliente.Cliente;
 import com.commission.cl.commission.model.comision.Comision;
 import com.commission.cl.commission.model.enums.EstadoComision;
@@ -23,6 +24,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 
@@ -94,11 +96,49 @@ public class CommController {
     @FXML
     void initialize() {
         configurarColumnas();
-        cargarCombosFiltro();
         configurarFiltros();
-        cargarComisiones();
+        cargarDatosAsync();
 
 
+    }
+
+    private void cargarDatosAsync(){
+        tablaComisiones.setPlaceholder(new Label("Cargando comisiones..."));
+
+        javafx.concurrent.Task<DatosComisiones> tarea = new javafx.concurrent.Task<>(){
+
+
+
+            @Override
+            protected DatosComisiones call() throws Exception {
+                List<Cliente> clientes = clienteDao.obtenerTodos();
+                List<Comision> comisiones = comDao.obtenerTodos();
+                return new DatosComisiones(clientes,comisiones);
+            }
+        };
+
+        tarea.setOnSucceeded(e ->{
+            DatosComisiones datos = tarea.getValue();
+
+            Cliente todosClientes = new Cliente("","Todos los clientes","",false);
+            ObservableList<Cliente> clientes = FXCollections.observableArrayList();
+            clientes.add(todosClientes);
+            clientes.addAll(datos.clientes());
+            cmbFiltroCliente.setItems(clientes);
+            cmbFiltroCliente.getSelectionModel().selectFirst();
+            comisiones.setAll(datos.comisiones());
+            actualizarResumen();
+            tablaComisiones.setPlaceholder(new Label("No hay comisiones registradas"));
+
+        });
+
+        tarea.setOnFailed(e -> {
+            tablaComisiones.setPlaceholder(new Label("Error al cargar comisiones"));
+            mostrarAlerta("Error", "No se pudieron cargar los datos: " + tarea.getException().getMessage());
+        });
+        Thread hilo = new Thread(tarea);
+        hilo.setDaemon(true);
+        hilo.start();
     }
 
 
@@ -149,32 +189,16 @@ public class CommController {
         });
     }
 
-    private void cargarCombosFiltro() {
-
-        try {
-
-            Cliente todosClientes = new Cliente("", "Todos los clientes", "", false);
-            ObservableList<Cliente> clientes = FXCollections.observableArrayList();
-            clientes.add(todosClientes);
-            clientes.addAll(clienteDao.obtenerTodos());
-            cmbFiltroCliente.setItems(clientes);
-            cmbFiltroCliente.getSelectionModel().selectFirst();
-
-            cmbFiltroEstado.getItems().add(null); // REPRESENTA TODOS LOS ESTADOS
-            cmbFiltroEstado.getItems().addAll(EstadoComision.values());
-
-            cmbFiltroTipo.setItems(FXCollections.observableArrayList("Todos los tipos", "Ilustracion", "Animacion"));
-            cmbFiltroTipo.getSelectionModel().selectFirst();
-
-
-        } catch (SQLException e) {
-            mostrarAlerta("Error", "No se pudieron cargar los filtros: " + e.getMessage());
-        }
-    }
-
     private void configurarFiltros() {
         listaFiltrada = new FilteredList<>(comisiones, p -> true);
         tablaComisiones.setItems(listaFiltrada);
+
+
+        cmbFiltroEstado.getItems().setAll((EstadoComision) null);
+        cmbFiltroEstado.getItems().addAll(EstadoComision.values());
+
+        cmbFiltroTipo.setItems(FXCollections.observableArrayList("Todos los tipos", "Ilustracion", "Animacion"));
+        cmbFiltroTipo.getSelectionModel().selectFirst();
 
         cmbFiltroCliente.valueProperty().addListener((obs, o, n) -> aplicarFiltros());
         cmbFiltroEstado.valueProperty().addListener((obs, o, n) -> aplicarFiltros());
@@ -203,15 +227,6 @@ public class CommController {
         });
     }
 
-    private void cargarComisiones() {
-        try {
-            comisiones.setAll(comDao.obtenerTodos());
-            actualizarResumen();
-        } catch (SQLException e) {
-            mostrarAlerta("Error", "No se pudieron cargar las comisiones: " + e.getMessage());
-
-        }
-    }
 
     private void actualizarResumen() {
 
@@ -269,7 +284,7 @@ public class CommController {
         if (res.isPresent() && res.get() == ButtonType.OK){
             try{
                 comDao.eliminar(sel.getIdComision());
-                cargarComisiones();
+                cargarDatosAsync();
             } catch (SQLException e) {
                 mostrarAlerta("Error","No se pudo eliminar: " + e.getMessage());
             }
@@ -295,7 +310,7 @@ public class CommController {
             modalStage.setScene(scene);
             modalStage.showAndWait();
 
-            cargarComisiones();
+            cargarDatosAsync();
 
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -323,7 +338,7 @@ public class CommController {
             modalStage.setScene(scene);
             modalStage.showAndWait();
 
-            cargarComisiones();
+            cargarDatosAsync();
 
         } catch (IOException e) {
             throw new RuntimeException(e);

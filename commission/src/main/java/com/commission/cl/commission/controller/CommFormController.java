@@ -1,6 +1,7 @@
 package com.commission.cl.commission.controller;
 
 import com.commission.cl.commission.DAO.*;
+import com.commission.cl.commission.login.DatosComisiones;
 import com.commission.cl.commission.login.SesionUsuario;
 import com.commission.cl.commission.model.cliente.Cliente;
 import com.commission.cl.commission.model.comision.Animacion;
@@ -21,6 +22,7 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class CommFormController {
@@ -147,6 +149,8 @@ public class CommFormController {
 
 
     }
+
+
 
 
     public void setComision(Comision comision){
@@ -374,20 +378,29 @@ public class CommFormController {
         Cliente cli = cmbCliente.getValue();
         FormatoLienzo lienzo = cmbLienzo.getValue();
         int idUsuario = SesionUsuario.getIdUsuarioActual();
-        EstadoComision estado = EstadoComision.NO_INICIADO;
+        EstadoComision estado = (comisionEnEdicion != null) ? comisionEnEdicion.getEstado() : EstadoComision.NO_INICIADO;
+        LocalDate entregaFinal = (comisionEnEdicion != null) ? comisionEnEdicion.getFechaEntregaFinal() : null;
         Comision com;
         if (rbIlustracion.isSelected()){
             int dpi = txtDpi.getText().isBlank() ? 300 : Integer.parseInt(txtDpi.getText().trim());
-            com = new Ilustracion(titulo,desc,personajes,inicio,estimada,null,precio,cli,lienzo,idUsuario,estado,dpi);
+            com = (comisionEnEdicion == null)
+                ? new Ilustracion(titulo, desc, personajes, inicio, estimada, null, precio, cli, lienzo, idUsuario, estado, dpi)
+                : new Ilustracion(comisionEnEdicion.getIdComision(), titulo, desc, personajes, inicio, estimada, entregaFinal, precio, cli, lienzo, idUsuario, estado, dpi);
         }
         else{
             int duracion = txtDuracion.getText().isBlank() ? 0 : Integer.parseInt(txtDuracion.getText().trim());
-            double fps = txtFps.getText().isBlank() ? 24.0 : Double.parseDouble(txtFps.getText().trim());
-            com = new Animacion(titulo,desc,personajes,inicio,estimada,null,precio,cli,lienzo,idUsuario,estado,duracion,fps,chkEsLoop.isSelected(),chkEsCleanUp.isSelected());
+            double fps = txtFps.getText().isBlank() ? 24.0 : Double.parseDouble(txtFps.getText().trim().replace(",","."));
+            com = (comisionEnEdicion == null)
+                    ? new Animacion(titulo, desc, personajes, inicio, estimada, null, precio, cli, lienzo, idUsuario, estado, duracion, fps, chkEsLoop.isSelected(), chkEsCleanUp.isSelected())
+                    : new Animacion(comisionEnEdicion.getIdComision(), titulo, desc, personajes, inicio, estimada, entregaFinal, precio, cli, lienzo, idUsuario, estado, duracion, fps, chkEsLoop.isSelected(), chkEsCleanUp.isSelected());
         }
         com.setClasificaciones(new ArrayList<>(classSel));
         com.setFormatoArchivos(new ArrayList<>(archivosSel));
         com.setAlts(new ArrayList<>(altsSel));
+        if (comisionEnEdicion != null){
+            com.setAbonos(new ArrayList<>(comisionEnEdicion.getAbonos()));
+            com.setReferencias(new ArrayList<>(comisionEnEdicion.getReferencias()));
+        }
         return com;
     }
 

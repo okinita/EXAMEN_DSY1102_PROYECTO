@@ -20,17 +20,41 @@ public class ClienteDAO implements DAOInterface<Cliente, String>{
     // SELECT QUE DEPENDE DE LA SESION INICIADA
     public List<Cliente> obtenerTodos() throws SQLException {
         List<Cliente> clientes = new ArrayList<>();
-        String sql = "SELECT c.*, COUNT(com.id_comision) AS total_comisiones " +
+        int idUsuario = SesionUsuario.getIdUsuarioActual();
+
+        java.util.Map<String, List<ClienteRedSocial>> redesPorCliente = new java.util.HashMap<>();
+
+        String sqlRedes = "SELECT crs.*,rs.desc_red_social FROM public.cliente_red_social crs " +
+                "JOIN public.red_social rs ON crs.id_red_social = rs.id_red_social " +
+                "JOIN public.cliente c ON crs.id_cliente = c.id_cliente " +
+                "WHERE c.id_usuario = ?";
+
+        String sqlCliente = "SELECT c.*, COUNT(com.id_comision) AS total_comisiones " +
                 "FROM public.cliente c " +
                 "LEFT JOIN public.comision com ON c.id_cliente = com.id_cliente " +
                 "WHERE c.id_usuario = ? " +
                 "GROUP BY c.id_cliente " +
                 "ORDER BY c.nombre_cliente";
 
-        try (Connection cnx = ConexionDB.getConnection();
-             PreparedStatement ps = cnx.prepareStatement(sql)) {
+        try(Connection cnx = ConexionDB.getConnection();
+        PreparedStatement psRedes = cnx.prepareStatement(sqlRedes)){
+            psRedes.setInt(1,idUsuario);
+            try(ResultSet rsRedes = psRedes.executeQuery()){
+                while(rsRedes.next()){
+                    String idCli = rsRedes.getString("id_cliente");
+                    int idRedSocial = rsRedes.getInt("id_red_social");
+                    String descRedSocial = rsRedes.getString("desc_red_social");
+                    String userRed = rsRedes.getString("usuario_red_social");
+                    ClienteRedSocial red = new ClienteRedSocial(idRedSocial,descRedSocial,userRed);
+                    redesPorCliente.computeIfAbsent(idCli, k -> new ArrayList<>()).add(red);
+                }
+            }
+        }
 
-            ps.setInt(1, SesionUsuario.getIdUsuarioActual());
+        try (Connection cnx = ConexionDB.getConnection();
+             PreparedStatement ps = cnx.prepareStatement(sqlCliente)) {
+
+            ps.setInt(1, idUsuario);
 
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
@@ -41,7 +65,7 @@ public class ClienteDAO implements DAOInterface<Cliente, String>{
 
                     Cliente cliente = new Cliente(idCliente, nombreCliente, mail, vip);
                     cliente.setCantidadComisiones(rs.getInt("total_comisiones"));
-                    cliente.setRedes(obtenerRedesCliente(cnx, idCliente));
+                    cliente.setRedes(redesPorCliente.getOrDefault(idCliente,new ArrayList<>()));
                     clientes.add(cliente);
                 }
             }
@@ -49,28 +73,6 @@ public class ClienteDAO implements DAOInterface<Cliente, String>{
         return clientes;
     }
 
-    // METODO AUXILIAR PARA OBTENER REDES DEL CLIENTE MEDIANTE JOIN ENTRE TABLAS
-    public List<ClienteRedSocial> obtenerRedesCliente(Connection cnx,String idCliente) throws SQLException {
-        List<ClienteRedSocial> redes = new ArrayList<>();
-        String sql = "SELECT * FROM public.cliente_red_social crs JOIN public.red_social rs ON crs.id_red_social = rs.id_red_social WHERE crs.id_cliente = ?";
-        try(
-            PreparedStatement ps = cnx.prepareStatement(sql)){
-            ps.setString(1,idCliente);
-            try(ResultSet rs = ps.executeQuery()){
-                while (rs.next()){
-                    int idRed = rs.getInt("id_red_social");
-                    String descRed = rs.getString("desc_red_social");
-                    String userRed = rs.getString("usuario_red_social");
-                    ClienteRedSocial clienteRed = new ClienteRedSocial(idRed,descRed,userRed);
-                    redes.add(clienteRed);
-
-            }
-
-
-            }
-        }
-        return redes;
-    }
 
     @Override
     public void guardar(Cliente cliente) throws SQLException {

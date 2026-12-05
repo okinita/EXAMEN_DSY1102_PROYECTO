@@ -24,7 +24,16 @@ import java.util.Optional;
 public class ComisionDAO implements DAOInterface<Comision, String>{
     @Override
     public List<Comision> obtenerTodos() throws SQLException {
+
         List<Comision> comisiones = new ArrayList<>();
+        int idUsuario = SesionUsuario.getIdUsuarioActual();
+
+        java.util.Map<String, List<AbonoComm>> mapaAbonos = new java.util.HashMap<>();
+        java.util.Map<String, List<OpcionClasificacion>> mapaClasif = new java.util.HashMap<>();
+        java.util.Map<String, List<FormatoArchivo>> mapaFormatos = new java.util.HashMap<>();
+        java.util.Map<String, List<AltComision>> mapaAlts = new java.util.HashMap<>();
+        java.util.Map<String, List<ReferenciaComm>> mapaRefs = new java.util.HashMap<>();
+
         String sql = "SELECT c.*, cli.nombre_cliente, cli.es_vip, cli.mail, " +
                 "fl.desc_formato_lienzo, " +
                 "ilu.resolucion_dpi, " +
@@ -36,22 +45,100 @@ public class ComisionDAO implements DAOInterface<Comision, String>{
                 "LEFT JOIN public.animacion ani ON c.id_comision = ani.id_comision " +
                 "WHERE c.id_usuario = ? " +
                 "ORDER BY c.id_comision DESC";
-        try (Connection cnx = ConexionDB.getConnection();
-             PreparedStatement ps = cnx.prepareStatement(sql)) {
-             ps.setInt(1, SesionUsuario.getIdUsuarioActual());
-        try (ResultSet rs = ps.executeQuery()) {
-            while (rs.next()) {
-                Comision comision = mapearComision(rs);
-                comision.setAbonos(cargarAbonos(cnx, comision.getIdComision()));
-                comision.setClasificaciones(cargarClasificaciones(cnx, comision.getIdComision()));
-                comision.setFormatoArchivos(cargarFormatoArchivo(cnx, comision.getIdComision()));
-                comision.setAlts(cargarAlts(cnx, comision.getIdComision()));
-                comision.setReferencias(cargarReferencias(cnx, comision.getIdComision()));
-                comisiones.add(comision);
 
+        String sqlAbonos = "SELECT a.*, m.desc_metodo_pago FROM public.abono_comision a JOIN " +
+                "public.metodo_pago m ON a.id_metodo_pago = m.id_metodo_pago " +
+                "JOIN public.comision c ON a.id_comision = c.id_comision " +
+                "WHERE c.id_usuario= ?";
+
+        String sqlRef = "SELECT r.* FROM public.referencia_comision r JOIN public.comision c " +
+                "ON r.id_comision = c.id_comision WHERE id_usuario = ?";
+
+        String sqlAlts = "SELECT alt.* FROM public.alt_comision alt JOIN " +
+                "public.comision c ON  alt.id_comision = c.id_comision WHERE c.id_usuario = ?";
+
+        String sqlFormatos = "SELECT cf.id_comision, f.* FROM public.comision_formato cf " +
+                "JOIN public.formato_archivo f ON cf.id_formato_archivo = f.id_formato_archivo " +
+                "JOIN public.comision c ON cf.id_comision = c.id_comision WHERE c.id_usuario = ?";
+
+        String sqlClasif = "SELECT cc.id_comision,o.*, cat.nombre_categoria,cat.es_sistema FROM public.comision_clasificacion cc " +
+                "JOIN public.opcion_clasificacion o ON cc.id_opcion = o.id_opcion " +
+                "JOIN public.categoria_clasificacion cat ON o.id_categoria = cat.id_categoria " +
+                "JOIN public.comision c ON cc.id_comision = c.id_comision WHERE c.id_usuario = ?";
+
+        try (Connection cnx = ConexionDB.getConnection()){
+            try(PreparedStatement ps = cnx.prepareStatement(sqlAbonos)){
+                ps.setInt(1,idUsuario);
+                try(ResultSet rs = ps.executeQuery()){
+                    while(rs.next()){
+                        MetodoPago mp = new MetodoPago(rs.getInt("id_metodo_pago"),rs.getString("desc_metodo_pago"));
+                        AbonoComm abono = new AbonoComm(rs.getInt("id_abono"),mp,rs.getDouble("monto"),rs.getDate("fec_abono").toLocalDate());
+                        mapaAbonos.computeIfAbsent(rs.getString("id_comision"),k->new ArrayList<>()).add(abono);
+                    }
+                }
             }
+            try(PreparedStatement ps = cnx.prepareStatement(sqlClasif)){
+                ps.setInt(1,idUsuario);
+                try(ResultSet rs = ps.executeQuery()){
+                    while (rs.next()){
+                        CategoriaClasificacion cat = new CategoriaClasificacion(rs.getString("nombre_categoria"),rs.getBoolean("es_sistema"));
+                        OpcionClasificacion op = new OpcionClasificacion(rs.getInt("id_opcion"),
+                                rs.getString("desc_opcion"),
+                                rs.getDouble("precio_fijo"),
+                                rs.getDouble("multiplicador"),cat);
+
+                        mapaClasif.computeIfAbsent(rs.getString("id_comision"), k-> new ArrayList<>()).add(op);
+                    }
+                }
+            }
+
+            try(PreparedStatement ps = cnx.prepareStatement(sqlFormatos)){
+                ps.setInt(1,idUsuario);
+                try(ResultSet rs = ps.executeQuery()){
+                    while (rs.next()){
+                        FormatoArchivo fa = new FormatoArchivo(rs.getInt("id_formato"),rs.getString("desc_formato_archivo"));
+                        mapaFormatos.computeIfAbsent(rs.getString("id_comision"),k-> new ArrayList<>()).add(fa);
+                    }
+                }
+            }
+            try(PreparedStatement ps = cnx.prepareStatement(sqlAlts)){
+                ps.setInt(1,idUsuario);
+                try(ResultSet rs = ps.executeQuery()){
+                    while (rs.next()){
+                        AltComision alt = new AltComision(rs.getInt("id_alt"),rs.getString("desc_alt"),rs.getDouble("precio_alt"),rs.getBoolean("esta_terminado"));
+                        mapaAlts.computeIfAbsent(rs.getString("id_comision"),k-> new ArrayList<>()).add(alt);
+                    }
+                }
+            }
+            try(PreparedStatement ps = cnx.prepareStatement(sqlRef)){
+                ps.setInt(1,idUsuario);
+                try(ResultSet rs = ps.executeQuery()){
+                    while (rs.next()){
+                        ReferenciaComm ref = new ReferenciaComm(rs.getInt("id_referencia"),rs.getString("url_referencia"),rs.getString("desc_referencia"));
+                        mapaRefs.computeIfAbsent(rs.getString("id_comision"),k-> new ArrayList<>()).add(ref);
+                    }
+                }
+            }
+            try(PreparedStatement ps = cnx.prepareStatement(sql)){
+                ps.setInt(1, idUsuario);
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        Comision comision = mapearComision(rs);
+                        String idCom = comision.getIdComision();
+                        comision.setAbonos(mapaAbonos.getOrDefault(idCom,new ArrayList<>()));
+                        comision.setClasificaciones(mapaClasif.getOrDefault(idCom,new ArrayList<>()));
+                        comision.setFormatoArchivos(mapaFormatos.getOrDefault(idCom,new ArrayList<>()));
+                        comision.setAlts(mapaAlts.getOrDefault(idCom,new ArrayList<>()));
+                        comision.setReferencias(mapaRefs.getOrDefault(idCom,new ArrayList<>()));
+                        comisiones.add(comision);
+
+                    }
+                }
+            }
+
+
         }
-        }
+
         return comisiones;
     }
 

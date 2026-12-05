@@ -90,8 +90,8 @@ src/main/
 | :---: | :---: |
 | ![Comisiones](docs/comision1.png) | ![Abonos](docs/abonos.png) |
 
-| Sección de Clientes | Añadir Cliente |
-| :---: | :---: |
+| Sección de Clientes |
+| :---: |
 | ![Clientes](docs/cliente.png) |
 
 

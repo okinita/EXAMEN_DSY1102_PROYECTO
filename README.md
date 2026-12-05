@@ -90,9 +90,9 @@ src/main/
 | :---: | :---: |
 | ![Comisiones](docs/comision1.png) | ![Abonos](docs/abonos.png) |
 
-| Sección de Clientes |
+| Sección de Clientes | Añadir Cliente |
 | :---: | :---: |
-| ![Clientes](docs/cliente.png) | 
+| ![Clientes](docs/cliente.png) |
 
 
 | Sección de Configuración Categorias | Formatos y pagos  |

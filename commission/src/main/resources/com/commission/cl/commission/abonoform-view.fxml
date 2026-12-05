@@ -120,7 +120,7 @@
                            <children>
                               <HBox prefHeight="100.0" prefWidth="200.0" spacing="8.0">
                                  <children>
-                                    <TextField fx:id="txtUrlRef" prefHeight="37.0" prefWidth="216.0" promptText="URL / Link (Drive, Pinterest, X...)" />
+                                    <TextField fx:id="txtUrlRef" prefHeight="37.0" prefWidth="216.0" promptText="URL / Link (Drive, Pinterest, X)" />
                                     <TextField fx:id="txtDescRef" prefHeight="37.0" prefWidth="223.0" promptText="Nota breve (ej:Pose/Encuadre)" />
                                     <Button fx:id="btnAgregarReferencia" mnemonicParsing="false" onAction="#agregarReferencia" styleClass="btn-exito" text="+ Añadir" />
                                  </children>

@@ -140,7 +140,7 @@
       </HBox>
       <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0" VBox.vgrow="ALWAYS">
          <children>
-            <Label styleClass="subtitulo-seccion" text="Total Estimado:" />
+            <Label minWidth="-Infinity" styleClass="subtitulo-seccion" text="Total Estimado:" />
             <TextField fx:id="txtPrecioFinal" prefWidth="130.0" promptText="\$ 0 USD" />
             <Button fx:id="btnRecalcular" minWidth="-Infinity" mnemonicParsing="false" onAction="#recalcularPrecio" styleClass="btn-primario" text="Recalcular" />
             <Region prefHeight="200.0" prefWidth="200.0" />

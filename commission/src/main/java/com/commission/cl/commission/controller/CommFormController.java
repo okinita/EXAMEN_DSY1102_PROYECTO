@@ -238,9 +238,10 @@ public class CommFormController {
                 else {
                     opcionesArtisticas.add(op);
                 }
-                cmbClasificacion.setItems(opcionesArtisticas);
+
 
             }
+            cmbClasificacion.setItems(opcionesArtisticas);
         } catch (SQLException e) {
             mostrarAlerta("Error","Error al cargar catálogos: "+ e.getMessage());
         }
@@ -268,6 +269,7 @@ public class CommFormController {
         String precioStr = txtPrecioAlt.getText() == null ? "" : txtPrecioAlt.getText().trim();
         if (desc.isEmpty() || precioStr.isEmpty()){
             mostrarAlerta("Campos incompletos","No puede dejar vació el precio o la descripción del Alt");
+            return;
         }
         try{
             double precio = Double.parseDouble(precioStr.replace(",","."));
@@ -376,7 +378,7 @@ public class CommFormController {
         String desc = txtDescripcion.getText() == null ? "" : txtDescripcion.getText().trim();
         int personajes = spnPersonajes.getValue();
         LocalDate inicio = dpFechaInicio.getValue() != null ? dpFechaInicio.getValue() : LocalDate.now();
-        LocalDate estimada = dpFechaEntrega.getValue();
+        LocalDate estimada = modoCalculo ? null : dpFechaEntrega.getValue();
         Cliente cli = cmbCliente.getValue();
         FormatoLienzo lienzo = cmbLienzo.getValue();
         int idUsuario = SesionUsuario.getIdUsuarioActual();

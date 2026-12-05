@@ -45,15 +45,15 @@
                               <Label fx:id="lblCategoriaSeleccionada" styleClass="subtitulo-seccion" text="2. Opciones de:" />
                               <TableView fx:id="tablaOpciones" prefHeight="397.0" prefWidth="349.0" VBox.vgrow="ALWAYS">
                                 <columns>
-                                    <TableColumn fx:id="colDescripcion" prefWidth="73.0" text="Descripción">
+                                    <TableColumn fx:id="colDescripcion" prefWidth="119.0" text="Descripción">
                                         <cellValueFactory>
                                             <PropertyValueFactory property="descOpcion" />
                                         </cellValueFactory>
                                     </TableColumn>
-                                  <TableColumn fx:id="colPrecioFijo" minWidth="0.0" prefWidth="99.0" text="Precio Fijo ($)">
+                                  <TableColumn fx:id="colPrecioFijo" minWidth="0.0" prefWidth="136.0" text="Precio Fijo ($ USD)">
                                       <cellValueFactory><PropertyValueFactory property="precioFijo" /> </cellValueFactory>
                                   </TableColumn>
-                                    <TableColumn fx:id="colMultiplicador" prefWidth="100.0" text="Multiplicador (x)">
+                                    <TableColumn fx:id="colMultiplicador" prefWidth="117.0" text="Multiplicador (x)">
                                         <cellValueFactory><PropertyValueFactory property="multiplicador" /> </cellValueFactory>
                                     </TableColumn>
                                 </columns>

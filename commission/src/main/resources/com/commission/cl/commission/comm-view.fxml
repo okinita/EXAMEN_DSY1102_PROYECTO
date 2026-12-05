@@ -31,7 +31,7 @@
             <ComboBox fx:id="cmbFiltroCliente" prefWidth="180.0" promptText="Todos los clientes" />
             <ComboBox fx:id="cmbFiltroEstado" prefWidth="160.0" promptText="Todos los estados" />
             <ComboBox fx:id="cmbFiltroTipo" prefWidth="140.0" promptText="Todos los tipos" />
-            <TextField fx:id="txtBuscar" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="37.0" prefWidth="176.0" promptText="Buscar por título" />
+            <TextField fx:id="txtBuscar" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="37.0" prefWidth="176.0" promptText="Buscar por título o ID" />
          </children>
       </HBox>
       <HBox alignment="BOTTOM_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
@@ -40,16 +40,16 @@
             <Button fx:id="btnEditarPedido" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#editarPedido" prefHeight="25.0" prefWidth="120.0" styleClass="btn-primario" text="Editar Pedido" />
             <Button fx:id="btnGestionPagos" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#abrirModalDetallePagos" prefHeight="35.0" prefWidth="149.0" styleClass="btn-primario" text="Abonos y Detalle" />
             <Region prefHeight="35.0" prefWidth="95.0" />
-            <Button fx:id="btnEliminarComision" mnemonicParsing="false" onAction="#eliminarComision" prefHeight="25.0" prefWidth="119.0" styleClass="btn-peligro" text="Eliminar" />
+            <Button fx:id="btnEliminarComision" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" onAction="#eliminarComision" prefHeight="25.0" prefWidth="119.0" styleClass="btn-peligro" text="Eliminar" />
          </children>
       </HBox>
       <TableView fx:id="tablaComisiones" VBox.vgrow="ALWAYS">
          <columns>
-            <TableColumn fx:id="colId" prefWidth="61.0" text="Id " />
-            <TableColumn fx:id="colTitulo" prefWidth="102.0" text="Título" />
+            <TableColumn fx:id="colId" prefWidth="74.0" text="Id " />
+            <TableColumn fx:id="colTitulo" prefWidth="89.0" text="Título" />
             <TableColumn fx:id="colCliente" prefWidth="71.0" text="Cliente" />
-            <TableColumn fx:id="colTipo" prefWidth="89.0" text="Tipo Pedido" />
-            <TableColumn fx:id="colEntrega" prefWidth="118.0" text="Entrega Est." />
+            <TableColumn fx:id="colTipo" prefWidth="108.0" text="Tipo Pedido" />
+            <TableColumn fx:id="colEntrega" prefWidth="99.0" text="Entrega Est." />
             <TableColumn fx:id="colTotal" prefWidth="71.0" text="Total" />
             <TableColumn fx:id="colPagado" prefWidth="67.0" text="Pagado" />
             <TableColumn fx:id="colEstado" prefWidth="107.0" text="Estado" />

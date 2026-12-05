@@ -18,7 +18,7 @@
    <children>
       <HBox alignment="CENTER_LEFT" prefHeight="31.0" prefWidth="560.0" spacing="10.0">
          <children>
-            <Label fx:id="lblBienvenida" prefHeight="27.0" prefWidth="375.0" styleClass="titulo-principal" stylesheets="@css/estilos.css" text="¡Hola, Artista! ">
+            <Label fx:id="lblBienvenida" prefHeight="30.0" prefWidth="508.0" styleClass="titulo-principal" stylesheets="@css/estilos.css" text="¡Hola, Artista! ">
                <font>
                   <Font name="System Bold" size="27.0" />
                </font>

@@ -1,19 +1,15 @@
 package com.commission.cl.commission.controller;
 
-import com.commission.cl.commission.DAO.*;
+import com.commission.cl.commission.dao.*;
 import com.commission.cl.commission.model.detalle.CategoriaClasificacion;
 import com.commission.cl.commission.model.detalle.FormatoArchivo;
 import com.commission.cl.commission.model.detalle.FormatoLienzo;
 import com.commission.cl.commission.model.detalle.OpcionClasificacion;
 import com.commission.cl.commission.model.pago.MetodoPago;
 import javafx.collections.FXCollections;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
-
-import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
 
 import java.sql.SQLException;
 

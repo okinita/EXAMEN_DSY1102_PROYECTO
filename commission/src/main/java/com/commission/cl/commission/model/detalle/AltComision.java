@@ -86,6 +86,6 @@ public class AltComision {
 
     @Override
     public String toString() {
-        return descAlt;
+        return this.descAlt + ": "+  this.precioAlt;
     }
 }

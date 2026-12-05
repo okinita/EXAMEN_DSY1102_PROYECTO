@@ -1,7 +1,6 @@
 package com.commission.cl.commission.controller;
 
-import com.commission.cl.commission.DAO.*;
-import com.commission.cl.commission.login.DatosComisiones;
+import com.commission.cl.commission.dao.*;
 import com.commission.cl.commission.login.SesionUsuario;
 import com.commission.cl.commission.model.cliente.Cliente;
 import com.commission.cl.commission.model.comision.Animacion;
@@ -11,7 +10,6 @@ import com.commission.cl.commission.model.detalle.*;
 import com.commission.cl.commission.model.enums.EstadoComision;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
@@ -22,7 +20,6 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class CommFormController {
@@ -329,12 +326,15 @@ public class CommFormController {
         }
 
         try {
+            if (txtPrecioFinal.getText() == null || txtPrecioFinal.getText().trim().isEmpty()) {
+                recalcularPrecio();
+            }
             double precioFinal = txtPrecioFinal.getText().isBlank() ? 0.0 : Double.parseDouble(txtPrecioFinal.getText().replace(",", ".").trim());
             if (precioFinal < 0){
                 mostrarAlerta("Precio inválido", "El precio total no puede ser negativo.");
                 return;
             }
-            Comision comision = construirObjetoComision(precioFinal);
+            Comision comision = construirObjetoComision(precioFinal,false);
             if (comisionEnEdicion == null) {
                 comDao.guardar(comision);
             } else {
@@ -359,7 +359,7 @@ public class CommFormController {
     @FXML
     void recalcularPrecio() {
         try{
-            Comision temp = construirObjetoComision(0.0);
+            Comision temp = construirObjetoComision(0.0,true);
             double total = temp.costoComision(reglasPrecio);
             txtPrecioFinal.setText(String.format("%.2f",total));
         }catch (Exception ignored){
@@ -369,8 +369,10 @@ public class CommFormController {
     }
 
 
-    private Comision construirObjetoComision(double precio){
-        String titulo = txtTitulo.getText().trim();
+    private Comision construirObjetoComision(double precio, boolean modoCalculo){
+        String titulo = (txtTitulo.getText() == null || txtTitulo.getText().isBlank())
+                ? (modoCalculo ? "Borrador" : "")
+                : txtTitulo.getText().trim();
         String desc = txtDescripcion.getText() == null ? "" : txtDescripcion.getText().trim();
         int personajes = spnPersonajes.getValue();
         LocalDate inicio = dpFechaInicio.getValue() != null ? dpFechaInicio.getValue() : LocalDate.now();

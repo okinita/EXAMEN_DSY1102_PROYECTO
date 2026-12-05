@@ -31,8 +31,8 @@
                   <Label fx:id="lblCliente" styleClass="titulo-principal" text="Cliente: Nombre" />
                </children>
             </VBox>
-            <Region prefHeight="100.0" prefWidth="239.0" HBox.hgrow="ALWAYS" />
-            <VBox alignment="CENTER_RIGHT" prefHeight="134.0" prefWidth="260.0" spacing="2.0">
+            <Region prefHeight="134.0" prefWidth="54.0" HBox.hgrow="ALWAYS" />
+            <VBox alignment="CENTER_LEFT" prefHeight="134.0" prefWidth="260.0" spacing="2.0">
                <children>
                   <Label fx:id="lblTotalPedido" styleClass="dash-valor" text="Total: $0" />
                   <Label fx:id="lblTotalPagado" styleClass="dash-valor" text="Pagado: $0" />

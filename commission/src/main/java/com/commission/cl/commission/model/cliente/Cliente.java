@@ -55,7 +55,7 @@ public class Cliente {
         }
         String limpio = mail.trim();
         if (!limpio.matches("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$")) { // FORMATO REGEX PARA QUE EL MAIL COINCIDA CON LA SINTAXIS DE UN CORREO ELECTRONICO
-            throw new IllegalArgumentException("El formato del correo electrónico no es válido.");
+            throw new IllegalArgumentException("El formato del correo electrónico no es válido. Formato requerido: correo@example.com");
         }
 
         this.mail = mail;

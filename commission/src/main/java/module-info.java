@@ -16,6 +16,6 @@ module com.commission.cl.commission {
 
     exports com.commission.cl.commission;
     exports com.commission.cl.commission.controller to javafx.fxml;
-    exports com.commission.cl.commission.DAO to javafx.fxml;
-    opens com.commission.cl.commission.DAO to javafx.fxml;
+    exports com.commission.cl.commission.dao to javafx.fxml;
+    opens com.commission.cl.commission.dao to javafx.fxml;
 }

@@ -1,4 +1,4 @@
-package com.commission.cl.commission.DAO;
+package com.commission.cl.commission.dao;
 
 import java.sql.SQLException;
 import java.util.List;

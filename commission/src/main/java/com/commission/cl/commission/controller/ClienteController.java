@@ -1,8 +1,9 @@
 package com.commission.cl.commission.controller;
 
-import com.commission.cl.commission.DAO.ClienteDAO;
+import com.commission.cl.commission.dao.ClienteDAO;
 import com.commission.cl.commission.SceneManager;
 import com.commission.cl.commission.model.cliente.Cliente;
+import com.commission.cl.commission.model.cliente.ClienteRedSocial;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -13,11 +14,14 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.input.Clipboard;
+import javafx.scene.input.ClipboardContent;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.List;
 
 
 public class ClienteController {
@@ -85,6 +89,10 @@ public class ClienteController {
         // COLUMNA REDES CON MENU DESPLEGABLE para ahorrar espacio
         colRedes.setCellFactory(columna -> new TableCell<>() {
             private final MenuButton menuRedes = new MenuButton();
+            {
+                menuRedes.setMaxWidth(Double.MAX_VALUE);
+            }
+
 
             @Override
             protected void updateItem(String item, boolean empty) {
@@ -97,7 +105,7 @@ public class ClienteController {
                 }
 
                 Cliente cliente = getTableRow().getItem();
-                var redes = cliente.getRedes();
+                List<ClienteRedSocial> redes = cliente.getRedes();
 
                 if (redes == null || redes.isEmpty()) {
                     setText("Sin redes");
@@ -105,16 +113,21 @@ public class ClienteController {
                 } else {
                     setText(null);
                     menuRedes.getItems().clear();
+
                     // MUESTRA PRIMERA RED EN BOTON Y EN EL SELECCIONADOR SI HAY MAS
-                    menuRedes.setText(redes.get(0).getUsernameRedSocial() + " (" + redes.size() + ")");
+                    ClienteRedSocial primera = redes.get(0);
+                    menuRedes.setText(primera.getDescripcionRedSocial() + ": "+ primera.getUsernameRedSocial());
+                    menuRedes.setTooltip(new Tooltip("Selecciona una red para copiar su usuario al portapapeles"));
                     menuRedes.setMaxWidth(Double.MAX_VALUE);
 
-                    for (var red : redes) {
-                        MenuItem opcion = new MenuItem(red.getDescripcionRedSocial() + ": " + red.getUsernameRedSocial());
+                    for (ClienteRedSocial red : redes) {
+                        String etiqueta = red.getDescripcionRedSocial() + ": " + red.getUsernameRedSocial();
+
+                        MenuItem opcion = new MenuItem(etiqueta + " 📋");
                         opcion.setOnAction(e -> {
-                            javafx.scene.input.ClipboardContent content = new javafx.scene.input.ClipboardContent();
+                            ClipboardContent content = new ClipboardContent();
                             content.putString(red.getUsernameRedSocial());
-                            javafx.scene.input.Clipboard.getSystemClipboard().setContent(content);
+                            Clipboard.getSystemClipboard().setContent(content);
                         });
                         menuRedes.getItems().add(opcion);
                     }

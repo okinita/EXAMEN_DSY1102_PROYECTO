@@ -1,9 +1,9 @@
 package com.commission.cl.commission.controller;
 
-import com.commission.cl.commission.DAO.ClienteDAO;
-import com.commission.cl.commission.DAO.ComisionDAO;
+import com.commission.cl.commission.dao.ClienteDAO;
+import com.commission.cl.commission.dao.ComisionDAO;
 import com.commission.cl.commission.SceneManager;
-import com.commission.cl.commission.login.DatosComisiones;
+import com.commission.cl.commission.model.record.DatosComisiones;
 import com.commission.cl.commission.model.cliente.Cliente;
 import com.commission.cl.commission.model.comision.Comision;
 import com.commission.cl.commission.model.enums.EstadoComision;
@@ -12,7 +12,6 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -149,8 +148,8 @@ public class CommController {
         colTipo.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getTipoComision()));
         colEntrega.setCellValueFactory(cell -> new SimpleObjectProperty<>(cell.getValue().getFechaEntregaEstimada()));
 
-        colTotal.setCellValueFactory(cell -> new SimpleStringProperty(String.format("$%,.0f", cell.getValue().getPrecioHistorico())));
-        colPagado.setCellValueFactory(cell -> new SimpleStringProperty(String.format("$%,.0f", cell.getValue().getTotalPagado())));
+        colTotal.setCellValueFactory(cell -> new SimpleStringProperty(String.format("$%,.0f USD", cell.getValue().getPrecioHistorico())));
+        colPagado.setCellValueFactory(cell -> new SimpleStringProperty(String.format("$%,.0f USD", cell.getValue().getTotalPagado())));
 
         colEstado.setCellValueFactory(cell -> new SimpleObjectProperty<>(cell.getValue().getEstado()));
         colEstado.setCellFactory(columna -> new TableCell<>() {
@@ -162,12 +161,24 @@ public class CommController {
                     Comision com = getTableRow() != null ? getTableRow().getItem() : null;
                     EstadoComision nuevoEstado = comboEstado.getValue();
                     if (com != null && nuevoEstado != null && com.getEstado() != nuevoEstado) {
+
+                        if (nuevoEstado == EstadoComision.TERMINADO && (com.getPrecioHistorico() - com.getTotalPagado()) > 0.01) {
+                            Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+                            alerta.setTitle("Saldo pendiente");
+                            alerta.setHeaderText(String.format("Esta comisión aún tiene $%,.0f USD por cobrar.", (com.getPrecioHistorico() - com.getTotalPagado())));
+                            alerta.setContentText("¿Deseas marcarla como Terminada de todas formas?");
+                            if (alerta.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
+                                comboEstado.setValue(com.getEstado());
+                                return;
+                            }
+                        }
                         try {
                             comDao.actualizarEstado(com.getIdComision(), nuevoEstado);
                             com.setEstado(nuevoEstado);
                             if (nuevoEstado == EstadoComision.TERMINADO) {
                                 com.setFechaEntregaFinal(LocalDate.now());
                             }
+
                             actualizarResumen();
                         } catch (SQLException ex) {
                             mostrarAlerta("Error", "No se pudo actualizar el estado: " + ex.getMessage());
@@ -230,12 +241,13 @@ public class CommController {
 
     private void actualizarResumen() {
 
-        long activas = comisiones.stream().filter(c -> c.getEstado() != EstadoComision.TERMINADO).count();
+        long activas = comisiones.stream().filter(c -> c.getEstado() != EstadoComision.TERMINADO && c.getEstado() != EstadoComision.ANULADO).count();
 
-        double porCobrar = comisiones.stream().mapToDouble(c -> Math.max(0, c.getPrecioHistorico() - c.getTotalPagado())).sum();
+        double porCobrar = comisiones.stream().filter(c -> c.getEstado() != EstadoComision.ANULADO)
+                .mapToDouble(c -> Math.max(0, c.getPrecioHistorico() - c.getTotalPagado())).sum();
 
         lblActivas.setText("Activas: " + activas);
-        lblPorCobrar.setText(String.format("Saldo por cobrar: $%,.0f", porCobrar));
+        lblPorCobrar.setText(String.format("Saldo por cobrar: $%,.0f USD", porCobrar));
     }
 
 

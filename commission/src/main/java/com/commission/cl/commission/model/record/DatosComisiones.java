@@ -1,4 +1,4 @@
-package com.commission.cl.commission.login;
+package com.commission.cl.commission.model.record;
 
 import com.commission.cl.commission.model.cliente.Cliente;
 import com.commission.cl.commission.model.comision.Comision;

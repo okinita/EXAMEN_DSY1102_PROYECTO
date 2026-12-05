@@ -8,17 +8,22 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 <BorderPane prefHeight="500.0" prefWidth="800.0" stylesheets="@css/estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.MainController">
    <left>
       <VBox prefHeight="480.0" prefWidth="180.0" spacing="8.0" styleClass="sidebar" stylesheets="@css/estilos.css" BorderPane.alignment="CENTER">
          <children>
-            <Label styleClass="sidebar-titulo" text="COMMM" />
+            <Label styleClass="sidebar-titulo" text="Gestor de " textAlignment="JUSTIFY" />
+            <Label styleClass="sidebar-titulo" text="Comisiones" textAlignment="JUSTIFY" />
             <Separator prefWidth="200.0" />
             <Button fx:id="btnDashboard" maxHeight="1.7976931348623157E308" mnemonicParsing="false" onAction="#irADashboard" prefHeight="42.0" prefWidth="128.0" text="Dashboard">
                <VBox.margin>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </VBox.margin>
+               <font>
+                  <Font size="33.0" />
+               </font>
             </Button>
             <Button fx:id="btnComision" maxHeight="1.7976931348623157E308" mnemonicParsing="false" onAction="#irAComision" prefHeight="24.0" prefWidth="128.0" text="Comisiones">
                <VBox.margin>
@@ -36,7 +41,7 @@
                </VBox.margin>
             </Button>
             <Region prefHeight="122.0" prefWidth="148.0" VBox.vgrow="ALWAYS" />
-            <Button fx:id="btnCerrar" maxHeight="1.7976931348623157E308" mnemonicParsing="false" onAction="#cerrar" prefHeight="34.0" prefWidth="130.0" styleClass="btn-cerrar-sesion" text="Cerrar Sesión">
+            <Button fx:id="btnCerrar" maxHeight="1.7976931348623157E308" mnemonicParsing="false" onAction="#cerrar" prefHeight="34.0" prefWidth="147.0" styleClass="btn-cerrar-sesion" text="Cerrar Sesión">
                <VBox.margin>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </VBox.margin>

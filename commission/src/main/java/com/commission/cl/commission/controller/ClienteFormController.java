@@ -1,6 +1,6 @@
 package com.commission.cl.commission.controller;
 
-import com.commission.cl.commission.DAO.ClienteDAO;
+import com.commission.cl.commission.dao.ClienteDAO;
 import com.commission.cl.commission.model.cliente.Cliente;
 import com.commission.cl.commission.model.cliente.ClienteRedSocial;
 import javafx.collections.FXCollections;

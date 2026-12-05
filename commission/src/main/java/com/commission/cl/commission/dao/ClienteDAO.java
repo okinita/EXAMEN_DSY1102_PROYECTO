@@ -1,4 +1,4 @@
-package com.commission.cl.commission.DAO;
+package com.commission.cl.commission.dao;
 
 import com.commission.cl.commission.connection.ConexionDB;
 import com.commission.cl.commission.login.SesionUsuario;

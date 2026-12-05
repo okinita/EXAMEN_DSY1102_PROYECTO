@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="479.0" prefWidth="546.0" spacing="12.0" stylesheets="@css/estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.ClienteFormController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="546.0" spacing="12.0" stylesheets="@css/estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.commission.cl.commission.controller.ClienteFormController">
    <children>
       <Label fx:id="lblTituloModal" styleClass="titulo-principal" text="Nuevo Cliente" />
       <Label styleClass="subtitulo-seccion" text="Nombre cliente" />
@@ -24,11 +24,11 @@
       <HBox prefHeight="100.0" prefWidth="200.0" spacing="8.0">
          <children>
             <ComboBox fx:id="cmbRedSocial" prefWidth="140.0" promptText="Red Social" />
-            <TextField fx:id="txtUsernameRed" promptText="\@usuario" HBox.hgrow="ALWAYS" />
+            <TextField fx:id="txtUsernameRed" promptText="Usuario" HBox.hgrow="ALWAYS" />
             <Button fx:id="btnAnadirRed" mnemonicParsing="false" onAction="#anadirRed" prefHeight="35.0" prefWidth="138.0" styleClass="btn-exito" text="Añadir Red" />
          </children>
       </HBox>
-      <ListView fx:id="listRedesCliente" prefHeight="110.0" prefWidth="200.0" />
+      <ListView fx:id="listRedesCliente" minHeight="120.0" minWidth="110.0" prefHeight="155.0" prefWidth="506.0" VBox.vgrow="ALWAYS" />
       <Button fx:id="btnQuitarRed" mnemonicParsing="false" onAction="#quitarRed" styleClass="btn-peligro" text="Quitar Red Seleccionada" />
       <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
          <children>

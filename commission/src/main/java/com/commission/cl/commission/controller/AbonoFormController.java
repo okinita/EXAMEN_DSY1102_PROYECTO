@@ -1,7 +1,7 @@
 package com.commission.cl.commission.controller;
 
-import com.commission.cl.commission.DAO.ComisionDAO;
-import com.commission.cl.commission.DAO.MetodoPagoDAO;
+import com.commission.cl.commission.dao.ComisionDAO;
+import com.commission.cl.commission.dao.MetodoPagoDAO;
 import com.commission.cl.commission.model.comision.Comision;
 import com.commission.cl.commission.model.detalle.AltComision;
 import com.commission.cl.commission.model.detalle.ReferenciaComm;
@@ -9,7 +9,6 @@ import com.commission.cl.commission.model.pago.AbonoComm;
 import com.commission.cl.commission.model.pago.MetodoPago;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.Clipboard;
@@ -17,7 +16,6 @@ import javafx.scene.input.ClipboardContent;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
-import javax.sound.sampled.Clip;
 import java.sql.SQLException;
 import java.time.LocalDate;
 
@@ -281,9 +279,19 @@ public class AbonoFormController {
             double totalPagado = comisionActiva.getTotalPagado();
             double pendiente = Math.max(0, totalPedido - totalPagado);
 
-            if (pendiente == 0){
-                mostrarAlerta("Comisión pagada", "Esta comisión ya está pagada en su totalidad.");
-                return;
+            if (monto > pendiente + 0.01){
+                double excedente = monto - pendiente;
+                Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+                confirm.setTitle("Pago superior al saldo pendiente");
+                confirm.setHeaderText(pendiente == 0 ?
+                        "Esta comisión ya esta pagada en su totalidad"
+                        : String.format("El monto supera el saldo pendiente por $%,.0f", excedente));
+                confirm.setContentText("¿Deseas registrarlo de todas formas como propina o pago extra?");
+                java.util.Optional<ButtonType> res = confirm.showAndWait();
+                if (res.isEmpty() || res.get() != ButtonType.OK) {
+                    return;
+                }
+
             }
 
             AbonoComm nuevo = new AbonoComm(mp, monto, fecha);

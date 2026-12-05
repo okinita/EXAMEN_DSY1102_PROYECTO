@@ -1,4 +1,4 @@
-package com.commission.cl.commission.DAO;
+package com.commission.cl.commission.dao;
 
 import com.commission.cl.commission.connection.ConexionDB;
 import com.commission.cl.commission.login.SesionUsuario;
@@ -96,7 +96,7 @@ public class ComisionDAO implements DAOInterface<Comision, String>{
                 ps.setInt(1,idUsuario);
                 try(ResultSet rs = ps.executeQuery()){
                     while (rs.next()){
-                        FormatoArchivo fa = new FormatoArchivo(rs.getInt("id_formato"),rs.getString("desc_formato_archivo"));
+                        FormatoArchivo fa = new FormatoArchivo(rs.getInt("id_formato_archivo"),rs.getString("desc_formato_archivo"));
                         mapaFormatos.computeIfAbsent(rs.getString("id_comision"),k-> new ArrayList<>()).add(fa);
                     }
                 }

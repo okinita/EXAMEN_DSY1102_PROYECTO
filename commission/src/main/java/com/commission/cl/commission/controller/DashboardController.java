@@ -1,8 +1,8 @@
 package com.commission.cl.commission.controller;
 
-import com.commission.cl.commission.DAO.ClienteDAO;
-import com.commission.cl.commission.DAO.ComisionDAO;
-import com.commission.cl.commission.login.DatosComisiones;
+import com.commission.cl.commission.dao.ClienteDAO;
+import com.commission.cl.commission.dao.ComisionDAO;
+import com.commission.cl.commission.model.record.DatosComisiones;
 import com.commission.cl.commission.login.SesionUsuario;
 import com.commission.cl.commission.model.cliente.Cliente;
 import com.commission.cl.commission.model.comision.Comision;
@@ -10,7 +10,6 @@ import com.commission.cl.commission.model.enums.EstadoComision;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.chart.PieChart;
 import javafx.scene.control.Alert;
@@ -19,13 +18,10 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.VBox;
 
-import java.sql.SQLException;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 public class DashboardController {

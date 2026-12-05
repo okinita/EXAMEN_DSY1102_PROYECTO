@@ -38,6 +38,6 @@ public class ClienteRedSocial {
 
     @Override
     public String toString() {
-        return descripcionRedSocial;
+        return this.descripcionRedSocial + " : " + this.usernameRedSocial;
     }
 }

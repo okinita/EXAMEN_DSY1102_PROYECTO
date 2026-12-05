@@ -31,7 +31,7 @@
                            <children>
                               <Label styleClass="subtitulo-seccion" text="1. Categorías" />
                               <ListView fx:id="listCategorias" prefHeight="254.0" prefWidth="254.0" VBox.vgrow="ALWAYS" />
-                              <TextField fx:id="txtNuevaCategoria" promptText="Ej: Acabado, Plano..." />
+                              <TextField fx:id="txtNuevaCategoria" promptText="Ej: Tipo Acabado, Tipo de Plano..." />
                               <HBox prefHeight="100.0" prefWidth="172.0" spacing="8.0">
                                  <children>
                                     <Button fx:id="btnAgregarCategoria" mnemonicParsing="false" onAction="#anadirCategoria" styleClass="btn-exito" text="Añadir" />
@@ -70,7 +70,7 @@
                                  <font>
                                     <Font name="System Bold" size="12.0" />
                                  </font></Label>
-                              <TextField fx:id="txtDescOpcion" promptText="Ej: Full Render" />
+                              <TextField fx:id="txtDescOpcion" promptText="Ej: Lineart" />
                               <Label text="Incremento Fijo ($)">
                                  <font>
                                     <Font name="System Bold" size="12.0" />
@@ -81,10 +81,10 @@
                                     <Font name="System Bold" size="12.0" />
                                  </font></Label>
                               <Label opacity="0.59" prefHeight="17.0" prefWidth="181.0" text="1.0 = Sin Recargo" wrapText="true" />
-                              <TextField fx:id="txtMultiplicador" promptText="1.00" />
+                              <TextField fx:id="txtMultiplicador" promptText="1.00" text="1.00" />
                               <Separator prefWidth="200.0" />
                               <Button fx:id="btnGuardarOpcion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#guardarOpcion" styleClass="btn-primario" text="Guardar" />
-                              <Button fx:id="btnLimpiarOpcion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#limpiarOpcion" styleClass="btn-exito" text="Nueva / Limpiar" />
+                              <Button fx:id="btnLimpiarOpcion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#limpiarOpcion" styleClass="btn-exito" text="Limpiar Campos" />
                               <Button fx:id="btnEliminarOpcion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#eliminarOpcion" styleClass="btn-peligro" text="Eliminar" />
                            </children>
                         </VBox>
